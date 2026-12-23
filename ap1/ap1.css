@@ -211,6 +211,7 @@ textarea { display: block; width: 100%; min-height: 108px; resize: vertical; lin
 .zu { display: grid; grid-template-columns: minmax(0, 1fr) minmax(170px, 250px); gap: 8px 16px; align-items: center; padding: 10px 0; border-top: 1px solid var(--karo) }
 .zu:first-child { border-top: 0 }
 .zu select { width: 100% }
+.zu select:disabled { opacity: 1; color: var(--tinte); cursor: default }
 .zu .warum { grid-column: 1 / -1; margin: 0 }
 .zu svg { display: block; height: 58px; width: auto; max-width: 100% }
 .reihe { list-style: none; padding: 0; margin: 12px 0; max-width: none; display: grid; gap: 7px }

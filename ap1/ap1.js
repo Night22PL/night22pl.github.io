@@ -295,26 +295,31 @@ const AP1 = (() => {
                 const d = el('div', { class: 'zu' }, el('div', { html: t }), s);
                 k.append(d); return { d, s, r, w };
             });
-            /* Prüfen verrät nichts: Leeres bleibt neutral, Falsches wird nur rot. Die Lösung gibt es auf Knopfdruck. */
-            let gezeigt = false;
-            const m = el('p', { class: 'meldung', 'aria-live': 'polite' });
-            const markiere = () => reihen.map(x => {
+            /* Prüfen wertet nur aus, was gewählt ist: Dort stehen dann Lösung und Erklärung, und die Zeile ist fest.
+               Leere Zeilen bleiben offen und verraten nichts. */
+            const n = reihen.length, m = el('p', { class: 'meldung', 'aria-live': 'polite' });
+            const werte = x => {
                 const r = x.s.value === x.r;
-                x.s.className = r ? 'richtig' : x.s.value || gezeigt ? 'falsch' : '';
-                $('.warum', x.d)?.remove();
-                if (gezeigt ? !r || x.w : r && x.w) x.d.append(el('div', { class: 'warum', html: (r ? '' : `<b>${x.r}.</b> `) + (x.w || '') }));
+                x.fertig = true; x.s.disabled = true; x.s.className = r ? 'richtig' : 'falsch';
+                if (!r || x.w) x.d.append(el('div', { class: 'warum', html: (r ? '' : `<b>${x.r}.</b> `) + (x.w || '') }));
                 return r;
-            }).filter(Boolean).length;
-            const loesung = knopf('Lösung zeigen', () => { gezeigt = true; markiere(); loesung.hidden = true; m.textContent = 'Lösung aufgedeckt. Mit „Zurücksetzen“ kannst du es noch einmal versuchen.'; }, true);
-            k.append(el('div', { class: 'knoepfe' }, knopf('Prüfen', () => {
-                const leer = reihen.filter(x => !x.s.value).length, n = reihen.length;
-                if (gezeigt) return;
-                if (leer === n) { m.textContent = 'Wähl erst etwas aus.'; return; }
-                const ok = markiere();
+            };
+            let ok = 0;
+            const offen = () => reihen.filter(x => !x.fertig);
+            const melde = () => {
+                const o = offen().length;
+                pruefen.hidden = loesung.hidden = !o;
+                m.textContent = ok === n ? 'Alles richtig.' : `${ok} von ${n} richtig${o ? `, ${o} noch offen.` : '. Mit „Zurücksetzen“ kannst du es noch einmal versuchen.'}`;
+            };
+            const pruefen = knopf('Prüfen', () => {
+                const neu = offen().filter(x => x.s.value);
+                if (!neu.length) { m.textContent = ok || offen().length < n ? 'Wähl bei den offenen Zeilen noch etwas aus.' : 'Wähl erst etwas aus.'; return; }
+                neu.forEach(x => { if (werte(x)) ok++; });
                 punkte(id, a.p * ok / n);
-                m.textContent = ok === n ? 'Alles richtig.' : `${ok} von ${n} richtig${leer ? `, ${leer} noch offen` : ''}. Versuch die übrigen noch einmal oder lass dir die Lösung zeigen.`;
-                loesung.hidden = ok === n;
-            }), loesung, knopf('Zurücksetzen', () => { typ.zuordnung(box, id, a); zeichne(id); }, true)), m);
+                melde();
+            });
+            const loesung = knopf('Lösung zeigen', () => { offen().forEach(x => { x.s.value = ''; werte(x); }); melde(); }, true);
+            k.append(el('div', { class: 'knoepfe' }, pruefen, loesung, knopf('Zurücksetzen', () => { typ.zuordnung(box, id, a); zeichne(id); }, true)), m);
         },
         reihenfolge(box, id, a) {
             const k = rahmen(box, a, 'Reihenfolge');
