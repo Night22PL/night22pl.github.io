@@ -155,7 +155,7 @@
                 f.addEventListener('keydown', e => { if (e.key === 'Enter') v.click(); });
                 box.replaceChildren(el('p', {}, 'Am PC anfangen und am Handy weitermachen: Erstell einen Lerncode und gib ihn auf dem anderen Gerät ein. Ein Konto brauchst du nicht.'), ...(hinweis ? [hinweis] : []),
                     offen ? el('div', { class: 'verbinden' }, el('label', { for: 'codefeld' }, 'Dein Lerncode'), f, v) : el('div', { class: 'knoepfe' }, knopf('Lerncode erstellen', tu(() => A.neu())), knopf('Ich habe schon einen Code', () => { offen = true; meldung = ''; zeig(); document.getElementById('codefeld').focus(); }, true)),
-                    el('p', { class: 'kam' }, 'Mit einem Lerncode werden deine Punkte, deine getippten Antworten und deine Haken im Lernplan bei Google Firebase gespeichert, unter dem Code und ohne deinen Namen. Dabei wird wie bei jedem Seitenaufruf deine IP-Adresse übertragen. Schreib in die Antworten nichts Privates.'));
+                    el('p', { class: 'kam' }, 'Mit einem Lerncode werden deine Punkte, deine getippten Antworten und deine Haken im Lernplan gespeichert.'));
             }
             document.getElementById('datenhinweis').textContent = c ? 'Dein Fortschritt wird in diesem Browser und unter deinem Lerncode bei Google Firebase gespeichert.' : 'Dein Fortschritt wird nur in diesem Browser gespeichert.';
         }
