@@ -31,7 +31,6 @@
                 <a class="kn leer" href="./ap1/plan.html">Lernplan ansehen</a>
                 <a class="kn leer" href="./ap1/simulation.html">Übungsprüfung schreiben</a>
             </div>
-            <p class="kam" id="grund"></p>
         </header>
         <h2>Themen</h2>
         <p>Sortiert nach den Punkten, die sie in den zehn AP1-Prüfungen von Herbst 2021 bis Frühjahr 2026 gebracht haben.</p>
@@ -45,16 +44,16 @@
                     </tr>
                 </thead>
                 <tbody id="themen">
-                    <tr><td><a href="./ap1/wirtschaft.html">Beschaffung und Wirtschaft</a></td><td class="num">172</td><td class="fort"><span class="balken"><i></i></span><span class="wert"></span></td></tr>
-                    <tr><td><a href="./ap1/sicherheit.html">IT-Sicherheit und Datenschutz</a></td><td class="num">151</td><td class="fort"><span class="balken"><i></i></span><span class="wert"></span></td></tr>
-                    <tr><td><a href="./ap1/arbeitsplatz.html">Arbeitsplatz, Software und Kommunikation</a></td><td class="num">121</td><td class="fort"><span class="balken"><i></i></span><span class="wert"></span></td></tr>
-                    <tr><td><a href="./ap1/ki.html">KI im Detail</a></td><td class="num">davon 24</td><td class="fort"><span class="balken"><i></i></span><span class="wert"></span></td></tr>
-                    <tr><td><a href="./ap1/netzwerk.html">Netzwerk</a></td><td class="num">121</td><td class="fort"><span class="balken"><i></i></span><span class="wert"></span></td></tr>
-                    <tr><td><a href="./ap1/programmierung.html">Programmieren und UML</a></td><td class="num">95</td><td class="fort"><span class="balken"><i></i></span><span class="wert"></span></td></tr>
-                    <tr><td><a href="./ap1/projekt.html">Projektmanagement</a></td><td class="num">94</td><td class="fort"><span class="balken"><i></i></span><span class="wert"></span></td></tr>
-                    <tr><td><a href="./ap1/hardware.html">Hardware und Energie</a></td><td class="num">91</td><td class="fort"><span class="balken"><i></i></span><span class="wert"></span></td></tr>
-                    <tr><td><a href="./ap1/rechnen.html">IT-Rechnen</a></td><td class="num">50</td><td class="fort"><span class="balken"><i></i></span><span class="wert"></span></td></tr>
-                    <tr><td><a href="./ap1/datenbanken.html">Datenbanken und ERM</a></td><td class="num">43</td><td class="fort"><span class="balken"><i></i></span><span class="wert"></span></td></tr>
+                    <tr><td><a href="./ap1/wirtschaft.html">Beschaffung und Wirtschaft</a></td><td class="num">172</td><td class="fort"><span class="balken"><i></i></span><span class="wert"></span><button class="nullen" type="button" hidden>Zurücksetzen</button></td></tr>
+                    <tr><td><a href="./ap1/sicherheit.html">IT-Sicherheit und Datenschutz</a></td><td class="num">151</td><td class="fort"><span class="balken"><i></i></span><span class="wert"></span><button class="nullen" type="button" hidden>Zurücksetzen</button></td></tr>
+                    <tr><td><a href="./ap1/arbeitsplatz.html">Arbeitsplatz, Software und Kommunikation</a></td><td class="num">121</td><td class="fort"><span class="balken"><i></i></span><span class="wert"></span><button class="nullen" type="button" hidden>Zurücksetzen</button></td></tr>
+                    <tr><td><a href="./ap1/ki.html">KI im Detail</a></td><td class="num">davon 24</td><td class="fort"><span class="balken"><i></i></span><span class="wert"></span><button class="nullen" type="button" hidden>Zurücksetzen</button></td></tr>
+                    <tr><td><a href="./ap1/netzwerk.html">Netzwerk</a></td><td class="num">121</td><td class="fort"><span class="balken"><i></i></span><span class="wert"></span><button class="nullen" type="button" hidden>Zurücksetzen</button></td></tr>
+                    <tr><td><a href="./ap1/programmierung.html">Programmieren und UML</a></td><td class="num">95</td><td class="fort"><span class="balken"><i></i></span><span class="wert"></span><button class="nullen" type="button" hidden>Zurücksetzen</button></td></tr>
+                    <tr><td><a href="./ap1/projekt.html">Projektmanagement</a></td><td class="num">94</td><td class="fort"><span class="balken"><i></i></span><span class="wert"></span><button class="nullen" type="button" hidden>Zurücksetzen</button></td></tr>
+                    <tr><td><a href="./ap1/hardware.html">Hardware und Energie</a></td><td class="num">91</td><td class="fort"><span class="balken"><i></i></span><span class="wert"></span><button class="nullen" type="button" hidden>Zurücksetzen</button></td></tr>
+                    <tr><td><a href="./ap1/rechnen.html">IT-Rechnen</a></td><td class="num">50</td><td class="fort"><span class="balken"><i></i></span><span class="wert"></span><button class="nullen" type="button" hidden>Zurücksetzen</button></td></tr>
+                    <tr><td><a href="./ap1/datenbanken.html">Datenbanken und ERM</a></td><td class="num">43</td><td class="fort"><span class="balken"><i></i></span><span class="wert"></span><button class="nullen" type="button" hidden>Zurücksetzen</button></td></tr>
                 </tbody>
             </table>
         </div>
@@ -111,6 +110,15 @@
         const d = t.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
         document.getElementById('countdown').textContent = r > 0 ? `Noch ${r} ${r === 1 ? 'Tag' : 'Tage'} bis zur Prüfung am ${d}` : `Die AP1 war am ${d}`;
         /* Vorschlag: das Thema, bei dem noch die meisten Prüfungspunkte offen sind */
+        const alt = {}; /* zurückgesetzte Themen, solange man es rückgängig machen kann */
+        document.querySelectorAll('#themen tr').forEach(z => {
+            const n = z.querySelector('a').getAttribute('href').match(/(\w+)\.html/)[1], b = z.querySelector('.nullen'), S = AP1.speicher;
+            b.addEventListener('click', () => {
+                if (alt[n]) { S.set('stand:' + n, alt[n][0]); S.set('summe:' + n, alt[n][1]); delete alt[n]; }
+                else { alt[n] = [S.get('stand:' + n, {}), S.get('summe:' + n, [0, 0])]; S.set('stand:' + n, {}); S.set('summe:' + n, [0, alt[n][1][1]]); }
+                themen();
+            });
+        });
         function themen() {
         let best = null, angefangen = false;
         document.querySelectorAll('#themen tr').forEach(z => {
@@ -119,12 +127,16 @@
             if (anteil) angefangen = true;
             z.querySelector('i').style.width = anteil * 100 + '%';
             z.querySelector('.wert').textContent = anteil ? Math.round(anteil * 100) + ' %' : 'offen';
+            const n = a.getAttribute('href').match(/(\w+)\.html/)[1], b = z.querySelector('.nullen'), da = Object.keys(AP1.speicher.get('stand:' + n, {})).length > 0;
+            if (da) delete alt[n];
+            b.hidden = !da && !alt[n];
+            b.textContent = da ? 'Zurücksetzen' : 'Rückgängig';
+            b.setAttribute('aria-label', `Fortschritt bei ${a.textContent} ${da ? 'zurücksetzen' : 'wiederherstellen'}`);
             if (!best || offen > best.offen) best = { offen, a };
         });
         const w = document.getElementById('weiter');
         w.href = best.a.getAttribute('href');
         w.textContent = (angefangen ? 'Weiter mit ' : 'Anfangen mit ') + best.a.textContent;
-        document.getElementById('grund').textContent = 'Vorschlag, weil dort noch die meisten Prüfungspunkte für dich offen sind.';
         }
         themen();
 
@@ -155,7 +167,7 @@
                 f.addEventListener('keydown', e => { if (e.key === 'Enter') v.click(); });
                 box.replaceChildren(el('p', {}, 'Am PC anfangen und am Handy weitermachen: Erstell einen Lerncode und gib ihn auf dem anderen Gerät ein. Ein Konto brauchst du nicht.'), ...(hinweis ? [hinweis] : []),
                     offen ? el('div', { class: 'verbinden' }, el('label', { for: 'codefeld' }, 'Dein Lerncode'), f, v) : el('div', { class: 'knoepfe' }, knopf('Lerncode erstellen', tu(() => A.neu())), knopf('Ich habe schon einen Code', () => { offen = true; meldung = ''; zeig(); document.getElementById('codefeld').focus(); }, true)),
-                    el('p', { class: 'kam' }, 'Mit einem Lerncode werden deine Punkte, deine getippten Antworten und deine Haken im Lernplan gespeichert.'));
+                    el('p', { class: 'kam' }, 'Mit einem Lerncode werden deine Punkte, getippten Antworten und Haken im Lernplan gespeichert.'));
             }
             document.getElementById('datenhinweis').textContent = c ? 'Dein Fortschritt wird in diesem Browser und unter deinem Lerncode bei Google Firebase gespeichert.' : 'Dein Fortschritt wird nur in diesem Browser gespeichert.';
         }

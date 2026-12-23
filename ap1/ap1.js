@@ -45,9 +45,14 @@ const AP1 = (() => {
             }
             return o;
         }
-        function zurueck(m) {
+        function zurueck(m, l) {
             const obj = {}, ges = {};
+            for (const k in l) {
+                if (k.includes('|')) obj[k.split('|')[0]] ??= {}; /* auch leeren, wenn alles gelöscht wurde */
+                else if (k.startsWith('text:') && m[k] === undefined) speicher.weg(k);
+            }
             for (const [k, v] of Object.entries(m)) {
+                if (v === undefined) continue;
                 const [n, x] = k.split('|');
                 if (x !== undefined) (obj[n] ??= {})[x] = v;
                 else if (k.startsWith('ges:')) ges[k.slice(4)] = v;
@@ -56,10 +61,12 @@ const AP1 = (() => {
             for (const [n, v] of Object.entries(obj)) speicher.set(n, v);
             for (const [s, g] of Object.entries(ges)) speicher.set('summe:' + s, [Object.values(obj['stand:' + s] || {}).reduce((a, b) => a + b, 0), g]);
         }
+        /* l = hier, r = online, b = beim letzten Abgleich. undefined heißt gelöscht oder noch nie da. */
         function einer(l, r, b) {
-            if (l === r || r === undefined) return l;
-            if (l === undefined || l === b) return r;
+            if (l === r) return l;
+            if (l === b) return r;
             if (r === b) return l;
+            if (l === undefined || r === undefined) return l ?? r;
             if (typeof l === 'number') return Math.max(l, r);
             if (typeof l === 'boolean') return l || r;
             return String(l).length >= String(r).length ? l : r;
@@ -80,11 +87,12 @@ const AP1 = (() => {
             }
             const l = flach(), b = speicher.get('basis', {}), m = {}, neu = {}; let hier = false;
             for (const k of new Set([...Object.keys(l), ...Object.keys(r)])) {
+                if (k === 'seit') { m[k] = r[k]; continue; }
                 m[k] = einer(l[k], r[k], b[k]);
-                if (m[k] !== r[k]) neu[k] = m[k];
-                if (m[k] !== l[k] && k !== 'seit') hier = true;
+                if (m[k] !== r[k]) neu[k] = m[k] ?? null; /* null löscht den Wert online */
+                if (m[k] !== l[k]) hier = true;
             }
-            if (hier) { intern = true; try { zurueck(m); } finally { intern = false; } }
+            if (hier) { intern = true; try { zurueck(m, l); } finally { intern = false; } }
             if (Object.keys(neu).length) await schick(c, neu);
             if (c === abgleich.code) speicher.set('basis', m);
             abgleich.fehler = ''; abgleich.zuletzt = new Date();
@@ -117,6 +125,7 @@ const AP1 = (() => {
                 clearTimeout(uhr); uhr = null;
                 const l = flach(), b = speicher.get('basis', {}), n = {};
                 for (const k in l) if (l[k] !== b[k]) n[k] = l[k];
+                for (const k in b) if (!(k in l) && k !== 'seit') n[k] = null;
                 if (Object.keys(n).length) schick(abgleich.code, n, { keepalive: true }).catch(() => { });
             },
             async neu() {
