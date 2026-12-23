@@ -17,44 +17,47 @@
     --ok: #17714a;
     --ok-hell: #dff2e8;
     --rot-hell: #fbe4e4;
+    --probe: #eff3fa;
 }
 
 @media (prefers-color-scheme: dark) {
     :root:not([data-hell]) {
         color-scheme: dark;
-            --blatt: #18222c;
-        --feld: #1f2b36;
-        --karo: #243240;
-        --tinte: #e6edf3;
-        --grau: #a3b3c1;
-        --linie: #3a4a58;
+            --blatt: #1b1b1b;
+        --feld: #272727;
+        --karo: #333333;
+        --tinte: #ececec;
+        --grau: #b0b0b0;
+        --linie: #4a4a4a;
         --stift: #8fb6ff;
-        --stift-hell: #22344f;
-        --auf-stift: #0f1a2b;
+        --stift-hell: #383838;
+        --auf-stift: #141414;
         --rot: #ff8f8b;
         --marker: #74392f;
         --ok: #74d6a5;
         --ok-hell: #1d3b2f;
         --rot-hell: #45272a;
+        --probe: #262626;
     }
 }
 
 :root[data-dunkel] {
     color-scheme: dark;
-    --blatt: #18222c;
-    --feld: #1f2b36;
-    --karo: #243240;
-    --tinte: #e6edf3;
-    --grau: #a3b3c1;
-    --linie: #3a4a58;
+    --blatt: #1b1b1b;
+    --feld: #272727;
+    --karo: #333333;
+    --tinte: #ececec;
+    --grau: #b0b0b0;
+    --linie: #4a4a4a;
     --stift: #8fb6ff;
-    --stift-hell: #22344f;
-    --auf-stift: #0f1a2b;
+    --stift-hell: #383838;
+    --auf-stift: #141414;
     --rot: #ff8f8b;
     --marker: #74392f;
     --ok: #74d6a5;
     --ok-hell: #1d3b2f;
     --rot-hell: #45272a;
+    --probe: #262626;
 }
 
 *, *::before, *::after { box-sizing: border-box }
@@ -215,7 +218,7 @@ textarea { display: block; width: 100%; min-height: 108px; resize: vertical; lin
 .reihe i { font: 400 1.25rem/1 "Kalam", cursive; color: var(--stift); text-align: center }
 
 /* ---------- Labore ---------- */
-.labor { --stift-hell: color-mix(in srgb, var(--stift) 24%, var(--blatt)); background: color-mix(in srgb, var(--stift) 7%, var(--blatt)); border-radius: 10px; padding: 22px clamp(14px, 2.6vw, 26px) 24px; margin: 28px 0 }
+.labor { --stift-hell: color-mix(in srgb, var(--stift) 24%, var(--blatt)); background: var(--probe); border-radius: 10px; padding: 22px clamp(14px, 2.6vw, 26px) 24px; margin: 28px 0 }
 .labor > h3:first-child { margin-top: 0 }
 .labor .kn.leer { background: var(--blatt) }
 .labor .kn.leer:hover { background: var(--stift-hell) }
