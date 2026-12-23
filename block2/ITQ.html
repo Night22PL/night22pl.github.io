@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT-QM & ITIL — Klausurvorbereitung</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Syne:wght@400;700;800&family=Instrument+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0e1a;
+            --surface: #111827;
+            --surface2: #1a2235;
+            --border: #1e2d45;
+            --accent: #00d4ff;
+            --accent2: #7c3aed;
+            --accent3: #10b981;
+            --warn: #f59e0b;
+            --danger: #ef4444;
+            --text: #e2e8f0;
+            --muted: #64748b;
+            --tag-bg: rgba(0, 212, 255, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Instrument Sans', sans-serif;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0a0e1a 0%, #0f1b2d 50%, #0a0e1a 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 2.5rem 2rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -60px;
+            left: 10%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .header-badge {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--accent);
+            background: rgba(0, 212, 255, 0.08);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            padding: 0.25rem 0.75rem;
+            border-radius: 2px;
+            display: inline-block;
+            margin-bottom: 1rem;
+            letter-spacing: 0.1em;
+        }
+
+        h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            font-weight: 800;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #e2e8f0 0%, #00d4ff 60%, #7c3aed 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        nav {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 0 1rem;
+            display: flex;
+            gap: 0;
+            overflow-x: auto;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav button {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.04em;
+            padding: 0.9rem 1rem;
+            background: none;
+            border: none;
+            color: var(--muted);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        nav button:hover {
+            color: var(--text);
+        }
+
+        nav button.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        main {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            transition: border-color 0.2s;
+        }
+
+        .card:hover {
+            border-color: rgba(0, 212, 255, 0.3);
+        }
+
+        .card-accent {
+            border-left: 3px solid var(--accent);
+        }
+
+        .card-purple {
+            border-left: 3px solid var(--accent2);
+        }
+
+        .card-green {
+            border-left: 3px solid var(--accent3);
+        }
+
+        .card-warn {
+            border-left: 3px solid var(--warn);
+        }
+
+        .card-red {
+            border-left: 3px solid var(--danger);
+        }
+
+        .card h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card h2.purple {
+            color: var(--accent2);
+        }
+
+        .card h2.green {
+            color: var(--accent3);
+        }
+
+        .card h2.warn {
+            color: var(--warn);
+        }
+
+        .card h2.red {
+            color: var(--danger);
+        }
+
+        .definition {
+            background: rgba(0, 212, 255, 0.05);
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            border-radius: 6px;
+            padding: 1rem;
+            margin: 0.75rem 0;
+            font-style: italic;
+            color: #cbd5e1;
+        }
+
+        .definition strong {
+            color: var(--accent);
+            font-style: normal;
+        }
+
+        .definition.purple {
+            background: rgba(124, 58, 237, 0.06);
+            border-color: rgba(124, 58, 237, 0.2);
+        }
+
+        .definition.purple strong {
+            color: #a78bfa;
+        }
+
+        .definition.green {
+            background: rgba(16, 185, 129, 0.06);
+            border-color: rgba(16, 185, 129, 0.2);
+        }
+
+        .definition.green strong {
+            color: #34d399;
+        }
+
+        .tag {
+            display: inline-block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.65rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: 3px;
+            margin-right: 0.4rem;
+            margin-bottom: 0.3rem;
+            letter-spacing: 0.05em;
+            background: var(--tag-bg);
+            color: var(--accent);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .tag.purple {
+            background: rgba(124, 58, 237, 0.12);
+            color: #a78bfa;
+            border-color: rgba(124, 58, 237, 0.2);
+        }
+
+        .tag.green {
+            background: rgba(16, 185, 129, 0.1);
+            color: #34d399;
+            border-color: rgba(16, 185, 129, 0.2);
+        }
+
+        .tag.warn {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warn);
+            border-color: rgba(245, 158, 11, 0.25);
+        }
+
+        .tag.red {
+            background: rgba(239, 68, 68, 0.1);
+            color: #f87171;
+            border-color: rgba(239, 68, 68, 0.25);
+        }
+
+        ul.checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        ul.checklist li {
+            padding: 0.35rem 0 0.35rem 1.5rem;
+            position: relative;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        ul.checklist li:last-child {
+            border-bottom: none;
+        }
+
+        ul.checklist li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        ul.checklist.purple li::before {
+            color: #a78bfa;
+        }
+
+        ul.checklist.green li::before {
+            color: #34d399;
+        }
+
+        ul.checklist.warn li::before {
+            color: var(--warn);
+        }
+
+        .grid2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .grid3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media(max-width:700px) {
+
+            .grid2,
+            .grid3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.08), rgba(124, 58, 237, 0.06));
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin: 1rem 0;
+        }
+
+        .mono {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent);
+        }
+
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        details {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+
+        details:hover {
+            border-color: rgba(0, 212, 255, 0.25);
+        }
+
+        details[open] {
+            border-color: rgba(0, 212, 255, 0.4);
+        }
+
+        summary {
+            padding: 1rem 1.25rem;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            list-style: none;
+            user-select: none;
+            font-size: 0.95rem;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::before {
+            content: '+';
+            font-family: 'IBM Plex Mono', monospace;
+            color: var(--accent);
+            font-size: 1.1rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        details[open] summary::before {
+            content: '−';
+        }
+
+        .details-body {
+            padding: 0 1.25rem 1.25rem;
+            color: #cbd5e1;
+            font-size: 0.93rem;
+        }
+
+        .details-body ul {
+            margin-top: 0.5rem;
+        }
+
+        /* RACI TABLE */
+        .raci-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            margin-top: 0.75rem;
+        }
+
+        .raci-table th {
+            background: var(--surface2);
+            color: var(--accent);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            padding: 0.6rem 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .raci-table td {
+            padding: 0.5rem 0.75rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            color: #cbd5e1;
+        }
+
+        .raci-table tr:hover td {
+            background: rgba(0, 212, 255, 0.03);
+        }
+
+        .raci-badge {
+            display: inline-block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.15rem 0.4rem;
+            border-radius: 3px;
+        }
+
+        .raci-r {
+            background: rgba(0, 212, 255, 0.15);
+            color: var(--accent);
+        }
+
+        .raci-a {
+            background: rgba(124, 58, 237, 0.15);
+            color: #a78bfa;
+        }
+
+        .raci-c {
+            background: rgba(16, 185, 129, 0.12);
+            color: #34d399;
+        }
+
+        .raci-i {
+            background: rgba(245, 158, 11, 0.12);
+            color: var(--warn);
+        }
+
+        /* PDCA visual */
+        .pdca-visual {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background: var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+        }
+
+        .pdca-cell {
+            background: var(--surface2);
+            padding: 1.25rem;
+            text-align: center;
+        }
+
+        .pdca-letter {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+
+        .pdca-cell:nth-child(1) .pdca-letter {
+            color: var(--accent);
+        }
+
+        .pdca-cell:nth-child(2) .pdca-letter {
+            color: var(--accent2);
+        }
+
+        .pdca-cell:nth-child(3) .pdca-letter {
+            color: var(--accent3);
+        }
+
+        .pdca-cell:nth-child(4) .pdca-letter {
+            color: var(--warn);
+        }
+
+        .pdca-word {
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .pdca-desc {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        /* CSI steps */
+        .csi-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            margin: 1rem 0;
+        }
+
+        .csi-step {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .csi-step:last-child {
+            border-bottom: none;
+        }
+
+        .csi-num {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent);
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.25);
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .csi-content strong {
+            display: block;
+            font-size: 0.9rem;
+            margin-bottom: 0.2rem;
+            color: var(--text);
+        }
+
+        .csi-content span {
+            font-size: 0.83rem;
+            color: var(--muted);
+        }
+
+        /* Overview grid */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .ov-card {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.25rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .ov-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(0, 212, 255, 0.3);
+        }
+
+        .ov-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .ov-card h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .ov-card p {
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-top: 0.25rem;
+        }
+
+        /* QUIZ */
+        .quiz-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .quiz-progress {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            border-radius: 2px;
+            transition: width 0.4s ease;
+        }
+
+        .quiz-score-badge {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+
+        .question-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 1rem;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .q-number {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--muted);
+            margin-bottom: 0.75rem;
+        }
+
+        .q-text {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            flex: 1;
+            line-height: 1.4;
+        }
+
+        .q-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .q-option {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.85rem 1rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-align: left;
+            color: var(--text);
+            font-size: 0.9rem;
+            font-family: 'Instrument Sans', sans-serif;
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+        }
+
+        .q-option:hover:not(:disabled) {
+            border-color: var(--accent);
+            background: rgba(0, 212, 255, 0.06);
+        }
+
+        .q-option.correct {
+            border-color: var(--accent3);
+            background: rgba(16, 185, 129, 0.1);
+            color: #34d399;
+        }
+
+        .q-option.wrong {
+            border-color: var(--danger);
+            background: rgba(239, 68, 68, 0.1);
+            color: #fca5a5;
+        }
+
+        .q-option:disabled {
+            cursor: default;
+        }
+
+        .opt-letter {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--muted);
+            min-width: 18px;
+            margin-top: 2px;
+        }
+
+        .q-option.correct .opt-letter {
+            color: var(--accent3);
+        }
+
+        .q-option.wrong .opt-letter {
+            color: var(--danger);
+        }
+
+        .feedback-box {
+            border-radius: 6px;
+            padding: 0.9rem 1rem;
+            margin-top: 1rem;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            display: none;
+        }
+
+        .feedback-box.show {
+            display: block;
+        }
+
+        .feedback-box.correct-fb {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #6ee7b7;
+        }
+
+        .feedback-box.wrong-fb {
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+            color: #fca5a5;
+        }
+
+        .quiz-controls {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            padding: 0.65rem 1.5rem;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #000;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background: #00b8e0;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            color: var(--text);
+            border-color: var(--muted);
+        }
+
+        .quiz-result {
+            text-align: center;
+            padding: 3rem 1rem;
+            display: none;
+        }
+
+        .quiz-result.show {
+            display: block;
+        }
+
+        .result-score {
+            font-family: 'Syne', sans-serif;
+            font-size: 5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .result-label {
+            font-size: 1.2rem;
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+
+        .result-msg {
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            color: var(--text);
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: var(--accent);
+            color: #000;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+            z-index: 200;
+        }
+
+        .scroll-top.show {
+            display: flex;
+        }
+
+        .chapter-badge {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--muted);
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            padding: 0.15rem 0.5rem;
+            border-radius: 2px;
+            margin-bottom: 1rem;
+            display: inline-block;
+            letter-spacing: 0.08em;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-badge">KLAUSURVORBEREITUNG // IT-QUALITÄTSMANAGEMENT</div>
+        <h1>IT-QM & ITIL Lernzettel</h1>
+        <p class="subtitle">QM-Grundlagen · PDCA & KVP · Six Sigma · ITIL SVS · Service Management · 9 Practices · Quiz
+        </p>
+    </header>
+
+    <nav>
+        <button class="active" onclick="showSection('overview',this)">📊 Übersicht</button>
+        <button onclick="showSection('basics',this)">📐 Grundlagen QM</button>
+        <button onclick="showSection('kvp',this)">🔁 KVP-Vertiefung</button>
+        <button onclick="showSection('svcmgmt',this)">⚙️ Service Mgmt</button>
+        <button onclick="showSection('practices',this)">🛠️ ITIL Practices</button>
+        <button onclick="showSection('svs',this)">🏗️ SVS & Dimensionen</button>
+        <button onclick="showSection('quiz',this)">🎯 Quiz</button>
+    </nav>
+
+    <main>
+
+        <!-- ===== OVERVIEW ===== -->
+        <div id="overview" class="section active">
+            <p class="section-title">Schnellübersicht aller Klausurinhalte</p>
+
+            <div class="overview-grid">
+                <div class="ov-card" onclick="showSection('basics',document.querySelector('nav button:nth-child(2)'))">
+                    <div class="ov-icon">📐</div>
+                    <h3>Grundlagen QM</h3>
+                    <p>Definitionen, ISO, TQM, Six Sigma</p>
+                </div>
+                <div class="ov-card" onclick="showSection('kvp',document.querySelector('nav button:nth-child(3)'))">
+                    <div class="ov-icon">🔁</div>
+                    <h3>KVP-Vertiefung</h3>
+                    <p>Poka Yoke, CSI, Maßnahmenliste</p>
+                </div>
+                <div class="ov-card" onclick="showSection('svcmgmt',document.querySelector('nav button:nth-child(4)'))">
+                    <div class="ov-icon">⚙️</div>
+                    <h3>Service Management</h3>
+                    <p>Grundlagen, Begriffe, RACI</p>
+                </div>
+                <div class="ov-card"
+                    onclick="showSection('practices',document.querySelector('nav button:nth-child(5)'))">
+                    <div class="ov-icon">🧠</div>
+                    <h3>Knowledge Mgmt</h3>
+                    <p>SKMS, KEDB, Wissenserhalt</p>
+                </div>
+                <div class="ov-card"
+                    onclick="showSection('practices',document.querySelector('nav button:nth-child(5)'))">
+                    <div class="ov-icon">🔄</div>
+                    <h3>Continual Improvement</h3>
+                    <p>KVP / PDCA in ITIL</p>
+                </div>
+                <div class="ov-card"
+                    onclick="showSection('practices',document.querySelector('nav button:nth-child(5)'))">
+                    <div class="ov-icon">🔀</div>
+                    <h3>Change Enablement</h3>
+                    <p>Standard / Normal / Emergency</p>
+                </div>
+                <div class="ov-card"
+                    onclick="showSection('practices',document.querySelector('nav button:nth-child(5)'))">
+                    <div class="ov-icon">🔥</div>
+                    <h3>Incident Management</h3>
+                    <p>Störungen schnell beheben</p>
+                </div>
+                <div class="ov-card"
+                    onclick="showSection('practices',document.querySelector('nav button:nth-child(5)'))">
+                    <div class="ov-icon">🔍</div>
+                    <h3>Problem Management</h3>
+                    <p>Ursachen dauerhaft eliminieren</p>
+                </div>
+                <div class="ov-card"
+                    onclick="showSection('practices',document.querySelector('nav button:nth-child(5)'))">
+                    <div class="ov-icon">🖥️</div>
+                    <h3>Service Desk</h3>
+                    <p>Single Point of Contact</p>
+                </div>
+                <div class="ov-card"
+                    onclick="showSection('practices',document.querySelector('nav button:nth-child(5)'))">
+                    <div class="ov-icon">🗄️</div>
+                    <h3>Service Configuration</h3>
+                    <p>CMDB & CIs verwalten</p>
+                </div>
+                <div class="ov-card"
+                    onclick="showSection('practices',document.querySelector('nav button:nth-child(5)'))">
+                    <div class="ov-icon">🔒</div>
+                    <h3>IT Security Mgmt</h3>
+                    <p>CIA-Triade schützen</p>
+                </div>
+                <div class="ov-card" onclick="showSection('svs',document.querySelector('nav button:nth-child(6)'))">
+                    <div class="ov-icon">🏗️</div>
+                    <h3>SVS & 4 Dimensionen</h3>
+                    <p>ITIL-Architektur</p>
+                </div>
+            </div>
+
+            <div class="card card-accent">
+                <h2>🔑 Qualität — Kerndefinition</h2>
+                <div class="definition"><strong>DIN EN ISO 9000:2015</strong>: „Grad, in dem ein Satz inhärenter
+                    Merkmale eines Objekts <strong>Anforderungen erfüllt</strong>."</div>
+                <p style="color:var(--muted);font-size:0.88rem;">→ Qualität = wie gut ein Produkt / eine Dienstleistung
+                    den Erwartungen entspricht. Subjektive Kundenwahrnehmung spielt eine zentrale Rolle.</p>
+            </div>
+
+            <div class="card card-purple">
+                <h2 class="purple">🏗️ PDCA-Zyklus (Deming-Kreis)</h2>
+                <div class="pdca-visual">
+                    <div class="pdca-cell">
+                        <div class="pdca-letter">P</div>
+                        <div class="pdca-word">Plan</div>
+                        <div class="pdca-desc">Ziele & Maßnahmen definieren (SMART)</div>
+                    </div>
+                    <div class="pdca-cell">
+                        <div class="pdca-letter">D</div>
+                        <div class="pdca-word">Do</div>
+                        <div class="pdca-desc">Maßnahmen umsetzen</div>
+                    </div>
+                    <div class="pdca-cell">
+                        <div class="pdca-letter">C</div>
+                        <div class="pdca-word">Check</div>
+                        <div class="pdca-desc">Ergebnisse überprüfen & messen</div>
+                    </div>
+                    <div class="pdca-cell">
+                        <div class="pdca-letter">A</div>
+                        <div class="pdca-word">Act</div>
+                        <div class="pdca-desc">Standardisieren oder anpassen</div>
+                    </div>
+                </div>
+                <p style="color:var(--muted);font-size:0.85rem;">Erweiterung: <span class="mono">SDCA</span> =
+                    Standardize–Do–Check–Act (Standard festschreiben)</p>
+            </div>
+
+            <div class="highlight-box">
+                <p
+                    style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--accent);margin-bottom:0.5rem;">
+                    // MERKHILFE — ITIL SVS Kernkomponenten</p>
+                <p style="font-size:0.9rem;"><span class="tag">Grundprinzipien</span><span
+                        class="tag">Governance</span><span class="tag">Service-Wertschöpfungskette</span><span
+                        class="tag">Practices</span><span class="tag">Kont. Verbesserung</span></p>
+                <p style="font-size:0.85rem;color:var(--muted);margin-top:0.75rem;">Die 4 Dimensionen: <strong
+                        style="color:var(--text)">Organisationen & Menschen</strong> · <strong
+                        style="color:var(--text)">Information & Technologie</strong> · <strong
+                        style="color:var(--text)">Partner & Lieferanten</strong> · <strong
+                        style="color:var(--text)">Wertströme & Prozesse</strong></p>
+            </div>
+        </div>
+
+        <!-- ===== BASICS ===== -->
+        <div id="basics" class="section">
+            <p class="section-title">Grundlagen Qualitätsmanagement</p>
+            <div class="chapter-badge">KAPITEL 1–3</div>
+
+            <div class="card card-accent">
+                <h2>📖 Definitionen & Begriffe</h2>
+                <div class="definition"><strong>Qualität</strong> (ISO 9000:2015): „Grad, in dem ein Satz inhärenter
+                    Merkmale eines Objekts Anforderungen erfüllt." — Die subjektive Kundenwahrnehmung kann von
+                    objektiven Merkmalen abweichen.</div>
+                <div class="definition"><strong>TQM – Total Quality Management</strong>: Qualitätsmanagement, das die
+                    <em>gesamte Organisation</em> einschließt. Ziel: Kundenzufriedenheit + langfristiger Geschäftserfolg
+                    durch Mitwirkung aller Mitglieder.</div>
+                <div class="definition"><strong>Six Sigma</strong>: Strategie zur Qualitätsverbesserung durch
+                    Verminderung von Fehlern in Prozessen. Ziel: &lt; 3,4 Fehler pro Million Möglichkeiten (ppm).
+                    Basiert auf <strong>DMAIC</strong>-Prinzip (Define–Measure–Analyze–Improve–Control).</div>
+                <div class="definition"><strong>KVP / Kaizen</strong>: Kontinuierlicher Verbesserungsprozess. Kai
+                    (Veränderung) + Zen (zum Besseren). Stetige Generierung kleiner Verbesserungen durch alle
+                    Mitarbeiter.</div>
+            </div>
+
+            <div class="grid2">
+                <div class="card card-purple">
+                    <h2 class="purple">🎯 SMART-Ziele</h2>
+                    <ul class="checklist purple">
+                        <li><strong>S</strong>pezifisch</li>
+                        <li><strong>M</strong>essbar</li>
+                        <li><strong>A</strong>ttraktiv</li>
+                        <li><strong>R</strong>ealistisch</li>
+                        <li><strong>T</strong>erminiert</li>
+                    </ul>
+                </div>
+                <div class="card card-green">
+                    <h2 class="green">📋 ISO 9001 — 10 Abschnitte</h2>
+                    <ul class="checklist green">
+                        <li>4: Kontext der Organisation</li>
+                        <li>5: Führung</li>
+                        <li>6: Planung</li>
+                        <li>7: Unterstützung</li>
+                        <li>8: Betrieb</li>
+                        <li>9: Bewertung der Leistung</li>
+                        <li>10: Verbesserung</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card card-warn">
+                <h2 class="warn">⚠️ Nichtqualität als Unternehmensrisiko</h2>
+                <ul class="checklist warn">
+                    <li>Fehlerhafte Planung, mangelnde Überwachung & Kommunikation</li>
+                    <li>Fehlende Motivation und Arbeitsverantwortung</li>
+                    <li>Nichtbeachtung von Kundenforderungen</li>
+                </ul>
+                <div style="margin-top:0.75rem;font-size:0.83rem;color:var(--muted);">
+                    <strong style="color:var(--warn)">Praxisbeispiel VW:</strong> Abgasskandal — Softwaremanipulation
+                    auf Prüfstand erkannt. Software erkannte Testbedingungen und aktivierte Abgasreinigung nur dann.
+                    Folge: Strafen in Milliardenhöhe, Glaubwürdigkeitsverlust.<br><br>
+                    <strong style="color:var(--warn)">Praxisbeispiel BMW:</strong> 2018 Fahrzeugbrände in Südkorea durch
+                    undichte AGR-Ventile. 1,6 Mio. Rückrufe weltweit, Strafe in Millionenhöhe wegen zu später
+                    Rückrufaktion.
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📜 Geschichte des Qualitätsmanagements</h2>
+                <details>
+                    <summary>Antike & Mittelalter</summary>
+                    <div class="details-body">Normung von Längen & Gewichten als erste objektive Qualitätsgarantie.
+                        Gütesiegel und Markennamen entstehen. Im Mittelalter überwachten Gilden & Zünfte die Qualität —
+                        Meister war für Erstellung UND Qualität selbst verantwortlich (keine Trennung).</div>
+                </details>
+                <details>
+                    <summary>Industrialisierung (19. Jh.) & Taylorismus</summary>
+                    <div class="details-body">Taylor: Arbeitsteilung durch Bewegungs- und Zeitstudien → Trennung von
+                        Arbeitsausführung und -kontrolle. Qualität durch Endkontrolle gesichert. Bekannte
+                        Qualitätsgaranten: Bosch, Krupp, Daimler, Siemens, Ford.</div>
+                </details>
+                <details>
+                    <summary>Nach 1945 — Japan & Deming</summary>
+                    <div class="details-body">Japanische Industrie adoptiert mit Hilfe von <strong>Dr. Deming & Dr.
+                            Juran</strong> einen neuen Weg: Qualität als Managementaufgabe. Geburt des PDCA-Zyklus und
+                        von Kaizen. Ab 1965: gestiegene Ansprüche, differenzierte Angebote. Ab 1970er: Trend zu Qualität
+                        & Preiswertigkeit.</div>
+                </details>
+                <details>
+                    <summary>Heute — ISO & TQM</summary>
+                    <div class="details-body">ISO 9000-Reihe seit 1987. Über 917.000 zertifizierte Unternehmen weltweit.
+                        Trend zu Business Excellence (TQM). Neue Faktoren: Nachhaltigkeit, Lieferkettensicherung,
+                        Klimaverträglichkeit, Umweltmanagement (DIN EN ISO 19011).</div>
+                </details>
+            </div>
+
+            <div class="card card-accent">
+                <h2>📊 Six Sigma — DMAIC im Detail</h2>
+                <span class="tag">Verfahren</span><span class="tag">Statistisch</span>
+                <div class="grid2" style="margin-top:0.75rem">
+                    <div>
+                        <p
+                            style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--accent);margin-bottom:0.5rem">
+                            // DMAIC-PHASEN</p>
+                        <ul class="checklist">
+                            <li><strong>D</strong>efine – Problem & Kundenwunsch definieren</li>
+                            <li><strong>M</strong>easure – Ist-Zustand messen</li>
+                            <li><strong>A</strong>nalyze – Ursachen analysieren</li>
+                            <li><strong>I</strong>mprove – Lösungen entwickeln & umsetzen</li>
+                            <li><strong>C</strong>ontrol – Ergebnisse absichern & überwachen</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p
+                            style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--accent);margin-bottom:0.5rem">
+                            // KENNZAHLEN</p>
+                        <ul class="checklist">
+                            <li>Name kommt von Standardabweichung σ</li>
+                            <li>Ziel: &lt; 3,4 Fehler pro Mio. Möglichkeiten</li>
+                            <li>Verbesserungspotenzial: bis zu 25 % des Umsatzes</li>
+                            <li>Entwickelt von Motorola & General Electric</li>
+                            <li>Rollen: Champion, Black Belt, Green Belt</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== KVP VERTIEFUNG ===== -->
+        <div id="kvp" class="section">
+            <p class="section-title">KVP-Vertiefung & Instrumente</p>
+            <div class="chapter-badge">KAPITEL 4</div>
+
+            <div class="card card-purple">
+                <h2 class="purple">🛡️ Poka Yoke — Fehler unmöglich machen</h2>
+                <span class="tag purple">Exkurs</span><span class="tag purple">Fehlervermeidung</span>
+                <div class="definition purple"><strong>Definition</strong>: Poka Yoke (jap.: „Narren-sicher") ist eine
+                    Methode zur <strong>Fehlervermeidung durch technische oder gestalterische Maßnahmen</strong>, die es
+                    unmöglich oder sehr schwer machen, einen Fehler zu begehen.</div>
+                <div class="grid2" style="margin-top:0.75rem">
+                    <div>
+                        <p
+                            style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#a78bfa;margin-bottom:0.5rem">
+                            // PRINZIPIEN</p>
+                        <ul class="checklist purple">
+                            <li><strong>Prevention</strong>: Fehler physisch verhindern (USB-Stecker nur in einer
+                                Richtung)</li>
+                            <li><strong>Detection</strong>: Fehler sofort sichtbar machen (Alarm, Warnung)</li>
+                            <li><strong>Correction</strong>: Automatische Korrektur auslösen</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p
+                            style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#a78bfa;margin-bottom:0.5rem">
+                            // BEISPIELE</p>
+                        <ul class="checklist purple">
+                            <li>Asymmetrische Stecker (nur richtig herum einsteckbar)</li>
+                            <li>Passwortstrengeanzeige (Detection)</li>
+                            <li>Sicherheitsabfrage vor Dateilöschen</li>
+                            <li>Pflichtfelder in Formularen</li>
+                            <li>Kindersicherungen an Medikamenten</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="highlight-box" style="margin-top:0.75rem">
+                    <p style="font-size:0.85rem;">💡 <strong>Merkhilfe</strong>: Poka = unbeabsichtigter Fehler · Yoke =
+                        vermeiden. Ziel: Zero Defects durch smarte Konstruktion, nicht durch Kontrolle.</p>
+                </div>
+            </div>
+
+            <div class="card card-accent">
+                <h2>🔧 Methoden und Techniken des KVP</h2>
+                <div class="grid2">
+                    <div>
+                        <details>
+                            <summary>5-Why-Methode</summary>
+                            <div class="details-body">Wurzelursachenanalyse: „Warum ist das passiert?" wird 5× gestellt,
+                                um die eigentliche Ursache zu finden — nicht nur das Symptom zu
+                                bekämpfen.<br><br><em>Beispiel: Server ausgefallen → Festplatte voll → Logs nie
+                                    bereinigt → kein Monitoring → kein Prozess definiert → ✓ Ursache!</em></div>
+                        </details>
+                        <details>
+                            <summary>Ishikawa / Fishbone-Diagramm</summary>
+                            <div class="details-body">Ursache-Wirkungs-Diagramm. 6 Ursachenkategorien (6M): Mensch,
+                                Maschine, Material, Methode, Milieu (Umgebung), Messung. Hilft, alle möglichen Ursachen
+                                eines Problems strukturiert zu visualisieren.</div>
+                        </details>
+                        <details>
+                            <summary>Pareto-Analyse (80-20-Regel)</summary>
+                            <div class="details-body">80 % der Probleme werden durch 20 % der Ursachen verursacht.
+                                Pareto-Diagramm zeigt Fehler nach Häufigkeit sortiert → priorisiert die wichtigsten
+                                Verbesserungsfelder.</div>
+                        </details>
+                    </div>
+                    <div>
+                        <details>
+                            <summary>Qualitätszirkel</summary>
+                            <div class="details-body">Kleine Gruppen von Mitarbeitern (~5–10), die sich regelmäßig
+                                treffen, um Probleme in ihrem Arbeitsbereich zu identifizieren und Lösungen
+                                vorzuschlagen. Stärkt Mitarbeiterbeteiligung.</div>
+                        </details>
+                        <details>
+                            <summary>Benchmarking</summary>
+                            <div class="details-body">Vergleich der eigenen Prozesse und Leistungen mit
+                                Best-Practice-Unternehmen (intern, wettbewerbsbezogen oder generisch). Ziel: Lücken
+                                identifizieren und Verbesserungsziele setzen.</div>
+                        </details>
+                        <details>
+                            <summary>Wertstromanalyse (VSM)</summary>
+                            <div class="details-body">Visualisierung aller Schritte eines Prozesses (material- und
+                                informationsflussbasiert), um Verschwendung (Muda) zu identifizieren. 7 Arten der
+                                Verschwendung: Transport, Bestand, Bewegung, Warten, Überproduktion, Überbearbeitung,
+                                Fehler.</div>
+                        </details>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card card-green">
+                <h2 class="green">📈 Der CSI-Ansatz — Continual Service Improvement</h2>
+                <span class="tag green">ITIL</span><span class="tag green">7 Schritte</span>
+                <div class="definition green"><strong>Definition</strong>: Der CSI-Ansatz (Continual Service
+                    Improvement) beschreibt einen <strong>7-Schritte-Verbesserungsprozess</strong>, der systematisch
+                    Verbesserungsmöglichkeiten identifiziert, analysiert und umsetzt.</div>
+                <div class="csi-steps">
+                    <div class="csi-step">
+                        <div class="csi-num">1</div>
+                        <div class="csi-content"><strong>Was soll verbessert
+                                werden?</strong><span>Verbesserungsmöglichkeit aus Geschäftsstrategie ableiten</span>
+                        </div>
+                    </div>
+                    <div class="csi-step">
+                        <div class="csi-num">2</div>
+                        <div class="csi-content"><strong>Was kann gemessen werden?</strong><span>KPIs und Messmethoden
+                                definieren</span></div>
+                    </div>
+                    <div class="csi-step">
+                        <div class="csi-num">3</div>
+                        <div class="csi-content"><strong>Daten sammeln</strong><span>Rohdaten erheben (Qualität, Zeit,
+                                Kosten)</span></div>
+                    </div>
+                    <div class="csi-step">
+                        <div class="csi-num">4</div>
+                        <div class="csi-content"><strong>Daten verarbeiten</strong><span>Rohdaten in verwertbare
+                                Informationen umwandeln</span></div>
+                    </div>
+                    <div class="csi-step">
+                        <div class="csi-num">5</div>
+                        <div class="csi-content"><strong>Daten analysieren</strong><span>Trends, Lücken und
+                                Zusammenhänge erkennen</span></div>
+                    </div>
+                    <div class="csi-step">
+                        <div class="csi-num">6</div>
+                        <div class="csi-content"><strong>Präsentieren & kommunizieren</strong><span>Ergebnisse an
+                                Stakeholder berichten, Maßnahmen vorschlagen</span></div>
+                    </div>
+                    <div class="csi-step">
+                        <div class="csi-num">7</div>
+                        <div class="csi-content"><strong>Verbesserungen umsetzen</strong><span>Maßnahmen implementieren
+                                → Schritt 1 beginnt erneut</span></div>
+                    </div>
+                </div>
+                <div style="margin-top:0.75rem;font-size:0.83rem;color:var(--muted)">💡 Der CSI-Ansatz ist <strong
+                        style="color:var(--text)">deckungsgleich mit dem PDCA-Zyklus</strong> und dem ITIL Continual
+                    Improvement. Er schließt den Kreis zwischen Messen und Handeln.</div>
+            </div>
+
+            <div class="card card-warn">
+                <h2 class="warn">📋 KVP-Instrument: Maßnahmenliste</h2>
+                <span class="tag warn">Werkzeug</span>
+                <div class="definition" style="border-color:rgba(245,158,11,0.2);background:rgba(245,158,11,0.05);">
+                    <strong style="color:var(--warn)">Definition</strong>: Die Maßnahmenliste (auch:
+                    Verbesserungsregister / Continual Improvement Register <strong
+                        style="color:var(--warn)">CIR</strong>) ist ein zentrales Dokument zur Erfassung, Priorisierung
+                    und Nachverfolgung aller Verbesserungsmaßnahmen.</div>
+                <p style="font-size:0.85rem;margin-bottom:0.75rem;color:var(--muted)">Pflichtfelder einer vollständigen
+                    Maßnahmenliste:</p>
+                <div class="grid2">
+                    <ul class="checklist warn">
+                        <li><strong>Nr.</strong> – Eindeutige Nummerierung</li>
+                        <li><strong>Feststellung (IST)</strong> – Was ist das Problem?</li>
+                        <li><strong>Maßnahme</strong> – Was wird konkret getan?</li>
+                        <li><strong>Verantwortlich / Mitarbeit</strong> – Wer ist zuständig?</li>
+                    </ul>
+                    <ul class="checklist warn">
+                        <li><strong>Termin</strong> – Bis wann wird umgesetzt?</li>
+                        <li><strong>Status</strong> – Offen / In Bearbeitung / Erledigt</li>
+                        <li><strong>Priorität</strong> – Hoch / Mittel / Niedrig</li>
+                        <li><strong>Kennzahl</strong> – Wie wird Erfolg gemessen?</li>
+                    </ul>
+                </div>
+                <div class="highlight-box" style="margin-top:0.75rem">
+                    <p style="font-size:0.83rem;">🎓 <strong>Klausurrelevanz:</strong> Aufgabe „QM in der WG" — PDCA
+                        anwenden, Maßnahmenliste mit Feststellungen, Verantwortlichen, Terminen, KPIs und Zielerreichung
+                        ausfüllen.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SERVICE MANAGEMENT ===== -->
+        <div id="svcmgmt" class="section">
+            <p class="section-title">Grundlagen des Service Managements</p>
+            <div class="chapter-badge">KAPITEL 6</div>
+
+            <div class="card card-accent">
+                <h2>📖 Grundlagen & Schlüsselbegriffe</h2>
+                <div class="definition"><strong>Service</strong>: Ein Mittel zur gemeinsamen Wertschöpfung, indem
+                    Ergebnisse ermöglicht werden, die Kunden erzielen möchten, ohne dass diese bestimmte Kosten und
+                    Risiken selbst managen müssen.</div>
+                <div class="definition"><strong>Service Management</strong>: Eine Reihe spezialisierter
+                    organisatorischer Fähigkeiten zur Erbringung von Mehrwert für Kunden in Form von Services.</div>
+                <div class="definition"><strong>Wert (Value)</strong>: Das wahrgenommene Nutzen-Ergebnis einer
+                    Service-Erbringung. Wert entsteht immer <em>gemeinsam</em> zwischen Anbieter und Konsument (Value
+                    Co-Creation).</div>
+                <div class="grid2" style="margin-top:1rem">
+                    <div>
+                        <p
+                            style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--accent);margin-bottom:0.5rem">
+                            // KERNBEGRIFFE</p>
+                        <ul class="checklist">
+                            <li><strong>Utility</strong>(Nützlichkeit): Was der Service leistet — „fit for purpose"</li>
+                            <li><strong>Warranty</strong> (Garantie): Wie zuverlässig — „fit for use"</li>
+                            <li><strong>Output</strong>: Direkte Ergebnisse einer Aktivität</li>
+                            <li><strong>Outcome</strong>: Nutzen / Wirkung für den Kunden</li>
+                            <li><strong>Risk</strong>: Möglichkeit eines Schadens oder Verlusts</li>
+                            <li><strong>Cost</strong>: Aufwand, den der Konsument trägt</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p
+                            style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--accent);margin-bottom:0.5rem">
+                            // SERVICE-BEZIEHUNGEN</p>
+                        <ul class="checklist">
+                            <li><strong>Service Provider</strong>: Erbringt Services</li>
+                            <li><strong>Service Consumer</strong>: Nutzt Services (= Kunde + Endnutzer)</li>
+                            <li><strong>Sponsor</strong>: Genehmigt Budget für Services</li>
+                            <li><strong>Service Offering</strong>: Das konkrete Angebot (Produkte, Ressourcen, Aktionen)
+                            </li>
+                            <li><strong>Service Level Agreement (SLA)</strong>: Vereinbarte Qualitätsziele</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card card-purple">
+                <h2 class="purple">👥 Rollen & Verantwortlichkeiten</h2>
+                <div class="definition purple"><strong>Rolle</strong>: Eine definierte Position, die bestimmte Aufgaben,
+                    Befugnisse und Verantwortlichkeiten bündelt. Eine Person kann mehrere Rollen einnehmen.</div>
+                <div class="grid2" style="margin-top:0.75rem">
+                    <div>
+                        <p
+                            style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#a78bfa;margin-bottom:0.5rem">
+                            // TYPISCHE ROLLEN IN ITIL</p>
+                        <ul class="checklist purple">
+                            <li><strong>Process Owner</strong>: Verantwortlich für Design und Leistung eines Prozesses
+                            </li>
+                            <li><strong>Service Owner</strong>: Verantwortlich für einen bestimmten Service</li>
+                            <li><strong>Process Manager</strong>: Stellt sicher, dass Aktivitäten ausgeführt werden</li>
+                            <li><strong>Practice Manager</strong>: Verantwortlich für eine ITIL-Practice</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p
+                            style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#a78bfa;margin-bottom:0.5rem">
+                            // UNTERSCHIED ROLLE vs. PERSON</p>
+                        <ul class="checklist purple">
+                            <li>Eine Person kann mehrere Rollen haben (z.B. Service Owner + Process Manager)</li>
+                            <li>Eine Rolle kann von mehreren Personen geteilt werden (z.B. im Schichtbetrieb)</li>
+                            <li>Rollen werden in der Regel im RACI-Modell dokumentiert</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card card-green">
+                <h2 class="green">📊 Das RACI-Modell</h2>
+                <span class="tag green">Verantwortlichkeitsmatrix</span>
+                <div class="definition green"><strong>RACI</strong> ist ein Modell zur Klärung von Verantwortlichkeiten
+                    in Prozessen. Für jede Aktivität wird festgelegt, wer welche Rolle hat.</div>
+
+                <div class="grid2" style="margin-top:0.75rem;margin-bottom:1rem">
+                    <div style="background:var(--surface2);border-radius:6px;padding:1rem;">
+                        <p style="margin-bottom:0.5rem"><span class="raci-badge raci-r">R</span> <strong>Responsible
+                                (Durchführend)</strong></p>
+                        <p style="font-size:0.85rem;color:var(--muted)">Wer führt die Aufgabe tatsächlich aus? Kann
+                            mehrere Personen haben. Trägt die operative Verantwortung.</p>
+                    </div>
+                    <div style="background:var(--surface2);border-radius:6px;padding:1rem;">
+                        <p style="margin-bottom:0.5rem"><span class="raci-badge raci-a">A</span> <strong>Accountable
+                                (Gesamtverantwortlich)</strong></p>
+                        <p style="font-size:0.85rem;color:var(--muted)">Wer trägt die Gesamtverantwortung? Nur genau
+                            eine Person pro Aufgabe! Muss das Ergebnis genehmigen/verantworten.</p>
+                    </div>
+                    <div style="background:var(--surface2);border-radius:6px;padding:1rem;">
+                        <p style="margin-bottom:0.5rem"><span class="raci-badge raci-c">C</span> <strong>Consulted
+                                (Konsultiert)</strong></p>
+                        <p style="font-size:0.85rem;color:var(--muted)">Wer wird vorher um Rat gefragt? Gibt Input und
+                            Expertise. Bidirektionale Kommunikation.</p>
+                    </div>
+                    <div style="background:var(--surface2);border-radius:6px;padding:1rem;">
+                        <p style="margin-bottom:0.5rem"><span class="raci-badge raci-i">I</span> <strong>Informed
+                                (Informiert)</strong></p>
+                        <p style="font-size:0.85rem;color:var(--muted)">Wer wird über Ergebnisse informiert? Nur
+                            Einwegkommunikation. Kein aktiver Input erforderlich.</p>
+                    </div>
+                </div>
+
+                <p style="font-size:0.85rem;font-weight:600;margin-bottom:0.5rem;color:var(--text)">Beispiel-RACI:
+                    Incident-Prozess</p>
+                <table class="raci-table">
+                    <thead>
+                        <tr>
+                            <th>Aktivität</th>
+                            <th>Service Desk</th>
+                            <th>IT-Manager</th>
+                            <th>Techniker</th>
+                            <th>Kunde</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Incident aufnehmen</td>
+                            <td><span class="raci-badge raci-r">R</span> <span class="raci-badge raci-a">A</span></td>
+                            <td><span class="raci-badge raci-i">I</span></td>
+                            <td></td>
+                            <td><span class="raci-badge raci-i">I</span></td>
+                        </tr>
+                        <tr>
+                            <td>Diagnose & Behebung</td>
+                            <td><span class="raci-badge raci-c">C</span></td>
+                            <td><span class="raci-badge raci-a">A</span></td>
+                            <td><span class="raci-badge raci-r">R</span></td>
+                            <td><span class="raci-badge raci-i">I</span></td>
+                        </tr>
+                        <tr>
+                            <td>Incident schließen</td>
+                            <td><span class="raci-badge raci-r">R</span></td>
+                            <td><span class="raci-badge raci-a">A</span></td>
+                            <td><span class="raci-badge raci-i">I</span></td>
+                            <td><span class="raci-badge raci-c">C</span></td>
+                        </tr>
+                        <tr>
+                            <td>Prozess-Review</td>
+                            <td><span class="raci-badge raci-c">C</span></td>
+                            <td><span class="raci-badge raci-r">R</span> <span class="raci-badge raci-a">A</span></td>
+                            <td><span class="raci-badge raci-c">C</span></td>
+                            <td><span class="raci-badge raci-i">I</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="highlight-box" style="margin-top:0.75rem">
+                    <p style="font-size:0.83rem;">⚠️ <strong>Klausurregel:</strong> A (Accountable) darf immer nur von
+                        genau einer Person getragen werden! R kann mehrfach vergeben werden.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== PRACTICES ===== -->
+        <div id="practices" class="section">
+            <p class="section-title">ITIL Practices — Definitionen & Klausurinhalte</p>
+            <div class="chapter-badge">KAPITEL 7 · 9 PRACTICES</div>
+
+            <div class="card card-accent">
+                <h2>🧠 1. Knowledge Management</h2>
+                <span class="tag">Practice</span><span class="tag">Wissensmanagement</span>
+                <div class="definition"><strong>Definition</strong>: Sicherstellung, dass die Organisation im richtigen
+                    Moment über die richtigen Informationen und das richtige Wissen verfügt, um die Wertschöpfung zu
+                    verbessern.</div>
+                <ul class="checklist">
+                    <li>Ziel: Wissen sammeln, analysieren, speichern & zugänglich machen</li>
+                    <li>Vermeidet Wissensverlust beim Ausscheiden von Mitarbeitern</li>
+                    <li>Schlüsselwerkzeug: <strong>SKMS</strong> (Service Knowledge Management System)</li>
+                    <li>Unterstützt alle anderen Practices — besonders Incident & Problem Management</li>
+                    <li><strong>Known-Error-Datenbank (KEDB)</strong>: dokumentiert bekannte Fehler & Workarounds</li>
+                </ul>
+            </div>
+
+            <div class="card card-purple">
+                <h2 class="purple">🔄 2. Continual Improvement</h2>
+                <span class="tag purple">Practice</span><span class="tag purple">KVP</span>
+                <div class="definition"><strong>Definition</strong>: Wiederkehrende organisatorische Tätigkeit auf allen
+                    Ebenen, um sicherzustellen, dass die Leistung eines Unternehmens <em>kontinuierlich den Erwartungen
+                        der Stakeholder entspricht</em>.</div>
+                <ul class="checklist purple">
+                    <li>ITIL-Umsetzung des PDCA-/KVP-Gedankens</li>
+                    <li>Gilt für alle SVS-Komponenten (nicht nur IT)</li>
+                    <li>Basiert auf dem <strong>7-Schritte CSI-Modell</strong></li>
+                    <li>Führt ein <strong>Continual Improvement Register (CIR)</strong></li>
+                    <li>Verbindet Verbesserungen mit Unternehmenszielen und Stakeholder-Erwartungen</li>
+                </ul>
+            </div>
+
+            <div class="card card-green">
+                <h2 class="green">🔀 3. Organizational Change Management (OCM)</h2>
+                <span class="tag green">Practice</span><span class="tag green">Menschen</span>
+                <div class="definition"><strong>Definition</strong>: Steuerung der menschlichen Aspekte bei
+                    Veränderungen in der Organisation, um sicherzustellen, dass Verbesserungen erfolgreich umgesetzt
+                    werden und nicht scheitern.</div>
+                <ul class="checklist green">
+                    <li>Fokus auf <em>Menschen</em>, nicht auf Technik (≠ Change Enablement)</li>
+                    <li>Ziel: Widerstände abbauen, Akzeptanz schaffen</li>
+                    <li>Maßnahmen: Kommunikation, Schulung, Stakeholder-Einbindung</li>
+                    <li>Ohne OCM scheitern viele ITIL-Einführungen</li>
+                    <li>Direkt verknüpft mit Continual Improvement</li>
+                </ul>
+            </div>
+
+            <div class="card card-warn">
+                <h2 class="warn">🔥 4. Incident Management</h2>
+                <span class="tag warn">Practice</span>
+                <div class="definition"><strong>Definition</strong>: Minimierung der negativen Auswirkung von Störungen
+                    (<em>Incidents</em>) durch schnellstmögliche Wiederherstellung des normalen Servicebetriebs.</div>
+                <div class="grid2" style="margin-top:0.75rem">
+                    <div>
+                        <p
+                            style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--warn);margin-bottom:0.5rem">
+                            // SCHLÜSSELBEGRIFFE</p>
+                        <ul class="checklist warn">
+                            <li><strong>Incident</strong>: Ungeplante Unterbrechung oder Qualitätsminderung eines
+                                Service</li>
+                            <li><strong>Major Incident</strong>: Kritischer Incident mit höchster Priorität</li>
+                            <li><strong>Workaround</strong>: Temporäre Lösung (kein echter Fix)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p
+                            style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--warn);margin-bottom:0.5rem">
+                            // ABLAUF</p>
+                        <ul class="checklist warn">
+                            <li>Erkennung & Protokollierung</li>
+                            <li>Klassifizierung & Priorisierung</li>
+                            <li>Diagnose & Eskalation (1st/2nd/3rd Level)</li>
+                            <li>Behebung & Schließung des Tickets</li>
+                        </ul>
+                    </div>
+                </div>
+                <div
+                    style="margin-top:0.75rem;padding:0.75rem;background:rgba(245,158,11,0.06);border-radius:6px;font-size:0.83rem;color:var(--muted)">
+                    ⚡ Primäres Ziel: <strong style="color:var(--text)">Wiederherstellung</strong> — nicht
+                    Ursachenbehebung! Das ist Aufgabe des Problem Managements.
+                </div>
+            </div>
+
+            <div class="card card-accent">
+                <h2>🔍 5. Problem Management</h2>
+                <span class="tag">Practice</span>
+                <div class="definition"><strong>Definition</strong>: Reduzierung der Wahrscheinlichkeit und Auswirkung
+                    von Incidents durch Identifizierung <em>tatsächlicher und potenzieller Ursachen</em> von Störungen
+                    und das Management bekannter Fehler.</div>
+                <div class="grid2" style="margin-top:0.75rem">
+                    <div>
+                        <p
+                            style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--accent);margin-bottom:0.5rem">
+                            // 3 PHASEN</p>
+                        <ul class="checklist">
+                            <li><strong>Proaktiv</strong>: Probleme finden, bevor Incidents entstehen</li>
+                            <li><strong>Reaktiv</strong>: Ursachen von Incidents analysieren</li>
+                            <li><strong>Fehlersteuerung</strong>: Known Errors managen</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p
+                            style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--accent);margin-bottom:0.5rem">
+                            // SCHLÜSSELBEGRIFFE</p>
+                        <ul class="checklist">
+                            <li><strong>Problem</strong>: Unbekannte Ursache eines oder mehrerer Incidents</li>
+                            <li><strong>Known Error</strong>: Problem mit dokumentierter Ursache</li>
+                            <li><strong>Root Cause Analysis (RCA)</strong>: 5-Why, Fishbone</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card card-purple">
+                <h2 class="purple">🔁 6. Change Enablement</h2>
+                <span class="tag purple">Practice</span><span class="tag purple">Technik</span>
+                <div class="definition"><strong>Definition</strong>: Maximierung der Anzahl erfolgreicher Service- und
+                    Produktänderungen durch Sicherstellung, dass Risiken angemessen bewertet, Changes autorisiert und
+                    der Änderungsplan verwaltet wird.</div>
+                <div class="grid3" style="margin-top:0.75rem">
+                    <div style="background:var(--surface2);border-radius:6px;padding:1rem;">
+                        <p
+                            style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:#34d399;margin-bottom:0.4rem">
+                            STANDARD CHANGE</p>
+                        <ul class="checklist green">
+                            <li>Vorab genehmigt</li>
+                            <li>Geringes Risiko</li>
+                            <li>Routine (z.B. Passwort-Reset)</li>
+                        </ul>
+                    </div>
+                    <div style="background:var(--surface2);border-radius:6px;padding:1rem;">
+                        <p
+                            style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:#a78bfa;margin-bottom:0.4rem">
+                            NORMAL CHANGE</p>
+                        <ul class="checklist purple">
+                            <li>Muss geplant werden</li>
+                            <li>Genehmigung durch CAB</li>
+                            <li>Mittleres bis hohes Risiko</li>
+                        </ul>
+                    </div>
+                    <div style="background:var(--surface2);border-radius:6px;padding:1rem;">
+                        <p
+                            style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--danger);margin-bottom:0.4rem">
+                            EMERGENCY CHANGE</p>
+                        <ul class="checklist">
+                            <li style="color:#fca5a5">Höchste Priorität</li>
+                            <li style="color:#fca5a5">Bei kritischen Störungen</li>
+                            <li style="color:#fca5a5">Nachträgliche Dokumentation</li>
+                        </ul>
+                    </div>
+                </div>
+                <p style="font-size:0.83rem;color:var(--muted);margin-top:0.75rem;"><strong
+                        style="color:var(--text)">CAB</strong> (Change Advisory Board): Beratungsgremium, das Normal
+                    Changes bewertet und genehmigt. | <strong style="color:var(--text)">Abgrenzung zu OCM</strong>:
+                    Change Enablement = Technik/Prozess · OCM = Menschen</p>
+            </div>
+
+            <div class="card card-green">
+                <h2 class="green">🖥️ 7. Service Desk</h2>
+                <span class="tag green">Practice</span><span class="tag green">SPOC</span>
+                <div class="definition"><strong>Definition</strong>: Der Service Desk ist der <em>Single Point of
+                        Contact (SPOC)</em> zwischen dem IT-Dienstleister und allen Nutzern. Er erfasst, priorisiert und
+                    koordiniert alle Anfragen und Incidents.</div>
+                <ul class="checklist green">
+                    <li>Empfängt und registriert alle Incidents & Service Requests</li>
+                    <li>Kommuniziert Updates an Nutzer (proaktiv!)</li>
+                    <li>Eskaliert an 2nd/3rd Level Support wenn nötig</li>
+                    <li>Typen: <strong>Lokal · Zentralisiert · Virtuell · Follow-the-sun</strong></li>
+                    <li>Wichtige KPIs: First-Call-Resolution-Rate, Ø Bearbeitungszeit, Kundenzufriedenheit</li>
+                </ul>
+                <div class="highlight-box" style="margin-top:0.75rem">
+                    <p style="font-size:0.83rem;">💡 Der Service Desk ist das <strong>Gesicht des
+                            IT-Dienstleisters</strong>. Auch nicht-technische Themen (Kommunikation, Empathie) spielen
+                        eine große Rolle.</p>
+                </div>
+            </div>
+
+            <div class="card card-accent">
+                <h2>🗄️ 8. Service Configuration Management</h2>
+                <span class="tag">Practice</span><span class="tag">CMDB</span>
+                <div class="definition"><strong>Definition</strong>: Sicherstellung, dass genaue und zuverlässige
+                    Informationen über die Konfiguration von Services und deren unterstützenden <em>Configuration Items
+                        (CIs)</em> verfügbar sind.</div>
+                <div class="grid2" style="margin-top:0.75rem">
+                    <div>
+                        <ul class="checklist">
+                            <li><strong>CI (Configuration Item)</strong>: Jede Komponente, die gemanagt werden muss
+                                (Server, Software, Dokumente…)</li>
+                            <li><strong>CMDB</strong>: Zentrale Datenbank aller CIs und ihrer Beziehungen</li>
+                            <li><strong>CMS</strong>: Configuration Management System (umfasst CMDB + weitere Quellen)
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <ul class="checklist">
+                            <li>Unterstützt: Incident, Problem, Change, Release Management</li>
+                            <li>Zeigt Abhängigkeiten → Impact-Analyse bei Störungen</li>
+                            <li>Regelmäßige Audits sichern Aktualität</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card card-red">
+                <h2 class="red">🔒 9. IT Security Management</h2>
+                <span class="tag red">Practice</span>
+                <div class="definition"><strong>Definition</strong>: Schutz der Informationen einer Organisation, die
+                    von dieser benötigt werden, um ihren Geschäftsbetrieb aufrechtzuerhalten. Basiert auf der
+                    <strong>CIA-Triade</strong>.</div>
+                <div class="grid2" style="margin-top:0.75rem">
+                    <div
+                        style="background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.2);border-radius:6px;padding:1rem;">
+                        <p
+                            style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#f87171;margin-bottom:0.5rem">
+                            // CIA-TRIADE</p>
+                        <ul class="checklist">
+                            <li><strong style="color:#f87171">C</strong>onfidentiality (Vertraulichkeit): Nur
+                                Berechtigte dürfen zugreifen</li>
+                            <li><strong style="color:#f87171">I</strong>ntegrity (Integrität): Daten sind korrekt &
+                                unverändert</li>
+                            <li><strong style="color:#f87171">A</strong>vailability (Verfügbarkeit): Daten sind
+                                zugänglich wenn benötigt</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p
+                            style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#f87171;margin-bottom:0.5rem">
+                            // MASSNAHMEN</p>
+                        <ul class="checklist">
+                            <li>Risikobewertung & -behandlung</li>
+                            <li>Sicherheitsrichtlinien & Zugangskontrolle (MFA)</li>
+                            <li>Netzwerksegmentierung</li>
+                            <li>Security-Awareness-Schulungen</li>
+                            <li>DSGVO-Konformität (Datenschutz)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SVS ===== -->
+        <div id="svs" class="section">
+            <p class="section-title">ITIL SVS & Dimensionen</p>
+            <div class="chapter-badge">KAPITEL 3.4</div>
+
+            <div class="card card-accent">
+                <h2>🏗️ Service Value System (SVS)</h2>
+                <div class="definition"><strong>Definition</strong>: Das SVS beschreibt, wie alle Komponenten und
+                    Aktivitäten einer Organisation zusammenarbeiten, um durch IT-gestützte Services <em>Wert zu
+                        erzeugen</em>.</div>
+                <div style="margin:1rem 0;">
+                    <p
+                        style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--muted);margin-bottom:0.75rem">
+                        // INPUT → SYSTEM → OUTPUT</p>
+                    <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+                        <div
+                            style="background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.3);border-radius:6px;padding:0.75rem 1rem;flex:1;min-width:120px;">
+                            <p style="font-size:0.75rem;color:var(--muted)">INPUT</p>
+                            <p style="font-weight:700">Chancen & Bedarf</p>
+                        </div>
+                        <div style="font-size:1.5rem;color:var(--accent)">→</div>
+                        <div
+                            style="background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:0.75rem 1rem;flex:2;min-width:160px;">
+                            <p style="font-size:0.75rem;color:var(--muted)">SVS KOMPONENTEN</p>
+                            <p style="font-weight:700;font-size:0.85rem">Grundprinzipien · Governance ·
+                                Wertschöpfungskette · Practices · Kont. Verbesserung</p>
+                        </div>
+                        <div style="font-size:1.5rem;color:var(--accent)">→</div>
+                        <div
+                            style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:6px;padding:0.75rem 1rem;flex:1;min-width:120px;">
+                            <p style="font-size:0.75rem;color:var(--muted)">OUTPUT</p>
+                            <p style="font-weight:700">Wertschöpfung</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card card-purple">
+                <h2 class="purple">🔮 7 Grundprinzipien (Guiding Principles)</h2>
+                <ul class="checklist purple">
+                    <li><strong>Focus on Value</strong> — Alles muss Wert für Stakeholder schaffen</li>
+                    <li><strong>Start Where You Are</strong> — Vorhandenes nutzen, nicht bei null anfangen</li>
+                    <li><strong>Progress Iteratively with Feedback</strong> — In kleinen Schritten verbessern</li>
+                    <li><strong>Collaborate and Promote Visibility</strong> — Zusammenarbeiten, Transparenz fördern</li>
+                    <li><strong>Think and Work Holistically</strong> — Ganzheitlich denken, keine Silos</li>
+                    <li><strong>Keep It Simple and Practical</strong> — Einfachheit vor Komplexität</li>
+                    <li><strong>Optimize and Automate</strong> — Menschen für Komplexes, Automatisierung für Routinen
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card card-green">
+                <h2 class="green">🌐 Die 4 Dimensionen</h2>
+                <div class="grid2">
+                    <div style="background:var(--surface2);border-radius:6px;padding:1rem;">
+                        <p class="mono" style="margin-bottom:0.5rem">01 // Organisationen & Menschen</p>
+                        <p style="font-size:0.85rem;color:var(--muted)">Rollen, Verantwortlichkeiten, Strukturen,
+                            Kultur. Ohne die richtigen Menschen funktioniert kein System.</p>
+                    </div>
+                    <div style="background:var(--surface2);border-radius:6px;padding:1rem;">
+                        <p class="mono" style="margin-bottom:0.5rem">02 // Information & Technologie</p>
+                        <p style="font-size:0.85rem;color:var(--muted)">Welche Informationen werden benötigt? Welche
+                            Technologien unterstützen die Services?</p>
+                    </div>
+                    <div style="background:var(--surface2);border-radius:6px;padding:1rem;">
+                        <p class="mono" style="margin-bottom:0.5rem">03 // Partner & Lieferanten</p>
+                        <p style="font-size:0.85rem;color:var(--muted)">Externe Organisationen, die zur
+                            Serviceerbringung beitragen. Verträge & Beziehungen managen.</p>
+                    </div>
+                    <div style="background:var(--surface2);border-radius:6px;padding:1rem;">
+                        <p class="mono" style="margin-bottom:0.5rem">04 // Wertströme & Prozesse</p>
+                        <p style="font-size:0.85rem;color:var(--muted)">Wie werden Aktivitäten koordiniert? Workflows,
+                            Prozessmodelle, Wertstromanalyse.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>👥 Stakeholder in ITIL</h2>
+                <div class="definition"><strong>Stakeholder</strong>: Alle Personen und Gruppen, die ein Interesse an
+                    IT-Diensten haben und von ihnen betroffen sind.</div>
+                <div class="grid2" style="margin-top:0.75rem">
+                    <div>
+                        <p
+                            style="font-size:0.8rem;color:var(--accent);margin-bottom:0.5rem;font-family:'IBM Plex Mono',monospace">
+                            // 4 HAUPTAKTEURE</p>
+                        <ul class="checklist">
+                            <li><strong>Dienstleister</strong>: Erbringt IT-Services</li>
+                            <li><strong>Kunde</strong>: Bezahlt & definiert Service Levels</li>
+                            <li><strong>Endbenutzer</strong>: Nutzt die Services</li>
+                            <li><strong>Lieferant</strong>: Liefert Produkte/Services an den Dienstleister</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p
+                            style="font-size:0.8rem;color:var(--accent);margin-bottom:0.5rem;font-family:'IBM Plex Mono',monospace">
+                            // INTERN vs. EXTERN</p>
+                        <ul class="checklist">
+                            <li><strong>Intern</strong>: Mitarbeiter, Teams, Management, interne Kunden</li>
+                            <li><strong>Extern</strong>: Externe Kunden, Endnutzer, Lieferanten, Anbieter</li>
+                            <li>Stakeholder sind zentral für jede ITIL-Entscheidung</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== QUIZ ===== -->
+        <div id="quiz" class="section">
+            <p class="section-title">🎯 Klausur-Quiz</p>
+            <div class="quiz-container">
+                <div class="quiz-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+                    </div>
+                    <div class="quiz-score-badge" id="scoreDisplay">0 / 0</div>
+                </div>
+                <div id="questionArea">
+                    <div class="question-card" id="questionCard">
+                        <div class="q-number" id="qNumber">FRAGE 1 / 20</div>
+                        <div class="q-text" id="qText">Laden…</div>
+                        <div class="q-options" id="qOptions"></div>
+                        <div class="feedback-box" id="feedbackBox"></div>
+                    </div>
+                    <div class="quiz-controls">
+                        <button class="btn btn-secondary" id="restartBtn" onclick="restartQuiz()" style="display:none">↺
+                            Neustart</button>
+                        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()"
+                            style="display:none">Weiter →</button>
+                    </div>
+                </div>
+                <div class="quiz-result" id="quizResult">
+                    <div class="result-score" id="resultScore">0/20</div>
+                    <div class="result-label">Punkte erreicht</div>
+                    <div class="result-msg" id="resultMsg"></div>
+                    <button class="btn btn-primary" onclick="restartQuiz()">↺ Quiz wiederholen</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+    <script>
+        function showSection(id, btn) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            const ids = ['overview', 'basics', 'kvp', 'svcmgmt', 'practices', 'svs', 'quiz'];
+            if (btn) btn.classList.add('active');
+            else document.querySelectorAll('nav button').forEach((b, i) => { if (ids[i] === id) b.classList.add('active'); });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        window.addEventListener('scroll', () => {
+            document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 400);
+        });
+
+        const questions = [
+            { q: "Wie definiert die DIN EN ISO 9000:2015 den Begriff 'Qualität'?", opts: ["Die Abwesenheit von Fehlern in einem Produkt", "Grad, in dem ein Satz inhärenter Merkmale eines Objekts Anforderungen erfüllt", "Die Übereinstimmung eines Produkts mit seinem Design", "Der Grad der Kundenzufriedenheit nach dem Kauf"], correct: 1, explanation: "Qualität laut ISO 9000:2015: 'Grad, in dem ein Satz inhärenter Merkmale eines Objekts Anforderungen erfüllt.' Subjektive Kundenwahrnehmung kann von objektiven Merkmalen abweichen!" },
+            { q: "Was bedeutet 'Poka Yoke'?", opts: ["Japanisches Wort für Qualitätskontrolle", "Fehler durch technische Maßnahmen unmöglich oder sehr schwer zu machen", "Methode zur Mitarbeitermotivation", "Kontinuierlicher Verbesserungsprozess"], correct: 1, explanation: "Poka Yoke (jap. 'Narren-sicher') verhindert Fehler durch cleveres Design — z.B. USB-Stecker der nur in eine Richtung passt, Sicherheitsabfragen oder Pflichtfelder in Formularen." },
+            { q: "Wofür steht die Abkürzung RACI im RACI-Modell?", opts: ["Responsible, Authorized, Consulted, Informed", "Responsible, Accountable, Consulted, Informed", "Reviewed, Accountable, Communicated, Integrated", "Required, Assigned, Checked, Implemented"], correct: 1, explanation: "RACI: Responsible (führt aus), Accountable (trägt Gesamtverantwortung — nur EINE Person!), Consulted (wird befragt), Informed (wird informiert). A darf pro Aufgabe nur einmal vergeben werden!" },
+            { q: "Was ist ein 'Incident' im ITIL-Kontext?", opts: ["Eine geplante Änderung an einem IT-Service", "Eine unbekannte Ursache einer Störung", "Eine ungeplante Unterbrechung oder Qualitätsminderung eines Service", "Ein dokumentierter bekannter Fehler"], correct: 2, explanation: "Ein Incident ist eine ungeplante Unterbrechung oder Qualitätsminderung eines IT-Service. Primärziel: schnellstmögliche Wiederherstellung — nicht Ursachenbehebung (das ist Problem Management)!" },
+            { q: "Was ist der Unterschied zwischen einem 'Problem' und einem 'Known Error'?", opts: ["Es gibt keinen Unterschied", "Ein Problem hat eine unbekannte Ursache; ein Known Error hat eine bekannte Ursache (auch ohne Lösung)", "Ein Problem ist schwerwiegender als ein Known Error", "Ein Known Error ist immer gelöst, ein Problem nicht"], correct: 1, explanation: "Problem = unbekannte Ursache eines/mehrerer Incidents. Known Error = Problem, bei dem die Ursache analysiert und dokumentiert wurde — auch wenn noch kein Fix existiert. Gespeichert in der KEDB." },
+            { q: "Wie viele Schritte hat der CSI-Verbesserungsansatz?", opts: ["4 Schritte (wie PDCA)", "5 Schritte", "7 Schritte", "10 Schritte"], correct: 2, explanation: "Der CSI-Ansatz (Continual Service Improvement) hat 7 Schritte: Was verbessern? → Was messen? → Daten sammeln → Daten verarbeiten → Analysieren → Präsentieren → Umsetzen. Dann beginnt er erneut." },
+            { q: "Was bedeutet 'Accountable' im RACI-Modell?", opts: ["Die Person, die die Aufgabe ausführt", "Die Person, die informiert wird", "Die Person, die die Gesamtverantwortung trägt — genau eine pro Aufgabe!", "Die Person, die um Rat gefragt wird"], correct: 2, explanation: "Accountable trägt die Gesamtverantwortung und muss das Ergebnis verantworten/genehmigen. WICHTIG: Pro Aufgabe darf immer nur EINE Person 'Accountable' sein — im Gegensatz zu 'Responsible'!" },
+            { q: "Welche 3 Change-Typen unterscheidet ITIL im Change Enablement?", opts: ["Klein, Mittel, Groß", "Standard, Normal, Emergency", "Intern, Extern, Hybrid", "Operativ, Taktisch, Strategisch"], correct: 1, explanation: "Standard (vorab genehmigt, geringes Risiko, Routine), Normal (muss geplant & durch CAB genehmigt werden), Emergency (schnell bei kritischen Störungen, nachträgliche Dokumentation)." },
+            { q: "Was ist der Fokus von Organizational Change Management (OCM)?", opts: ["Technische Verwaltung von IT-Changes", "Genehmigung von Emergency Changes", "Menschliche Aspekte — Akzeptanz, Kommunikation, Schulung", "Versionierung von Software-Deployments"], correct: 2, explanation: "OCM fokussiert auf Menschen, nicht auf Technik (≠ Change Enablement). Ziel: Widerstände abbauen, Akzeptanz schaffen. Ohne OCM scheitern viele Transformationsprojekte." },
+            { q: "Was ist die CIA-Triade im IT Security Management?", opts: ["Change, Incident, Availability", "Confidentiality, Integrity, Availability", "Configuration, Integration, Authorization", "Continuity, Improvement, Automation"], correct: 1, explanation: "CIA: Confidentiality (Vertraulichkeit) · Integrity (Integrität) · Availability (Verfügbarkeit). Diese 3 Schutzziele bilden das Fundament des Information Security Managements." },
+            { q: "Was ist 'Utility' bei IT-Services?", opts: ["Die Verfügbarkeit eines Services", "Was der Service leistet — 'fit for purpose'", "Wie zuverlässig ein Service ist — 'fit for use'", "Die Kosten eines Services"], correct: 1, explanation: "Utility = Nützlichkeit: Was der Service leistet, 'fit for purpose'. Warranty = Garantie: Wie zuverlässig, 'fit for use'. Beide zusammen bestimmen den wahrgenommenen Wert des Services." },
+            { q: "Wofür steht SMART bei der Zieldefinition?", opts: ["Standardisiert, Messbar, Ausführbar, Realistisch, Terminiert", "Spezifisch, Messbar, Attraktiv, Realistisch, Terminiert", "Systemisch, Modular, Analytisch, Rationell, Taktisch", "Strukturiert, Minimal, Anwendbar, Robust, Testbar"], correct: 1, explanation: "SMART = Spezifisch · Messbar · Attraktiv · Realistisch · Terminiert. Nur Ziele, die alle 5 Kriterien erfüllen, sind erreichbar und überprüfbar. SMART ist besonders in der Plan-Phase des PDCA wichtig!" },
+            { q: "Was ist das primäre Ziel des Incident Managements?", opts: ["Dauerhafte Eliminierung der Fehlerursache", "Dokumentation aller bekannten Fehler in einer Datenbank", "Schnellstmögliche Wiederherstellung des normalen Servicebetriebs", "Genehmigung von Änderungen an der IT-Infrastruktur"], correct: 2, explanation: "Incident Management = schnelle Wiederherstellung (Restore). Die Ursachenanalyse und dauerhafte Lösung ist Aufgabe des Problem Managements! Workarounds sind im Incident Management ausdrücklich erlaubt." },
+            { q: "Welche Aussage zum PDCA-Zyklus ist FALSCH?", opts: ["PDCA steht für Plan, Do, Check, Act", "Nach einer erfolgreichen Verbesserung wird diese als Standard festgelegt", "Der PDCA-Zyklus ist ein einmaliger Prozess, der nach Abschluss beendet wird", "SDCA ist eine Erweiterung für die Standardisierungsphase"], correct: 2, explanation: "FALSCH: PDCA ist kein einmaliger Prozess! Er ist ein kontinuierlicher, sich wiederholender Zyklus. Verbesserungen werden als Standard festgelegt (→ SDCA) und dann erneut verbessert — das ist der Kern von KVP." },
+            { q: "Was ist der Unterschied zwischen 'Output' und 'Outcome' im Service Management?", opts: ["Es gibt keinen Unterschied", "Output ist das direkte Ergebnis einer Aktivität; Outcome ist der Nutzen/Wirkung für den Kunden", "Outcome ist ein technischer Begriff, Output ein wirtschaftlicher", "Output ist wichtiger als Outcome"], correct: 1, explanation: "Output = direkte, messbare Ergebnisse einer Aktivität (z.B. Bericht erstellt). Outcome = der tatsächliche Nutzen/Wirkung für den Kunden (z.B. bessere Entscheidungsfähigkeit). Im Service Management interessiert primär der Outcome!" },
+            { q: "Was ist die Aufgabe des CAB (Change Advisory Board)?", opts: ["Incidents zu eskalieren", "Normal Changes zu bewerten und zu genehmigen", "Emergency Changes zu stoppen", "Softwaretests durchzuführen"], correct: 1, explanation: "Das CAB (Change Advisory Board) ist ein Beratungsgremium, das Normal Changes bewertet, Risiken einschätzt und die Genehmigung erteilt. Emergency Changes umgehen oft das CAB (zu zeitkritisch)." },
+            { q: "Was beschreibt die 'Warranty' bei IT-Services?", opts: ["Die Nützlichkeit des Services — fit for purpose", "Die Zuverlässigkeit des Services — fit for use", "Die Kosten des Services", "Die Sicherheit des Services"], correct: 1, explanation: "Warranty = Garantie: Wie zuverlässig, verfügbar und sicher ein Service ist — 'fit for use'. Utility (Nützlichkeit) + Warranty (Zuverlässigkeit) zusammen ergeben den wahrgenommenen Kundenwert." },
+            { q: "Welche Aussage zur Maßnahmenliste (KVP-Instrument) ist korrekt?", opts: ["Sie enthält nur abgeschlossene Maßnahmen", "Sie wird nur vom Management geführt", "Sie dokumentiert Feststellung, Maßnahme, Verantwortlichen, Termin, Status und KPI", "Sie ist dasselbe wie ein Incident-Ticket"], correct: 2, explanation: "Eine vollständige Maßnahmenliste (= CIR in ITIL) enthält: Nr., Feststellung (IST), Maßnahme, Verantwortlicher, Mitarbeit, Termin, Status der Umsetzung, Priorität und Kennzahl für den Erfolgsnachweis." },
+            { q: "Was ist ein 'Known Error' in ITIL?", opts: ["Ein Incident, der noch nicht behoben wurde", "Ein Problem, bei dem Ursache und/oder Workaround dokumentiert ist", "Eine geplante Änderung am System", "Ein Sicherheitsvorfall"], correct: 1, explanation: "Known Error: Ein Problem, bei dem die Root Cause (Grundursache) und/oder ein Workaround bereits analysiert und dokumentiert wurde — auch wenn noch kein permanenter Fix existiert. Gespeichert in der KEDB." },
+            { q: "Wofür steht CMDB im Service Configuration Management?", opts: ["Continual Management Data Base", "Configuration Management Database", "Change Management Decision Board", "Central Monitoring and Deployment Base"], correct: 1, explanation: "CMDB = Configuration Management Database. Zentrale Datenbank aller Configuration Items (CIs) und ihrer Beziehungen. Ermöglicht Impact-Analysen bei Incidents und Changes. Teil des CMS (Configuration Management System)." },
+        ];
+
+        let currentQ = 0, score = 0, answered = false;
+        function renderQuestion() {
+            const q = questions[currentQ];
+            document.getElementById('qNumber').textContent = `FRAGE ${currentQ + 1} / ${questions.length}`;
+            document.getElementById('qText').textContent = q.q;
+            document.getElementById('progressFill').style.width = `${(currentQ / questions.length) * 100}%`;
+            document.getElementById('scoreDisplay').textContent = `${score} / ${currentQ}`;
+            const opts = document.getElementById('qOptions');
+            opts.innerHTML = '';
+            ['A', 'B', 'C', 'D'].forEach((l, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'q-option';
+                btn.innerHTML = `<span class="opt-letter">${l}</span><span>${q.opts[i]}</span>`;
+                btn.onclick = () => selectAnswer(i);
+                opts.appendChild(btn);
+            });
+            const fb = document.getElementById('feedbackBox');
+            fb.classList.remove('show', 'correct-fb', 'wrong-fb');
+            fb.textContent = '';
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('restartBtn').style.display = 'none';
+            answered = false;
+        }
+        function selectAnswer(idx) {
+            if (answered) return;
+            answered = true;
+            const q = questions[currentQ];
+            const opts = document.querySelectorAll('.q-option');
+            const fb = document.getElementById('feedbackBox');
+            opts.forEach(o => o.disabled = true);
+            opts[q.correct].classList.add('correct');
+            if (idx === q.correct) { score++; fb.textContent = '✓ Richtig! — ' + q.explanation; fb.classList.add('correct-fb', 'show'); }
+            else { opts[idx].classList.add('wrong'); fb.textContent = '✗ Leider falsch. — ' + q.explanation; fb.classList.add('wrong-fb', 'show'); }
+            document.getElementById('scoreDisplay').textContent = `${score} / ${currentQ + 1}`;
+            if (currentQ < questions.length - 1) { document.getElementById('nextBtn').style.display = 'block'; }
+            else { document.getElementById('nextBtn').textContent = 'Ergebnis anzeigen →'; document.getElementById('nextBtn').style.display = 'block'; document.getElementById('nextBtn').onclick = showResult; }
+        }
+        function nextQuestion() { currentQ++; renderQuestion(); }
+        function showResult() {
+            document.getElementById('questionArea').style.display = 'none';
+            const res = document.getElementById('quizResult');
+            res.classList.add('show');
+            document.getElementById('resultScore').textContent = `${score}/${questions.length}`;
+            const pct = Math.round((score / questions.length) * 100);
+            let msg = pct >= 90 ? '🏆 Ausgezeichnet! Du bist bereit für die Klausur!' : pct >= 70 ? '👍 Gut! Noch ein paar Details wiederholen.' : pct >= 50 ? '📚 Solide Basis, aber noch Lernbedarf. Definitionen nochmals durchgehen!' : '💪 Nochmal durch den Lernzettel und dann wieder versuchen!';
+            document.getElementById('resultMsg').textContent = msg;
+            document.getElementById('progressFill').style.width = '100%';
+        }
+        function restartQuiz() {
+            currentQ = 0; score = 0; answered = false;
+            for (let i = questions.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[questions[i], questions[j]] = [questions[j], questions[i]]; }
+            document.getElementById('questionArea').style.display = 'block';
+            document.getElementById('quizResult').classList.remove('show');
+            document.getElementById('nextBtn').textContent = 'Weiter →';
+            document.getElementById('nextBtn').onclick = nextQuestion;
+            renderQuestion();
+        }
+        renderQuestion();
+    </script>
+</body>
+
+</html>

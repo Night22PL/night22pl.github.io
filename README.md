@@ -19,28 +19,9 @@ Dieser Fork führt die [bib Lernmaterialien von Crafxi](https://github.com/Crafx
 > [!NOTE]
 > Privates Projekt, kein offizielles Material des bib international college oder der IHK.
 
-## Was gibt's hier?
-
-| Pfad | Inhalt |
-|---|---|
-| `index.html` | Startseite mit Countdown und Lernstand |
-| `ap1/plan.html` | Punkte je Thema und Prüfung, Lernplan, Prüfungsregeln |
-| `ap1/*.html` | Neun Themenseiten mit Erklärung, Laboren, Aufgaben und Spickzettel |
-| `ap1/simulation.html` | Zwei Übungsprüfungen mit 90 Minuten und 100 Punkten |
-| `ap1/ap1.css`, `ap1/ap1.js` | Gemeinsames Design und Aufgabenlogik |
-| `block3/` | Zwei Lernseiten von Crafxi zum Vertiefen, unverändert übernommen |
-
-Alles ist statisches HTML ohne Build-Schritt. `index.html` lässt sich direkt im Browser öffnen. Punkte und Antworten bleiben im Browser gespeichert und werden nirgendwohin geschickt.
-
-## Etwas ändern
-
-- **Prüfungstermin:** Konstante `TERMIN` oben in `ap1/ap1.js`.
-- **Neue Aufgabe:** Auf der Themenseite `<div data-ex="name"></div>` einfügen und die Aufgabe im `AP1.start`-Aufruf ergänzen. Es gibt die Typen `frei`, `rechnen`, `wahl`, `zuordnung` und `reihenfolge`.
-- **Veröffentlichen:** Der Workflow in `.github/workflows/static.yml` lädt `main` auf GitHub Pages.
-
 ## Credits
 
-Aufbau, Idee und die Seiten in `block3/` stammen von Angelo ([Crafxi](https://github.com/Crafxi)). Seine Props gehen an die **pbbf[a/s]25C** und **pbbf[S/V]25B** raus, für die Mitgestaltung dieses Projektes.
+Aufbau, Idee und die Seiten in `block2/` und `block3/` stammen von Angelo ([Crafxi](https://github.com/Crafxi)). In `TGA.html` wurden einige Rechenbeispiele ersetzt. Seine Props gehen an die **pbbf[a/s]25C** und **pbbf[S/V]25B** raus, für die Mitgestaltung dieses Projektes.
 
 ## Disclaimer
 
