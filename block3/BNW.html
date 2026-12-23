@@ -1,0 +1,3825 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lernseite: VPN/IPsec, Datensicherheit &amp; Datensicherung</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --ground: #dfe4ec;
+            --panel: #ffffff;
+            --panel2: #f2f5f9;
+            --ink: #14203a;
+            --soft: #4d5b76;
+            --wire: #b6c1d2;
+            --indigo: #2a31a8;
+            --indigo-deep: #1a1e63;
+            --magenta: #bb1568;
+            --ok: #12704b;
+            --ok-bg: #e2f3ea;
+            --bad: #a3182f;
+            --bad-bg: #fbe7e9;
+            --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --cond: "IBM Plex Sans Condensed", "IBM Plex Sans", -apple-system, "Segoe UI", sans-serif;
+            --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 76px
+        }
+
+        body {
+            margin: 0;
+            background: var(--ground);
+            color: var(--ink);
+            font-family: var(--sans);
+            font-size: 16px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .wrap {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: var(--cond);
+            font-weight: 700;
+            line-height: 1.12;
+            margin: 0
+        }
+
+        p {
+            margin: 0 0 .8em
+        }
+
+        p:last-child {
+            margin-bottom: 0
+        }
+
+        a {
+            color: var(--indigo)
+        }
+
+        button {
+            font-family: inherit;
+            font-size: inherit;
+            color: inherit
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--magenta);
+            outline-offset: 2px
+        }
+
+        /* ---------- Kopf ---------- */
+        .masthead {
+            background: var(--indigo-deep);
+            color: #eef1f8;
+            padding: 44px 0 30px;
+            border-bottom: 4px solid var(--magenta)
+        }
+
+        .masthead h1 {
+            font-size: clamp(30px, 6vw, 54px);
+            letter-spacing: -.015em;
+            color: #fff;
+            max-width: 20ch
+        }
+
+        .masthead .sub {
+            margin-top: 14px;
+            max-width: 62ch;
+            color: #b9c2e2;
+            font-size: 17px
+        }
+
+        .kurs {
+            font-family: var(--mono);
+            font-size: 12.5px;
+            color: #8f9bd0;
+            margin-bottom: 16px
+        }
+
+        /* ---------- Navigation ---------- */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(223, 228, 236, .94);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--wire)
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            overflow-x: auto;
+            max-width: 1000px;
+            margin: 0 auto
+        }
+
+        nav a {
+            display: block;
+            padding: 13px 14px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            color: var(--soft);
+            white-space: nowrap;
+            border-bottom: 3px solid transparent
+        }
+
+        nav a:hover {
+            color: var(--indigo)
+        }
+
+        nav a.on {
+            color: var(--indigo-deep);
+            border-bottom-color: var(--magenta)
+        }
+
+        /* ---------- Sektionen ---------- */
+        section {
+            padding: 52px 0 8px
+        }
+
+        .eyebrow {
+            font-family: var(--mono);
+            font-size: 12.5px;
+            color: var(--magenta);
+            margin-bottom: 8px
+        }
+
+        section>.wrap>h2 {
+            font-size: clamp(24px, 4vw, 34px);
+            letter-spacing: -.01em;
+            margin-bottom: 10px
+        }
+
+        .lede {
+            max-width: 68ch;
+            color: var(--soft);
+            margin-bottom: 26px
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--wire);
+            padding: 22px;
+            margin-bottom: 22px
+        }
+
+        .panel h3 {
+            font-size: 20px;
+            margin-bottom: 6px
+        }
+
+        .panel h4 {
+            font-size: 15px;
+            font-family: var(--sans);
+            font-weight: 700;
+            margin: 16px 0 6px
+        }
+
+        .hint {
+            font-size: 14.5px;
+            color: var(--soft)
+        }
+
+        .grid2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px
+        }
+
+        @media(max-width:720px) {
+            .grid2 {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .merk {
+            border-left: 4px solid var(--magenta);
+            background: var(--panel2);
+            padding: 12px 16px;
+            margin-top: 16px;
+            font-size: 15px
+        }
+
+        .merk b {
+            color: var(--indigo-deep)
+        }
+
+        .warn {
+            border-left: 4px solid #d08c00;
+            background: #fdf5e3;
+            padding: 12px 16px;
+            margin-top: 14px;
+            font-size: 15px
+        }
+
+        /* ---------- Buttons ---------- */
+        .btn {
+            background: var(--indigo);
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 15px
+        }
+
+        .btn:hover {
+            background: var(--indigo-deep)
+        }
+
+        .btn.ghost {
+            background: transparent;
+            color: var(--indigo);
+            border: 1.5px solid var(--indigo)
+        }
+
+        .btn.ghost:hover {
+            background: #e8eaf8
+        }
+
+        .btn:disabled {
+            opacity: .4;
+            cursor: not-allowed
+        }
+
+        .seg {
+            display: inline-flex;
+            border: 1.5px solid var(--indigo);
+            flex-wrap: wrap
+        }
+
+        .seg button {
+            background: transparent;
+            border: none;
+            padding: 9px 16px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14.5px;
+            color: var(--indigo)
+        }
+
+        .seg button+button {
+            border-left: 1.5px solid var(--indigo)
+        }
+
+        .seg button[aria-pressed="true"] {
+            background: var(--indigo);
+            color: #fff
+        }
+
+        .controls {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 20px
+        }
+
+        .ctl-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--soft);
+            display: block;
+            margin-bottom: 5px
+        }
+
+        /* ---------- Paket-Visualisierung ---------- */
+        .packet {
+            display: flex;
+            gap: 3px;
+            align-items: stretch;
+            min-height: 74px;
+            margin-top: 8px
+        }
+
+        .seg-box {
+            border: 1.5px solid var(--ink);
+            background: var(--panel2);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 8px 6px;
+            font-family: var(--mono);
+            font-size: 11.5px;
+            line-height: 1.3;
+            transition: flex-grow .35s ease, background .25s ease, opacity .25s ease;
+        }
+
+        .seg-box small {
+            display: block;
+            font-family: var(--sans);
+            font-size: 10px;
+            color: var(--soft);
+            margin-top: 3px
+        }
+
+        .seg-box.new {
+            background: #e6e8f8;
+            border-color: var(--indigo);
+            color: var(--indigo-deep)
+        }
+
+        .seg-box.sec {
+            background: var(--indigo);
+            border-color: var(--indigo);
+            color: #fff
+        }
+
+        .seg-box.sec small {
+            color: #c3c8ee
+        }
+
+        .seg-box.payload {
+            background: #fff
+        }
+
+        .seg-box.hidden-data {
+            background: repeating-linear-gradient(45deg, #eceffa, #eceffa 6px, #dfe3f6 6px, #dfe3f6 12px);
+            color: var(--indigo-deep)
+        }
+
+        .bracket {
+            position: relative;
+            margin-top: 6px;
+            height: 30px
+        }
+
+        .bracket .bar {
+            position: absolute;
+            top: 6px;
+            height: 12px;
+            border: 1.5px solid var(--magenta);
+            border-top: none;
+            transition: left .35s ease, width .35s ease
+        }
+
+        .bracket .lbl {
+            position: absolute;
+            top: 19px;
+            font-family: var(--mono);
+            font-size: 11px;
+            color: var(--magenta);
+            transform: translateX(-50%);
+            white-space: nowrap;
+            transition: left .35s ease
+        }
+
+        .readout {
+            margin-top: 34px;
+            background: var(--panel2);
+            border-left: 4px solid var(--indigo);
+            padding: 12px 16px;
+            font-size: 15px;
+            min-height: 64px
+        }
+
+        .masthead .packet .seg-box {
+            border-color: #5a67c9;
+            background: #252a7d;
+            color: #dfe3ff
+        }
+
+        .masthead .packet .seg-box small {
+            color: #9aa3d8
+        }
+
+        .masthead .packet .seg-box.new {
+            background: #3b43c4;
+            border-color: #7a83e0;
+            color: #fff
+        }
+
+        .masthead .packet .seg-box.sec {
+            background: var(--magenta);
+            border-color: #e4589b;
+            color: #fff
+        }
+
+        .masthead .packet .seg-box.sec small {
+            color: #f7c5dd
+        }
+
+        .masthead .packet .seg-box.hidden-data {
+            background: repeating-linear-gradient(45deg, #2f3690, #2f3690 6px, #272d7d 6px, #272d7d 12px);
+            color: #cdd3ff
+        }
+
+        .masthead .readout {
+            background: #252a7d;
+            border-left-color: var(--magenta);
+            color: #d7dcf5
+        }
+
+        .masthead .seg {
+            border-color: #7a83e0
+        }
+
+        .masthead .seg button {
+            color: #cdd3ff
+        }
+
+        .masthead .seg button+button {
+            border-left-color: #7a83e0
+        }
+
+        .masthead .seg button[aria-pressed="true"] {
+            background: #fff;
+            color: var(--indigo-deep)
+        }
+
+        .masthead .ctl-label {
+            color: #9aa3d8
+        }
+
+        .masthead .bracket .bar {
+            border-color: #ff9ec9
+        }
+
+        .masthead .bracket .lbl {
+            color: #ff9ec9
+        }
+
+        /* ---------- Zuordnungsübung ---------- */
+        .modes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px
+        }
+
+        @media(max-width:760px) {
+            .modes {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .mode-card {
+            border: 1px solid var(--wire);
+            background: var(--panel2);
+            padding: 12px
+        }
+
+        .mode-card svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            background: #fff;
+            border: 1px solid var(--wire)
+        }
+
+        .opt-row {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-top: 10px
+        }
+
+        .opt {
+            border: 1.5px solid var(--wire);
+            background: #fff;
+            padding: 7px 11px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 500
+        }
+
+        .opt:hover {
+            border-color: var(--indigo)
+        }
+
+        .opt[aria-pressed="true"] {
+            border-color: var(--indigo);
+            background: #e8eaf8;
+            font-weight: 600
+        }
+
+        .opt.right {
+            border-color: var(--ok);
+            background: var(--ok-bg)
+        }
+
+        .opt.wrong {
+            border-color: var(--bad);
+            background: var(--bad-bg)
+        }
+
+        .verdict {
+            margin-top: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            min-height: 24px
+        }
+
+        .verdict.good {
+            color: var(--ok)
+        }
+
+        .verdict.bad {
+            color: var(--bad)
+        }
+
+        /* ---------- Tabellen ---------- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14.5px
+        }
+
+        th,
+        td {
+            border: 1px solid var(--wire);
+            padding: 8px 10px;
+            text-align: left;
+            vertical-align: top
+        }
+
+        th {
+            background: var(--panel2);
+            font-weight: 600;
+            font-size: 13.5px
+        }
+
+        td.mono,
+        th.mono {
+            font-family: var(--mono);
+            font-size: 13px
+        }
+
+        .scroll {
+            overflow-x: auto
+        }
+
+        .goal-btn {
+            width: 100%;
+            border: 1.5px solid var(--wire);
+            background: #fff;
+            padding: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--soft)
+        }
+
+        .goal-btn[aria-pressed="true"] {
+            background: var(--indigo);
+            border-color: var(--indigo);
+            color: #fff
+        }
+
+        .goal-btn.right {
+            background: var(--ok-bg);
+            border-color: var(--ok);
+            color: var(--ok)
+        }
+
+        .goal-btn.wrong {
+            background: var(--bad-bg);
+            border-color: var(--bad);
+            color: var(--bad)
+        }
+
+        .why {
+            font-size: 13.5px;
+            color: var(--soft)
+        }
+
+        /* ---------- Sortierübung Datenschutz ---------- */
+        .bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+            min-height: 44px
+        }
+
+        .chip {
+            border: 1.5px solid var(--indigo);
+            background: #fff;
+            color: var(--indigo-deep);
+            padding: 7px 12px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500
+        }
+
+        .chip:hover {
+            background: #e8eaf8
+        }
+
+        .chip.placed {
+            cursor: pointer
+        }
+
+        .chip.right {
+            border-color: var(--ok);
+            background: var(--ok-bg);
+            color: var(--ok)
+        }
+
+        .chip.wrong {
+            border-color: var(--bad);
+            background: var(--bad-bg);
+            color: var(--bad)
+        }
+
+        .bins {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px
+        }
+
+        @media(max-width:760px) {
+            .bins {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .bin {
+            border: 1.5px dashed var(--wire);
+            background: var(--panel2);
+            padding: 12px;
+            min-height: 130px
+        }
+
+        .bin.active {
+            border-color: var(--indigo);
+            border-style: solid
+        }
+
+        .bin h4 {
+            margin: 0 0 4px;
+            font-family: var(--cond);
+            font-size: 17px
+        }
+
+        .bin .desc {
+            font-size: 13px;
+            color: var(--soft);
+            margin-bottom: 10px
+        }
+
+        .bin .drop {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-content: flex-start;
+            min-height: 96px;
+            border: 1.5px dashed var(--wire);
+            background: #fff;
+            padding: 8px
+        }
+
+        .bin .drop:empty::after {
+            content: "Aussagen hierher ziehen";
+            color: var(--soft);
+            font-size: 12.5px;
+            font-style: italic
+        }
+
+        .bin .drop.over {
+            border-color: var(--indigo);
+            border-style: solid;
+            background: #e8eaf8
+        }
+
+        /* ---------- Rechner ---------- */
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px
+        }
+
+        @media(max-width:760px) {
+            .calc-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        input[type=range] {
+            width: 100%;
+            accent-color: var(--indigo)
+        }
+
+        select,
+        input[type=number],
+        input[type=text] {
+            font-family: var(--sans);
+            font-size: 15px;
+            padding: 8px 10px;
+            border: 1.5px solid var(--wire);
+            background: #fff;
+            color: var(--ink);
+            width: 100%;
+        }
+
+        select:focus,
+        input:focus {
+            border-color: var(--indigo);
+            outline: none
+        }
+
+        .bignum {
+            font-family: var(--cond);
+            font-size: clamp(30px, 7vw, 52px);
+            line-height: 1;
+            color: var(--indigo-deep)
+        }
+
+        .bignum span {
+            font-size: 18px;
+            color: var(--soft);
+            font-family: var(--sans);
+            font-weight: 600
+        }
+
+        .status-line {
+            margin-top: 12px;
+            padding: 10px 14px;
+            font-weight: 600;
+            font-size: 14.5px
+        }
+
+        .status-line.ok {
+            background: var(--ok-bg);
+            color: var(--ok)
+        }
+
+        .status-line.bad {
+            background: var(--bad-bg);
+            color: var(--bad)
+        }
+
+        .flags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        .flag {
+            border: 1.5px solid var(--wire);
+            background: #fff;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-family: var(--mono);
+            font-size: 13px
+        }
+
+        .flag[aria-pressed="true"] {
+            background: var(--indigo);
+            border-color: var(--indigo);
+            color: #fff
+        }
+
+        pre.code {
+            background: #171b3d;
+            color: #dfe3ff;
+            font-family: var(--mono);
+            font-size: 13px;
+            padding: 14px;
+            overflow-x: auto;
+            margin: 12px 0 0;
+            line-height: 1.6
+        }
+
+        pre.code .k {
+            color: #ff9ec9
+        }
+
+        pre.code .c {
+            color: #8f9bd0
+        }
+
+        /* ---------- Backup ---------- */
+        .days {
+            display: flex;
+            gap: 6px;
+            align-items: flex-end;
+            height: 190px;
+            margin-top: 10px
+        }
+
+        .day {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            height: 100%
+        }
+
+        .bar {
+            width: 100%;
+            background: var(--indigo);
+            transition: height .4s ease, background .3s ease;
+            min-height: 3px;
+            position: relative
+        }
+
+        .bar.full {
+            background: var(--indigo-deep)
+        }
+
+        .bar.sel {
+            background: var(--magenta)
+        }
+
+        .bar-val {
+            font-family: var(--mono);
+            font-size: 11px;
+            color: var(--soft);
+            margin-bottom: 4px
+        }
+
+        .day-lbl {
+            font-size: 12.5px;
+            font-weight: 600;
+            margin-top: 6px;
+            color: var(--soft);
+            cursor: pointer;
+            border: none;
+            background: none;
+            padding: 2px 4px
+        }
+
+        .day-lbl.sel {
+            color: var(--magenta);
+            text-decoration: underline
+        }
+
+        .chain {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+            margin-top: 6px
+        }
+
+        .tape {
+            background: var(--panel2);
+            border: 1.5px solid var(--indigo);
+            padding: 5px 10px;
+            font-family: var(--mono);
+            font-size: 12px
+        }
+
+        .tape.full {
+            background: var(--indigo);
+            color: #fff
+        }
+
+        .arrow {
+            color: var(--soft);
+            font-size: 13px
+        }
+
+        /* ---------- Drag & Drop ---------- */
+        .dchip {
+            border: 1.5px solid var(--indigo);
+            background: #fff;
+            color: var(--indigo-deep);
+            padding: 8px 12px;
+            font-size: 14px;
+            font-weight: 500;
+            font-family: inherit;
+            text-align: left;
+            cursor: grab;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .dchip:hover {
+            background: #e8eaf8
+        }
+
+        .dchip.sel {
+            background: var(--indigo);
+            color: #fff;
+            box-shadow: 0 0 0 3px #c3c8ee
+        }
+
+        .dchip.dragging {
+            opacity: .35
+        }
+
+        .dchip.ok {
+            border-color: var(--ok);
+            background: var(--ok-bg);
+            color: var(--ok)
+        }
+
+        .dchip.no {
+            border-color: var(--bad);
+            background: var(--bad-bg);
+            color: var(--bad)
+        }
+
+        .dchip.mono {
+            font-family: var(--mono);
+            font-size: 13px
+        }
+
+        .dghost {
+            position: fixed;
+            z-index: 999;
+            pointer-events: none;
+            background: #fff;
+            border: 1.5px solid var(--indigo);
+            color: var(--indigo-deep);
+            padding: 8px 12px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 8px 20px rgba(20, 32, 58, .25);
+            transform: translate(-50%, -50%);
+        }
+
+        .dzone {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-content: flex-start
+        }
+
+        .dbank {
+            border: 1.5px dashed var(--wire);
+            background: var(--panel2);
+            padding: 12px;
+            min-height: 56px
+        }
+
+        .dzone.over {
+            border-color: var(--indigo);
+            background: #e8eaf8
+        }
+
+        .dslot {
+            border: 1.5px dashed var(--wire);
+            background: var(--panel2);
+            min-height: 42px;
+            padding: 5px;
+            align-items: center
+        }
+
+        .dslot:empty::after {
+            content: attr(data-ph);
+            color: var(--soft);
+            font-size: 12.5px;
+            padding: 4px 6px;
+            font-style: italic
+        }
+
+        .dhelp {
+            font-size: 13.5px;
+            color: var(--soft);
+            margin: 0 0 10px
+        }
+
+        /* ---------- OSI ---------- */
+        .osi-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 16px
+        }
+
+        .osi-row {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 10px;
+            align-items: stretch
+        }
+
+        @media(max-width:720px) {
+            .osi-row {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .osi-name {
+            background: var(--indigo-deep);
+            color: #fff;
+            padding: 9px 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .osi-name b {
+            font-family: var(--cond);
+            font-size: 16px
+        }
+
+        .osi-num {
+            font-family: var(--mono);
+            font-size: 12px;
+            background: rgba(255, 255, 255, .18);
+            padding: 2px 7px
+        }
+
+        .osi-row[data-grp="host"] .osi-name {
+            background: var(--indigo)
+        }
+
+        .osi-row[data-grp="media"] .osi-name {
+            background: #3f4a6b
+        }
+
+        .osi-legend {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            font-size: 13px;
+            color: var(--soft);
+            margin-top: 14px
+        }
+
+        .osi-legend i {
+            display: inline-block;
+            width: 11px;
+            height: 11px;
+            margin-right: 5px
+        }
+
+        /* ---------- Routing-Diagramm ---------- */
+        .netdiag {
+            width: 100%;
+            height: auto;
+            background: #fff;
+            border: 1px solid var(--wire);
+            display: block;
+            margin-top: 8px
+        }
+
+        .netdiag .lnk {
+            stroke: #b6c1d2;
+            stroke-width: 2;
+            fill: none
+        }
+
+        .netdiag .lnk.ok {
+            stroke: #12704b;
+            stroke-width: 3.5
+        }
+
+        .netdiag .lnk.bad {
+            stroke: #a3182f;
+            stroke-width: 3.5
+        }
+
+        .netdiag .lnk.tun {
+            stroke-dasharray: 7 5
+        }
+
+        .netdiag text {
+            font-family: var(--mono);
+            font-size: 10px;
+            fill: #4d5b76
+        }
+
+        .netdiag .cap {
+            font-family: var(--sans);
+            font-size: 10.5px;
+            font-weight: 600;
+            fill: #14203a
+        }
+
+        .trace {
+            margin-top: 16px;
+            padding: 14px 16px;
+            background: var(--panel2);
+            border-left: 4px solid var(--wire);
+            font-size: 14.5px
+        }
+
+        .trace.ok {
+            border-left-color: var(--ok);
+            background: var(--ok-bg)
+        }
+
+        .trace.bad {
+            border-left-color: var(--bad);
+            background: var(--bad-bg)
+        }
+
+        .trace ol {
+            margin: 8px 0 0;
+            padding-left: 20px
+        }
+
+        .trace li {
+            margin-bottom: 5px
+        }
+
+        .rt-slot {
+            min-width: 120px
+        }
+
+        /* ---------- 3-2-1-Regel ---------- */
+        .r321 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 18px 0 22px
+        }
+
+        @media(max-width:720px) {
+            .r321 {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .r321 .t {
+            border: 1.5px solid var(--wire);
+            background: var(--panel2);
+            padding: 14px;
+            font-size: 14px;
+            font-weight: 600
+        }
+
+        .r321 .t b {
+            display: block;
+            font-family: var(--cond);
+            font-size: 42px;
+            line-height: .95;
+            color: var(--indigo-deep)
+        }
+
+        .r321 .t .ex {
+            display: block;
+            font-weight: 400;
+            font-size: 13px;
+            color: var(--soft);
+            margin-top: 8px;
+            line-height: 1.45
+        }
+
+        .r321 .t .st {
+            display: block;
+            font-family: var(--mono);
+            font-size: 12px;
+            margin-top: 8px;
+            color: var(--soft)
+        }
+
+        .r321 .t.ok {
+            border-color: var(--ok);
+            background: var(--ok-bg)
+        }
+
+        .r321 .t.ok b,
+        .r321 .t.ok .st {
+            color: var(--ok)
+        }
+
+        .r321 .t.no {
+            border-color: var(--bad);
+            background: var(--bad-bg)
+        }
+
+        .r321 .t.no b,
+        .r321 .t.no .st {
+            color: var(--bad)
+        }
+
+        /* ---------- Generationenprinzip ---------- */
+        .gen-row {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--wire)
+        }
+
+        .gen-row:last-child {
+            border-bottom: none
+        }
+
+        .gen-tag {
+            font-family: var(--mono);
+            font-size: 11px;
+            color: #fff;
+            padding: 4px 8px;
+            flex-shrink: 0;
+            width: 82px;
+            text-align: center
+        }
+
+        .gen-tag.son {
+            background: #5b64d6
+        }
+
+        .gen-tag.dad {
+            background: var(--indigo)
+        }
+
+        .gen-tag.gpa {
+            background: var(--indigo-deep)
+        }
+
+        /* ---------- Bänder ---------- */
+        .plan {
+            margin-top: 20px
+        }
+
+        .plan h4 {
+            margin: 0 0 8px
+        }
+
+        .tape-row {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap
+        }
+
+        .tapebtn {
+            border: 1.5px solid var(--wire);
+            background: #fff;
+            padding: 7px 4px;
+            cursor: pointer;
+            flex: 1;
+            min-width: 76px;
+            text-align: center;
+            font-family: var(--mono);
+            font-size: 12px;
+            line-height: 1.5
+        }
+
+        .tapebtn span {
+            display: block;
+            font-family: var(--sans);
+            font-size: 10.5px;
+            color: var(--soft)
+        }
+
+        .tapebtn[aria-pressed="true"] {
+            background: var(--indigo);
+            border-color: var(--indigo);
+            color: #fff
+        }
+
+        .tapebtn[aria-pressed="true"] span {
+            color: #c3c8ee
+        }
+
+        .tapebtn.right {
+            background: var(--ok-bg);
+            border-color: var(--ok);
+            color: var(--ok)
+        }
+
+        .tapebtn.wrong {
+            background: var(--bad-bg);
+            border-color: var(--bad);
+            color: var(--bad)
+        }
+
+        .tapebtn.gone {
+            opacity: .4;
+            text-decoration: line-through
+        }
+
+        /* ---------- Glossar ---------- */
+        .gloss {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 20px
+        }
+
+        @media(max-width:760px) {
+            .gloss {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .term {
+            border-bottom: 1px solid var(--wire);
+            padding: 10px 0
+        }
+
+        .term dt {
+            font-weight: 700;
+            font-size: 15px
+        }
+
+        .term dd {
+            margin: 2px 0 0;
+            font-size: 14px;
+            color: var(--soft)
+        }
+
+        /* ---------- Quiz ---------- */
+        #quiz {
+            padding-bottom: 70px
+        }
+
+        .quizbox {
+            background: var(--panel);
+            border: 1px solid var(--wire);
+            border-top: 4px solid var(--magenta)
+        }
+
+        .quiz-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 22px;
+            border-bottom: 1px solid var(--wire);
+            background: var(--panel2);
+            flex-wrap: wrap
+        }
+
+        .ticket-id {
+            font-family: var(--mono);
+            font-size: 12.5px;
+            color: var(--magenta)
+        }
+
+        .ticket-from {
+            font-size: 13px;
+            color: var(--soft)
+        }
+
+        .score-pill {
+            font-family: var(--mono);
+            font-size: 13px;
+            background: var(--indigo-deep);
+            color: #fff;
+            padding: 4px 10px
+        }
+
+        .progress {
+            height: 5px;
+            background: var(--panel2)
+        }
+
+        .progress i {
+            display: block;
+            height: 100%;
+            background: var(--magenta);
+            width: 0;
+            transition: width .35s ease
+        }
+
+        .quiz-body {
+            padding: 22px
+        }
+
+        .qtext {
+            font-size: 19px;
+            font-family: var(--cond);
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 6px
+        }
+
+        .qmeta {
+            font-size: 13.5px;
+            color: var(--soft);
+            margin-bottom: 16px
+        }
+
+        .answers {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .answers.packetrow {
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 3px
+        }
+
+        .answers.packetrow .ans {
+            flex: 1;
+            min-width: 130px;
+            text-align: center;
+            font-family: var(--mono);
+            font-size: 13px
+        }
+
+        .ans {
+            border: 1.5px solid var(--wire);
+            background: #fff;
+            padding: 11px 14px;
+            text-align: left;
+            cursor: pointer;
+            font-size: 15px;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start
+        }
+
+        .ans:hover:not(:disabled) {
+            border-color: var(--indigo);
+            background: #f5f6fd
+        }
+
+        .ans .mark {
+            font-family: var(--mono);
+            font-weight: 600;
+            color: var(--soft);
+            flex-shrink: 0
+        }
+
+        .ans[aria-pressed="true"] {
+            border-color: var(--indigo);
+            background: #e8eaf8
+        }
+
+        .ans.right {
+            border-color: var(--ok);
+            background: var(--ok-bg)
+        }
+
+        .ans.wrong {
+            border-color: var(--bad);
+            background: var(--bad-bg)
+        }
+
+        .ans:disabled {
+            cursor: default
+        }
+
+        .feedback {
+            margin-top: 16px;
+            padding: 14px 16px;
+            font-size: 15px;
+            display: none
+        }
+
+        .feedback.show {
+            display: block
+        }
+
+        .feedback.good {
+            background: var(--ok-bg);
+            border-left: 4px solid var(--ok)
+        }
+
+        .feedback.bad {
+            background: var(--bad-bg);
+            border-left: 4px solid var(--bad)
+        }
+
+        .feedback b {
+            display: block;
+            margin-bottom: 4px
+        }
+
+        .quiz-foot {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 16px 22px;
+            border-top: 1px solid var(--wire);
+            background: var(--panel2);
+            flex-wrap: wrap
+        }
+
+        .hintbox {
+            background: #fdf5e3;
+            border-left: 4px solid #d08c00;
+            padding: 10px 14px;
+            font-size: 14.5px;
+            margin-top: 14px;
+            display: none
+        }
+
+        .hintbox.show {
+            display: block
+        }
+
+        .orderstrip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            min-height: 46px;
+            border: 1.5px dashed var(--wire);
+            padding: 8px;
+            margin-bottom: 10px;
+            background: var(--panel2)
+        }
+
+        .fillrow {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .fillrow>div {
+            flex: 1;
+            min-width: 180px
+        }
+
+        .result {
+            padding: 30px 22px;
+            text-align: center;
+            display: none
+        }
+
+        .result.show {
+            display: block
+        }
+
+        .result .rank {
+            font-family: var(--cond);
+            font-size: clamp(26px, 5vw, 40px);
+            color: var(--indigo-deep);
+            margin: 6px 0 8px
+        }
+
+        .result .pct {
+            font-family: var(--cond);
+            font-size: 64px;
+            line-height: 1;
+            color: var(--magenta)
+        }
+
+        .breakdown {
+            max-width: 420px;
+            margin: 22px auto 0;
+            text-align: left
+        }
+
+        .brow {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--wire);
+            padding: 7px 0;
+            font-size: 14.5px
+        }
+
+        .brow b {
+            font-family: var(--mono);
+            font-weight: 600
+        }
+
+        footer {
+            background: var(--indigo-deep);
+            color: #9aa3d8;
+            padding: 26px 0;
+            font-size: 13.5px
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                transition: none !important;
+                scroll-behavior: auto !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="masthead">
+        <div class="wrap">
+            <div class="kurs">Netzwerktechnik &middot; Fachinformatiker Systemintegration &middot; AP-Vorbereitung</div>
+            <h1>Was im Tunnel wirklich passiert</h1>
+            <p class="sub">VPN und IPsec, Datenschutz gegen Datensicherheit, Passwörter, die halten, und Backups, die
+                sich zurückspielen lassen. Vier Prüfungsthemen zum Anfassen — mit Prüfungssimulation am Ende.</p>
+
+            <div class="controls" style="margin-top:30px">
+                <div>
+                    <span class="ctl-label" id="lbl-modus">Modus</span>
+                    <div class="seg" role="group" aria-labelledby="lbl-modus">
+                        <button type="button" data-modus="transport" aria-pressed="false">Transportmodus</button>
+                        <button type="button" data-modus="tunnel" aria-pressed="true">Tunnelmodus</button>
+                    </div>
+                </div>
+                <div>
+                    <span class="ctl-label" id="lbl-proto">Sicherheitsprotokoll</span>
+                    <div class="seg" role="group" aria-labelledby="lbl-proto">
+                        <button type="button" data-proto="ah" aria-pressed="false">AH</button>
+                        <button type="button" data-proto="esp" aria-pressed="true">ESP</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="packet" id="pkt" aria-live="polite"></div>
+            <div class="bracket" id="brk"></div>
+            <div class="readout" id="pkt-read"></div>
+        </div>
+    </header>
+
+    <nav aria-label="Themen">
+        <ul>
+            <li><a href="#osi">OSI-Modell</a></li>
+            <li><a href="#vpn">VPN &amp; IPsec</a></li>
+            <li><a href="#schutz">Datenschutz &amp; Schutzziele</a></li>
+            <li><a href="#pw">Passwörter</a></li>
+            <li><a href="#backup">Datensicherung</a></li>
+            <li><a href="#glossar">Glossar</a></li>
+            <li><a href="#quiz">Prüfungssimulation</a></li>
+        </ul>
+    </nav>
+
+    <!-- ===================== OSI ===================== -->
+    <section id="osi">
+        <div class="wrap">
+            <div class="eyebrow">Grundlage</div>
+            <h2>Das OSI-Modell</h2>
+            <p class="lede">Ohne die sieben Schichten lässt sich keine der VPN-Aufgaben sauber beantworten. Die Prüfung
+                fragt fast immer nach Nummer <b>und</b> Name — und genau dort passieren die Fehler.</p>
+
+            <div class="panel">
+                <h3>Beschreibungen den Schichten zuordnen</h3>
+                <p class="dhelp">Ziehen Sie die Beschreibungen auf die passende Schicht. Ohne Maus geht es auch:
+                    Beschreibung antippen, dann die Zielschicht antippen. Ein Tipp auf eine abgelegte Beschreibung
+                    schickt sie zurück.</p>
+                <div class="dbank dzone" id="osi-bank" data-bank="1" data-group="osi"></div>
+                <div class="osi-stack" id="osi-stack"></div>
+                <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+                    <button class="btn" id="osi-check">Zuordnung prüfen</button>
+                    <button class="btn ghost" id="osi-reset">Neu mischen</button>
+                    <span class="verdict" id="osi-verdict"></span>
+                </div>
+                <div class="osi-legend">
+                    <span><i style="background:var(--indigo)"></i>Schichten 5–7: anwendungsnah, laufen auf dem
+                        Endgerät</span>
+                    <span><i style="background:#3f4a6b"></i>Schichten 1–4: transportnah, zuständig für den Weg durchs
+                        Netz</span>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Wo hängt was?</h3>
+                <p class="hint">Die Zuordnung von Protokollen und Geräten ist der zweite Teil der typischen
+                    Prüfungsfrage.</p>
+                <div class="scroll" style="margin-top:12px">
+                    <table>
+                        <tr>
+                            <th style="width:17%">Schicht</th>
+                            <th style="width:26%">Protokolle</th>
+                            <th style="width:22%">Geräte</th>
+                            <th>Dateneinheit</th>
+                        </tr>
+                        <tr>
+                            <td><b>7</b> Anwendung</td>
+                            <td class="mono">HTTP, HTTPS, FTP, DNS, SMTP</td>
+                            <td>Proxy, Gateway</td>
+                            <td>Daten</td>
+                        </tr>
+                        <tr>
+                            <td><b>6</b> Darstellung</td>
+                            <td class="mono">TLS, ASCII, JPEG, MIME</td>
+                            <td>—</td>
+                            <td>Daten</td>
+                        </tr>
+                        <tr>
+                            <td><b>5</b> Sitzung</td>
+                            <td class="mono">NetBIOS, RPC, SMB-Sitzung</td>
+                            <td>—</td>
+                            <td>Daten</td>
+                        </tr>
+                        <tr>
+                            <td><b>4</b> Transport</td>
+                            <td class="mono">TCP, UDP</td>
+                            <td>Firewall mit Portfilter</td>
+                            <td>Segment / Datagramm</td>
+                        </tr>
+                        <tr>
+                            <td><b>3</b> Vermittlung</td>
+                            <td class="mono">IP, ICMP, IPsec, OSPF</td>
+                            <td>Router, Layer-3-Switch</td>
+                            <td>Paket</td>
+                        </tr>
+                        <tr>
+                            <td><b>2</b> Sicherung</td>
+                            <td class="mono">Ethernet, ARP, PPP, WLAN</td>
+                            <td>Switch, Bridge</td>
+                            <td>Rahmen (Frame)</td>
+                        </tr>
+                        <tr>
+                            <td><b>1</b> Bitübertragung</td>
+                            <td class="mono">Kabel, Stecker, Funk, Signalpegel</td>
+                            <td>Hub, Repeater, Medienkonverter</td>
+                            <td>Bit</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="warn"><b>Die drei Stolpersteine:</b> Schicht 3 heißt <b>Vermittlungsschicht</b>, nicht
+                    Transportschicht — die ist Nummer 4. <b>IPsec</b> arbeitet auf Schicht 3 und schützt damit alles
+                    darüber, <b>HTTPS</b> dagegen auf Schicht 7 und nur die eine Anwendungsverbindung. Und ein
+                    <b>Switch</b> ist ein Gerät der Schicht 2, ein <b>Router</b> gehört auf Schicht 3.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== VPN ===================== -->
+    <section id="vpn">
+        <div class="wrap">
+            <div class="eyebrow">Thema 1 — A_VPN_IPSec_1 &amp; _2</div>
+            <h2>VPN und IPsec</h2>
+            <p class="lede">Ein VPN legt auf Schicht 3 einen verschlüsselten Tunnel durch ein unsicheres Netz. Wer die
+                drei Modi und die zwei Sicherheitsprotokolle sicher unterscheiden kann, hat den Großteil der Punkte
+                schon.</p>
+
+            <div class="panel">
+                <h3>Welcher VPN-Modus ist das?</h3>
+                <p class="dhelp">Ziehen Sie die Bezeichnungen unter die passende Skizze — oder antippen und dann das
+                    Ziel antippen.</p>
+                <div class="dbank dzone" id="vpnmode-bank" data-bank="1" data-group="vpnmode"></div>
+                <div class="modes" id="modes" style="margin-top:14px"></div>
+                <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+                    <button class="btn" id="modes-check">Zuordnung prüfen</button>
+                    <button class="btn ghost" id="modes-reset">Neu versuchen</button>
+                    <span class="verdict" id="modes-verdict"></span>
+                </div>
+                <div class="merk">
+                    <b>Merksatz:</b> Der Name beschreibt die <b>Tunnelenden</b>. „Site“ ist ein VPN-Gateway mit einem
+                    ganzen Netz dahinter, „End“ (oder „Host“) ist ein einzelnes Gerät mit VPN-Client. Der
+                    Außendienstmitarbeiter am Notebook ist also immer <b>End-to-Site</b> — auch wenn IPsec dabei im
+                    <b>Tunnelmodus</b> läuft. Modus des VPNs und Modus von IPsec sind zwei verschiedene Fragen.
+                </div>
+            </div>
+
+            <div class="grid2">
+                <div class="panel">
+                    <h3>AH oder ESP?</h3>
+                    <table style="margin-top:12px">
+                        <tr>
+                            <th></th>
+                            <th>AH</th>
+                            <th>ESP</th>
+                        </tr>
+                        <tr>
+                            <td>Protokollnummer</td>
+                            <td class="mono">51</td>
+                            <td class="mono">50</td>
+                        </tr>
+                        <tr>
+                            <td>Authentifizierung</td>
+                            <td>ja, über das <b>gesamte</b> Paket</td>
+                            <td>ja, ab dem ESP-Header</td>
+                        </tr>
+                        <tr>
+                            <td>Verschlüsselung</td>
+                            <td><b>nein</b></td>
+                            <td><b>ja</b></td>
+                        </tr>
+                        <tr>
+                            <td>NAT-tauglich</td>
+                            <td>nein</td>
+                            <td>ja (mit NAT-T)</td>
+                        </tr>
+                    </table>
+                    <p class="hint" style="margin-top:12px">Prüfungsfrage „Woran erkennen Sie im Mitschnitt, dass
+                        verschlüsselt wird?“ — am Feld <b>Protocol</b> bzw. <b>Next Header</b> mit dem Wert <b>50
+                            (ESP)</b>. Zusätzlich: die Nutzdaten sind nicht mehr interpretierbar und sehen aus wie
+                        Zufallsbytes.</p>
+                </div>
+
+                <div class="panel">
+                    <h3>Die NAT-Falle</h3>
+                    <p class="hint">AH bildet die Prüfsumme über das gesamte IP-Paket. Was passiert, wenn unterwegs ein
+                        Router die Adressen umschreibt?</p>
+                    <div style="margin-top:14px">
+                        <div
+                            style="display:flex;gap:4px;align-items:stretch;font-family:var(--mono);font-size:12px;text-align:center">
+                            <div class="seg-box" style="flex:1.2" id="nat-ip">Quell-IP<br><b
+                                    id="nat-src">192.168.77.103</b></div>
+                            <div class="seg-box sec" style="flex:1">AH<br><small>ICV <span
+                                        id="nat-icv">a91f</span></small></div>
+                            <div class="seg-box payload" style="flex:1.4">Daten</div>
+                        </div>
+                        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+                            <button class="btn" id="nat-go">Paket durch NAT schicken</button>
+                            <button class="btn ghost" id="nat-reset">Zurücksetzen</button>
+                        </div>
+                        <div class="status-line" id="nat-status" style="background:var(--panel2);color:var(--soft)">Noch
+                            nichts gesendet. Der Empfänger rechnet die Prüfsumme neu und vergleicht sie mit dem ICV im
+                            AH-Header.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid2">
+                <div class="panel">
+                    <h3>TTL und die AH-Prüfsumme</h3>
+                    <p>Der äußere IP-Header enthält Felder, die sich auf dem Weg <b>zwangsläufig</b> ändern — allen
+                        voran die TTL, die jeder Router um 1 verringert. Würde die TTL in die Prüfsumme einfließen, wäre
+                        der Wert schon nach dem ersten Hop ein anderer als der mitgesendete. Jedes Paket würde als
+                        manipuliert verworfen. AH lässt solche veränderlichen Felder deshalb bewusst außen vor und
+                        rechnet sie als Null.</p>
+                </div>
+                <div class="panel">
+                    <h3>VPN gegen HTTPS</h3>
+                    <p><b>HTTPS</b> sichert eine einzelne Verbindung zwischen Client und einem bestimmten Dienst ab —
+                        auf Anwendungsebene, Schicht 7. <b>VPN</b> baut auf Netzwerkebene einen Tunnel in das gesamte
+                        entfernte Netz auf.</p>
+                    <p><b>Vorteil VPN:</b> Der Client ist danach Teil des Firmennetzes und erreicht alle Dienste —
+                        Dateifreigaben, Drucker, interne Datenbanken — ohne dass jeder Dienst eine eigene, von außen
+                        erreichbare HTTPS-Schnittstelle bekommen muss.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Der Klassiker: Tunnel steht, Server nicht erreichbar</h3>
+                <p>Ein Außendienstmitarbeiter sitzt im Café-WLAN. Das VPN wird aufgebaut, der Ping auf das VPN-Gateway
+                    <span style="font-family:var(--mono)">10.99.5.1</span> läuft einwandfrei. Der Server <span
+                        style="font-family:var(--mono)">172.20.8.100</span> in der Zentrale antwortet trotzdem nicht.</p>
+                <svg class="netdiag" id="netdiag" viewBox="0 0 760 240" role="img"
+                    aria-label="Netzplan mit Client, WLAN-Router, Internet, VPN-Gateway und Firmen-LAN">
+                    <!-- Tunnel -->
+                    <path class="lnk tun" id="l-tun" d="M 70 96 C 200 30, 480 30, 596 96" />
+                    <text x="333" y="42" text-anchor="middle" fill="#bb1568">IPsec-Tunnel 10.99.5.2 ↔
+                        10.99.5.1</text>
+                    <!-- Verbindungen -->
+                    <line class="lnk" id="l-1" x1="96" y1="140" x2="176" y2="140" />
+                    <line class="lnk" id="l-2" x1="248" y1="140" x2="312" y2="140" />
+                    <line class="lnk" id="l-3" x1="420" y1="140" x2="570" y2="140" />
+                    <line class="lnk" id="l-4" x1="626" y1="140" x2="676" y2="140" />
+                    <!-- Client -->
+                    <rect x="30" y="118" width="58" height="36" rx="3" fill="#fff" stroke="#14203a"
+                        stroke-width="1.6" />
+                    <rect x="36" y="156" width="46" height="4" fill="#14203a" />
+                    <text class="cap" x="59" y="176" text-anchor="middle">Außendienst</text>
+                    <text x="59" y="189" text-anchor="middle">192.168.77.103</text>
+                    <text x="59" y="201" text-anchor="middle">Tunnel: .5.2</text>
+                    <!-- WLAN-Router -->
+                    <rect x="178" y="122" width="68" height="32" rx="3" fill="#e8eaf8" stroke="#2a31a8"
+                        stroke-width="1.6" />
+                    <text class="cap" x="212" y="142" text-anchor="middle">Café-WLAN</text>
+                    <text x="212" y="176" text-anchor="middle">192.168.77.254</text>
+                    <!-- Internet -->
+                    <ellipse cx="366" cy="140" rx="54" ry="30" fill="#f2f5f9" stroke="#b6c1d2" stroke-width="1.6" />
+                    <text class="cap" x="366" y="144" text-anchor="middle">Internet</text>
+                    <text class="cap" id="netx" x="366" y="102" text-anchor="middle" fill="#a3182f" font-size="18"
+                        style="display:none">✕</text>
+                    <!-- VPN-Gateway -->
+                    <rect x="570" y="120" width="56" height="36" rx="3" fill="#2a31a8" />
+                    <text x="598" y="142" text-anchor="middle" fill="#fff">VPN-GW</text>
+                    <text x="598" y="176" text-anchor="middle">10.99.5.1</text>
+                    <!-- LAN -->
+                    <rect x="676" y="104" width="76" height="68" rx="3" fill="none" stroke="#b6c1d2"
+                        stroke-dasharray="5 4" />
+                    <rect x="694" y="122" width="40" height="30" rx="2" fill="#fff" stroke="#14203a"
+                        stroke-width="1.6" />
+                    <text class="cap" x="714" y="141" text-anchor="middle">Server</text>
+                    <text x="714" y="186" text-anchor="middle">172.20.8.100</text>
+                    <text x="714" y="198" text-anchor="middle">172.20.8.0/22</text>
+                </svg>
+
+                <h4>Routing-Tabelle des Clients</h4>
+                <p class="dhelp">Die ersten drei Zeilen stehen fest. Bauen Sie die fehlende vierte Zeile, indem Sie die
+                    passenden Werte in die Felder ziehen.</p>
+                <div class="scroll">
+                    <table>
+                        <tr>
+                            <th>Netzwerkziel</th>
+                            <th>Netzwerkmaske</th>
+                            <th>Gateway</th>
+                            <th>Schnittstelle</th>
+                        </tr>
+                        <tr>
+                            <td class="mono">0.0.0.0</td>
+                            <td class="mono">0.0.0.0 (/0)</td>
+                            <td class="mono">192.168.77.254</td>
+                            <td class="mono">192.168.77.103</td>
+                        </tr>
+                        <tr>
+                            <td class="mono">127.0.0.0</td>
+                            <td class="mono">255.0.0.0 (/8)</td>
+                            <td class="mono">Auf Verbindung</td>
+                            <td class="mono">127.0.0.1</td>
+                        </tr>
+                        <tr>
+                            <td class="mono">10.99.5.0</td>
+                            <td class="mono">255.255.255.252 (/30)</td>
+                            <td class="mono">Auf Verbindung</td>
+                            <td class="mono">10.99.5.2</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="dzone dslot rt-slot" id="rt-ziel" data-group="rt" data-max="1"
+                                    data-ph="Ziel ablegen"></div>
+                            </td>
+                            <td>
+                                <div class="dzone dslot rt-slot" id="rt-maske" data-group="rt" data-max="1"
+                                    data-ph="Maske ablegen"></div>
+                            </td>
+                            <td>
+                                <div class="dzone dslot rt-slot" id="rt-gw" data-group="rt" data-max="1"
+                                    data-ph="Gateway ablegen"></div>
+                            </td>
+                            <td>
+                                <div class="dzone dslot rt-slot" id="rt-if" data-group="rt" data-max="1"
+                                    data-ph="Schnittstelle"></div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="dbank dzone" id="rt-bank" data-bank="1" data-group="rt" style="margin-top:14px"></div>
+
+                <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+                    <button class="btn" id="rt-send">Ping an 172.20.8.100 senden</button>
+                    <button class="btn ghost" id="rt-check">Eintrag prüfen</button>
+                    <button class="btn ghost" id="rt-reset">Zurücksetzen</button>
+                </div>
+                <div class="trace" id="rt-trace">Noch nichts gesendet. Sie können den Ping auch mit leerer oder falscher
+                    Zeile abschicken — genau daran lässt sich der Fehler nachvollziehen.</div>
+            </div>
+
+            <div class="grid2">
+                <div class="panel">
+                    <h3>PSK — und der häufigste Denkfehler</h3>
+                    <p>Ein Pre-Shared Key ist ein geheimer Wert, der auf beiden Seiten vorher identisch hinterlegt wird.
+                        Beim Verbindungsaufbau (IKE) beweisen beide Seiten <b>kryptografisch</b>, dass sie ihn kennen:
+                        Jede Seite bildet einen Hash bzw. HMAC über Zufallswerte der Gegenseite und den PSK. Stimmen die
+                        Ergebnisse überein, gelten beide als authentifiziert.</p>
+                    <div class="warn"><b>Achtung:</b> Der Schlüssel selbst wird dabei <b>nie übertragen</b> und auch
+                        nicht „abgeglichen“. Übertragen wird nur das Rechenergebnis. Eine Antwort wie „beide tauschen
+                        die Schlüssel aus und vergleichen sie“ kostet in der Prüfung Punkte.</div>
+                </div>
+                <div class="panel">
+                    <h3>Warum MTU auf 1400?</h3>
+                    <p>IPsec packt zusätzliche Header und einen Trailer um jedes Paket. Bei einer Standard-MTU von 1500
+                        Byte überschreitet das gekapselte Paket dadurch die zulässige Größe.</p>
+                    <p>Die Folge wäre Fragmentierung — oder bei gesetztem DF-Bit ein stiller Verwurf durch den Router.
+                        Beides bedeutet Paketverluste und einbrechenden Durchsatz. Wer die MTU vorab senkt, lässt Platz
+                        für den IPsec-Overhead und vermeidet das.</p>
+                    <div class="warn"><b>Nicht:</b> „Bandbreite sparen“. Es geht um Fragmentierung, nicht um Volumen.
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>OpenVPN-Konfiguration lesen</h3>
+                <div class="scroll">
+                    <table>
+                        <tr>
+                            <th style="width:32%">Zeile</th>
+                            <th>Bedeutung</th>
+                        </tr>
+                        <tr>
+                            <td class="mono">dev tun</td>
+                            <td>Tunnel-Interface auf Schicht 3 (geroutet). Gegenstück wäre <span
+                                    style="font-family:var(--mono)">dev tap</span> für ein gebrücktes Interface auf
+                                Schicht 2.</td>
+                        </tr>
+                        <tr>
+                            <td class="mono">cipher AES-256</td>
+                            <td>Symmetrische Verschlüsselung der Nutzdaten mit AES bei 256 Bit Schlüssellänge.</td>
+                        </tr>
+                        <tr>
+                            <td class="mono">auth SHA</td>
+                            <td>Hashverfahren zur Integritätsprüfung und Authentifizierung der Pakete (HMAC-SHA).</td>
+                        </tr>
+                        <tr>
+                            <td class="mono">remote 203.0.113.10</td>
+                            <td>Öffentliche IP-Adresse des VPN-Servers, zu dem der Client die Verbindung aufbaut.</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SCHUTZZIELE ===================== -->
+    <section id="schutz">
+        <div class="wrap">
+            <div class="eyebrow">Thema 2 — A_Datensicherheit_IT-Sicherheit</div>
+            <h2>Datenschutz, Datensicherheit, Datensicherung</h2>
+            <p class="lede">Drei Begriffe, die im Alltag durcheinandergehen und in der Prüfung sauber getrennt gehören.
+            </p>
+
+            <div class="panel">
+                <h3>Sortierübung</h3>
+                <p class="dhelp">Ziehen Sie jede Aussage in den passenden Behälter. Auf dem Touchscreen: Aussage
+                    antippen, dann den Behälter antippen. Ein Tipp auf eine einsortierte Aussage holt sie zurück.</p>
+                <div class="bank dbank dzone" id="sort-bank" data-bank="1" data-group="sort"></div>
+                <div class="bins" id="sort-bins">
+                    <div class="bin" data-bin="schutz">
+                        <h4>Datenschutz</h4>
+                        <div class="desc">Schutz der Privatsphäre — wessen Daten?</div>
+                        <div class="drop dzone" data-group="sort" data-k="schutz"></div>
+                    </div>
+                    <div class="bin" data-bin="sicherheit">
+                        <h4>Datensicherheit</h4>
+                        <div class="desc">Schutz aller Daten — welche Ziele?</div>
+                        <div class="drop dzone" data-group="sort" data-k="sicherheit"></div>
+                    </div>
+                    <div class="bin" data-bin="sicherung">
+                        <h4>Datensicherung</h4>
+                        <div class="desc">Kopien anlegen — wie zurückholen?</div>
+                        <div class="drop dzone" data-group="sort" data-k="sicherung"></div>
+                    </div>
+                </div>
+                <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+                    <button class="btn" id="sort-check">Sortierung prüfen</button>
+                    <button class="btn ghost" id="sort-reset">Neu mischen</button>
+                    <span class="verdict" id="sort-verdict"></span>
+                </div>
+                <div class="merk"><b>Kurzformel:</b> Datenschutz schützt <b>Menschen</b> vor dem Missbrauch ihrer Daten
+                    (Rechtsgrundlage DSGVO, BDSG). Datensicherheit schützt <b>Daten</b> — mit oder ohne Personenbezug —
+                    und verfolgt dabei Vertraulichkeit, Integrität und Verfügbarkeit. Die Datensicherung ist eine
+                    einzelne <b>Maßnahme</b> der Datensicherheit und zahlt vor allem auf die Verfügbarkeit ein.</div>
+            </div>
+
+            <div class="panel">
+                <h3>Schutzziel zuordnen</h3>
+                <p class="hint">Welches Schutzziel schützt die Maßnahme vor allem? Setzen Sie pro Zeile ein Kreuz.</p>
+                <div class="scroll" style="margin-top:12px">
+                    <table id="goal-table">
+                        <thead>
+                            <tr>
+                                <th style="width:30%">Sicherheitsmaßnahme</th>
+                                <th style="width:15%">Vertraulichkeit</th>
+                                <th style="width:15%">Integrität</th>
+                                <th style="width:15%">Verfügbarkeit</th>
+                                <th>Begründung</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+                    <button class="btn" id="goal-check">Kreuze prüfen</button>
+                    <button class="btn ghost" id="goal-reset">Zurücksetzen</button>
+                    <span class="verdict" id="goal-verdict"></span>
+                </div>
+            </div>
+
+            <div class="grid2">
+                <div class="panel">
+                    <h3>Arbeitsplätze absichern</h3>
+                    <p class="hint">Vier Maßnahmen gegen unbefugte Anmeldung am PC-Arbeitsplatz:</p>
+                    <ul style="margin:10px 0 0;padding-left:20px;font-size:15px">
+                        <li>Bildschirmsperre mit Passwort nach kurzer Inaktivität, Sperren beim Verlassen erzwingen</li>
+                        <li>Passwortrichtlinie mit Mindestlänge, Komplexität und Sperre nach Fehlversuchen</li>
+                        <li>Benutzerkonten ohne Administratorrechte, Rollentrennung nach Aufgabe</li>
+                        <li>BIOS-/UEFI-Passwort und deaktivierter Boot von USB, dazu Festplattenverschlüsselung</li>
+                        <li>Zwei-Faktor-Authentifizierung, etwa per Chipkarte oder Authenticator-App</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <h3>Fernwartung durch einen Dienstleister</h3>
+                    <p class="hint">Datenschutz <b>und</b> Datensicherheit gleichzeitig gewährleisten:</p>
+                    <ul style="margin:10px 0 0;padding-left:20px;font-size:15px">
+                        <li>Auftragsverarbeitungsvertrag nach Art. 28 DSGVO mit dem Dienstleister, inklusive
+                            Verpflichtung auf Vertraulichkeit</li>
+                        <li>Zugriff nur nach ausdrücklicher Freigabe durch den Mitarbeiter, Sitzung am Bildschirm
+                            sichtbar, jederzeit abbrechbar</li>
+                        <li>Verschlüsselte Verbindung (VPN oder TLS) statt offener Fernwartungsports</li>
+                        <li>Protokollierung aller Sitzungen und persönliche, zeitlich begrenzte Zugangskonten</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== PASSWÖRTER ===================== -->
+    <section id="pw">
+        <div class="wrap">
+            <div class="eyebrow">Thema 3 — IT-Sicherheit / Passwort</div>
+            <h2>Passwörter, die halten</h2>
+            <p class="lede">Jedes Zeichen mehr zählt. Der Rechner nimmt an: Ein Passwort aus 7 Zeichen mit 94 möglichen Zeichen pro Stelle fällt in 2 Sekunden.</p>
+
+            <div class="panel">
+                <h3>Brute-Force-Rechner</h3>
+                <div class="calc-grid" style="margin-top:16px">
+                    <div>
+                        <label class="ctl-label" for="pw-len">Passwortlänge: <b id="pw-len-out">10</b> Zeichen</label>
+                        <input type="range" id="pw-len" min="4" max="20" value="10">
+
+                        <label class="ctl-label" for="pw-pool" style="margin-top:18px">Zeichenvorrat</label>
+                        <select id="pw-pool">
+                            <option value="10">Nur Ziffern (10)</option>
+                            <option value="26">Nur Kleinbuchstaben (26)</option>
+                            <option value="52">Groß- und Kleinbuchstaben (52)</option>
+                            <option value="62">Buchstaben und Ziffern (62)</option>
+                            <option value="94" selected>Alle druckbaren ASCII-Zeichen (94)</option>
+                        </select>
+
+                        <label class="ctl-label" for="pw-days" style="margin-top:18px">Passwort wird gewechselt alle <b
+                                id="pw-days-out">30</b> Tage</label>
+                        <input type="range" id="pw-days" min="1" max="365" value="30">
+                    </div>
+                    <div>
+                        <div class="ctl-label">Rechnerische Dauer bis zum Treffer</div>
+                        <div class="bignum" id="pw-time">19,2 <span>Tage</span></div>
+                        <div class="hint" style="margin-top:8px;font-family:var(--mono);font-size:12.5px"
+                            id="pw-combos"></div>
+                        <div class="status-line" id="pw-status"></div>
+                    </div>
+                </div>
+                <div class="merk">
+                    <b>Zum Nachrechnen:</b> Jedes zusätzliche Zeichen multipliziert die Möglichkeiten mit 94. Von 7 auf 10 Zeichen sind das 94 &times; 94 &times; 94 = 830.584. Aus 2 Sekunden werden 1.661.168 Sekunden, rund 19,2 Tage. Das ist kürzer als ein Wechselintervall von 30 Tagen, das Passwort wäre also zu früh geknackt.
+                </div>
+            </div>
+
+            <div class="grid2">
+                <div class="panel">
+                    <h3>Richtlinienprüfer: drei von vier</h3>
+                    <p class="hint">Schalten Sie die erfüllten Bedingungen an und beobachten Sie, wie die if-Anweisung
+                        entscheidet.</p>
+                    <div class="flags" id="pw-flags" style="margin-top:14px">
+                        <button class="flag" type="button" data-f="gross" aria-pressed="true">gross <span
+                                style="color:inherit;opacity:.7">≥2 Großbuchst.</span></button>
+                        <button class="flag" type="button" data-f="klein" aria-pressed="true">klein <span
+                                style="opacity:.7">≥2 Kleinbuchst.</span></button>
+                        <button class="flag" type="button" data-f="sonder" aria-pressed="false">sonder <span
+                                style="opacity:.7">≥1 Sonderz.</span></button>
+                        <button class="flag" type="button" data-f="ziffer" aria-pressed="true">ziffer <span
+                                style="opacity:.7">≥2 Ziffern</span></button>
+                    </div>
+                    <div class="status-line" id="pw-policy"></div>
+                    <pre class="code">if ( (gross <span class="k">&amp;&amp;</span> klein <span class="k">&amp;&amp;</span> sonder) <span class="k">||</span>
+     (gross <span class="k">&amp;&amp;</span> klein <span class="k">&amp;&amp;</span> ziffer) <span class="k">||</span>
+     (gross <span class="k">&amp;&amp;</span> sonder <span class="k">&amp;&amp;</span> ziffer) <span class="k">||</span>
+     (klein <span class="k">&amp;&amp;</span> sonder <span class="k">&amp;&amp;</span> ziffer) ) {
+    <span class="c">// Passwort akzeptieren</span>
+} else {
+    <span class="c">// Passwort ablehnen</span>
+};</pre>
+                </div>
+                <div class="panel">
+                    <h3>Passwortgenerator im Pseudocode</h3>
+                    <p class="hint">Gesucht sind zwölf zufällige Zeichen, die alle vier Kriterien erfüllen. <span style="font-family:var(--mono)">zufall(33, 126)</span> trifft genau den druckbaren Bereich
+                        von <span style="font-family:var(--mono)">!</span> (33) bis <span
+                            style="font-family:var(--mono)">~</span> (126).</p>
+                    <pre class="code"><span class="k">wiederhole</span>:
+    passwort = ""
+    <span class="k">für</span> i <span class="k">von</span> 1 <span class="k">bis</span> 12:
+        passwort = passwort + zeichen(zufall(33, 126))
+<span class="k">bis</span> enthaeltGross(passwort) <span class="k">und</span> enthaeltKlein(passwort)
+    <span class="k">und</span> enthaeltZiffer(passwort) <span class="k">und</span> enthaeltSonder(passwort)
+
+<span class="k">ausgabe</span> passwort   <span class="c">// passt es nicht, wird neu gewürfelt</span></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== BACKUP ===================== -->
+    <section id="backup">
+        <div class="wrap">
+            <div class="eyebrow">Thema 4 — Block 3, Grundlagen der Datensicherung</div>
+            <h2>Datensicherung</h2>
+            <p class="lede">Die Frage in der Prüfung lautet fast nie „was ist ein inkrementelles Backup“, sondern „wie
+                lange dauert die Sicherung“ und „wie viele Sicherungen brauchen Sie zum Wiederherstellen“. Genau das
+                zeigt der Simulator.</p>
+
+            <div class="panel">
+                <h3>Backup-Simulator: eine Arbeitswoche</h3>
+                <p class="hint">Sonntagnacht läuft ein Vollbackup über 100 GB. Werktags ändern sich unterschiedlich
+                    viele Daten. Wählen Sie eine Strategie und einen Tag, an dem der Server ausfällt.</p>
+                <div class="controls" style="margin-top:16px">
+                    <div>
+                        <span class="ctl-label" id="lbl-strat">Strategie werktags</span>
+                        <div class="seg" role="group" aria-labelledby="lbl-strat">
+                            <button type="button" data-strat="voll" aria-pressed="false">Voll</button>
+                            <button type="button" data-strat="diff" aria-pressed="true">Differenziell</button>
+                            <button type="button" data-strat="inkr" aria-pressed="false">Inkrementell</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="ctl-label">Gesichertes Datenvolumen je Tag in GB</div>
+                <div class="days" id="bk-days"></div>
+                <div style="display:flex;gap:6px" id="bk-labels"></div>
+
+                <div class="merk" style="margin-top:20px">
+                    <b id="bk-title">Ausfall am Freitag</b>
+                    <div style="margin-top:8px" id="bk-text"></div>
+                    <div class="chain" id="bk-chain"></div>
+                </div>
+            </div>
+
+            <div class="grid2">
+                <div class="panel">
+                    <h3>Die drei Verfahren im Vergleich</h3>
+                    <div class="scroll">
+                        <table style="margin-top:10px">
+                            <tr>
+                                <th></th>
+                                <th>Sicherung</th>
+                                <th>Wiederherstellung</th>
+                                <th>Archiv-Bit</th>
+                            </tr>
+                            <tr>
+                                <td><b>Voll</b></td>
+                                <td>langsam, hoher Speicherbedarf</td>
+                                <td>1 Sicherung</td>
+                                <td>wird zurückgesetzt</td>
+                            </tr>
+                            <tr>
+                                <td><b>Differenziell</b></td>
+                                <td>wächst bis zum nächsten Vollbackup</td>
+                                <td>Voll + letzte Differenz</td>
+                                <td>bleibt gesetzt</td>
+                            </tr>
+                            <tr>
+                                <td><b>Inkrementell</b></td>
+                                <td>schnell, wenig Speicher</td>
+                                <td>Voll + <b>alle</b> Inkremente der Kette</td>
+                                <td>wird zurückgesetzt</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <p class="hint" style="margin-top:12px">Übliche Praxis ist die Kombination: wöchentlich ein
+                        Vollbackup, täglich inkrementell oder differenziell. Dazu das <b>Generationenprinzip</b>
+                        (Großvater-Vater-Sohn) mit Tages-, Wochen- und Monatssicherungen im Rotationsverfahren.</p>
+                </div>
+                <div class="panel">
+                    <h3>Verfügbarkeit über Hardware</h3>
+                    <table style="margin-top:10px">
+                        <tr>
+                            <td><b>USV</b></td>
+                            <td>überbrückt kurze Stromausfälle und fährt den Server geordnet herunter</td>
+                        </tr>
+                        <tr>
+                            <td><b>Notstromaggregat</b></td>
+                            <td>Weiterbetrieb über längere Ausfälle</td>
+                        </tr>
+                        <tr>
+                            <td><b>Redundante Netzteile</b></td>
+                            <td>ein Netzteil darf sterben, ohne dass der Server steht</td>
+                        </tr>
+                        <tr>
+                            <td><b>RAID</b></td>
+                            <td>Plattenverbund, verkraftet den Ausfall einzelner Platten</td>
+                        </tr>
+                        <tr>
+                            <td><b>ECC-RAM</b></td>
+                            <td>erkennt und korrigiert Speicherfehler</td>
+                        </tr>
+                        <tr>
+                            <td><b>Failover-Server</b></td>
+                            <td>übernimmt automatisch bei Störung</td>
+                        </tr>
+                    </table>
+                    <div class="warn"><b>Kein Backup-Ersatz:</b> RAID schützt vor Plattendefekten, nicht vor gelöschten
+                        Dateien, Verschlüsselungstrojanern oder Brand. Eine Kopie auf derselben Platte hilft aus demselben Grund nicht.</div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Sicherung auf derselben Festplatte — welche Risiken?</h3>
+                <div class="grid2" style="margin-top:12px">
+                    <div>
+                        <h4>Risiken</h4>
+                        <ul style="margin:6px 0 0;padding-left:20px;font-size:15px">
+                            <li>Bei einem Defekt der Festplatte sind Original <b>und</b> Sicherung gleichzeitig weg</li>
+                            <li>Ransomware oder Malware verschlüsselt die erreichbare Partition mit</li>
+                            <li>Bei Brand, Wasser oder Diebstahl trifft es beide Kopien am selben Ort</li>
+                            <li>Zu selten gesichert: alles seit dem letzten Lauf ist verloren</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Verbesserungsvorschlag</h4>
+                        <p>Tägliche automatische Sicherung auf ein separates, vom Client getrenntes Medium — etwa einen
+                            NAS oder Backup-Server — kombiniert mit einer zusätzlichen Kopie außer Haus oder in einem
+                            Cloud-Speicher. Zeitgesteuert, mit Generationenprinzip
+                            und regelmäßigem <b>Rücksicherungstest</b>. Ein Backup, das nie zurückgespielt wurde, ist
+                            nur eine Vermutung.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Die 3-2-1-Regel</h3>
+                <p>Die Faustformel dafür, wann eine Datensicherung wirklich trägt. Sie beantwortet nicht, <i>wie</i>
+                    gesichert wird, sondern <b>wo die Kopien liegen</b> — und genau daran scheitern die meisten Konzepte
+                    in der Praxis.</p>
+                <div class="r321" id="r321">
+                    <div class="t" data-t="kopien"><b>3</b>Kopien der Daten<span class="st"></span>
+                        <span class="ex">Das Original plus zwei Sicherungen. Fällt eine aus, bleibt immer noch eine
+                            übrig.</span>
+                    </div>
+                    <div class="t" data-t="medien"><b>2</b>verschiedene Medien<span class="st"></span>
+                        <span class="ex">Unterschiedliche Speichertechnik oder getrennte Geräte, damit ein Defekt nicht
+                            beide Kopien trifft.</span>
+                    </div>
+                    <div class="t" data-t="extern"><b>1</b>Kopie außer Haus<span class="st"></span>
+                        <span class="ex">Schützt vor Brand, Wasser, Einbruch und Ransomware im eigenen Netz.</span>
+                    </div>
+                </div>
+
+                <h4>Konzept zusammenstellen</h4>
+                <p class="dhelp">Die Produktivdaten liegen auf dem Server. Schalten Sie zusätzliche Speicherorte dazu
+                    und beobachten Sie, wann die Regel erfüllt ist.</p>
+                <div class="flags" id="r321-flags">
+                    <button class="flag" type="button" data-i="0" aria-pressed="false">Zweite Partition derselben
+                        Platte</button>
+                    <button class="flag" type="button" data-i="1" aria-pressed="false">NAS im Serverraum</button>
+                    <button class="flag" type="button" data-i="2" aria-pressed="false">USB-Platte im
+                        Schreibtisch</button>
+                    <button class="flag" type="button" data-i="3" aria-pressed="false">Bandkassette im
+                        Bankschließfach</button>
+                    <button class="flag" type="button" data-i="4" aria-pressed="false">Cloud-Backup beim
+                        Anbieter</button>
+                </div>
+                <div class="status-line" id="r321-out"></div>
+                <div class="merk"><b>Weitergedacht — 3-2-1-1-0:</b> Eine der Kopien liegt <b>offline oder
+                        unveränderbar</b>, damit Ransomware sie nicht mitverschlüsseln kann. Und <b>null Fehler</b> beim
+                    regelmäßigen Rücksicherungstest — eine Sicherung gilt erst dann als vorhanden, wenn sie nachweislich
+                    zurückgespielt werden konnte.</div>
+            </div>
+
+            <div class="panel">
+                <h3>Das Archiv-Bit</h3>
+                <p>Windows setzt bei jeder neu erstellten oder geänderten Datei das Archiv-Bit. Es ist die Merkfahne der
+                    Sicherungssoftware: „diese Datei gehört in den nächsten Lauf“. Ob ein Sicherungsverfahren die Fahne
+                    wieder abräumt, entscheidet darüber, was beim nächsten Mal noch einmal mitgesichert wird — und genau
+                    daraus ergibt sich der Unterschied zwischen differenziell und inkrementell.</p>
+                <p class="hint">Was passiert jeweils mit dem Archiv-Bit? Setzen Sie pro Zeile ein Kreuz.</p>
+                <div class="scroll" style="margin-top:12px">
+                    <table id="ab-table">
+                        <thead>
+                            <tr>
+                                <th style="width:30%">Aktion</th>
+                                <th style="width:15%">wird gesetzt</th>
+                                <th style="width:15%">wird zurückgesetzt</th>
+                                <th style="width:15%">bleibt unverändert</th>
+                                <th>Begründung</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+                    <button class="btn" id="ab-check">Kreuze prüfen</button>
+                    <button class="btn ghost" id="ab-reset">Zurücksetzen</button>
+                    <span class="verdict" id="ab-verdict"></span>
+                </div>
+                <div class="merk"><b>Der springende Punkt:</b> Die differenzielle Sicherung lässt das Archiv-Bit bewusst
+                    stehen. Deshalb sammelt jede Differenz alles seit dem letzten Vollbackup wieder ein und wird täglich
+                    dicker. Die inkrementelle Sicherung räumt das Bit ab — jede Datei landet genau einmal in genau einem
+                    Band, dafür braucht der Restore die ganze Kette.</div>
+            </div>
+
+            <div class="grid2">
+                <div class="panel">
+                    <h3>Generationenprinzip</h3>
+                    <p class="hint">Großvater-Vater-Sohn: Ein Datenbestand wird dreifach vorgehalten, bevor er
+                        überschrieben wird. Die Medien rotieren.</p>
+                    <div class="gen" style="margin-top:16px">
+                        <div class="gen-row"><span class="gen-tag son">Sohn</span>
+                            <div><b>Tagessicherungen</b>
+                                <div class="why">Montag bis Freitag, differenziell oder inkrementell. Werden innerhalb
+                                    der Woche wieder überschrieben.</div>
+                            </div>
+                        </div>
+                        <div class="gen-row"><span class="gen-tag dad">Vater</span>
+                            <div><b>Wochensicherungen</b>
+                                <div class="why">Ein Vollbackup je Woche, meist am Wochenende. Wird innerhalb des Monats
+                                    rotiert.</div>
+                            </div>
+                        </div>
+                        <div class="gen-row"><span class="gen-tag gpa">Großvater</span>
+                            <div><b>Monatssicherungen</b>
+                                <div class="why">Vollbackup zum Monatsende, längere Aufbewahrung. Bei Bedarf ergänzt um
+                                    Jahressicherungen.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <p style="margin-top:14px">Der Nutzen liegt in den Zeitabstufungen: Wird ein Fehler erst nach Wochen
+                        bemerkt — eine schleichend beschädigte Datei, eine unbemerkte Verschlüsselung — gibt es noch
+                        ältere Stände, aus denen sich eine saubere Version holen lässt.</p>
+                </div>
+
+                <div class="panel">
+                    <h3>Snapshot — und warum er kein Backup ist</h3>
+                    <p>Ein Vollbackup großer Datenmengen dauert lange. Währenddessen schreiben Anwendungen weiter in
+                        dieselben Dateien, und die Sicherung wird inkonsistent. Der klassische Ausweg wäre,
+                        Schreibzugriffe zu sperren oder die Anwendung zu stoppen — für Systeme im 24/7-Betrieb
+                        undenkbar.</p>
+                    <p>Ein <b>Snapshot</b> friert den Datenbestand stattdessen zu einem Zeitpunkt ein und stellt eine
+                        nur lesbare Momentaufnahme bereit. Die Anwendungen schreiben ungestört weiter, gesichert wird
+                        vom eingefrorenen Stand. Snapshots entstehen schnell, unabhängig von der Größe des
+                        Datenbestands, und verbrauchen weniger Platz als vollständige Kopien.</p>
+                    <div class="warn"><b>Trotzdem zusätzlich sichern:</b> Der Snapshot liegt auf demselben
+                        Speichersystem und verweist auf die Originaldaten. Fällt die Hardware aus, brennt der Serverraum
+                        oder verschlüsselt Ransomware das Volume, ist der Snapshot mit weg. Er schützt vor Inkonsistenz
+                        und Bedienfehlern, nicht vor Verlust des Speichers.</div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Bandbreitenrechner: Wie lange dauert das Vollbackup?</h3>
+                <p class="hint">Stellen Sie Datenmenge und Leitung ein. Der Rechenweg steht unten Schritt für Schritt.</p>
+                <div class="calc-grid" style="margin-top:16px">
+                    <div>
+                        <label class="ctl-label" for="bw-size">Zu sichernde Datenmenge: <b id="bw-size-out">500</b>
+                            GiB</label>
+                        <input type="range" id="bw-size" min="50" max="2000" step="50" value="500">
+
+                        <label class="ctl-label" for="bw-link" style="margin-top:18px">Netzwerkverbindung</label>
+                        <select id="bw-link">
+                            <option value="100">100 Mbit/s</option>
+                            <option value="1000">1 Gbit/s</option>
+                            <option value="2500" selected>2,5 Gbit/s</option>
+                            <option value="10000">10 Gbit/s</option>
+                        </select>
+
+                        <label class="ctl-label" for="bw-pct" style="margin-top:18px">Nutzbarer Anteil der
+                            Übertragungsrate: <b id="bw-pct-out">60</b> %</label>
+                        <input type="range" id="bw-pct" min="10" max="100" step="5" value="60">
+                    </div>
+                    <div>
+                        <div class="ctl-label">Maximale Übertragungszeit</div>
+                        <div class="bignum" id="bw-time">2 <span>h</span> 33 <span>min</span></div>
+                        <div class="status-line" id="bw-window"></div>
+                    </div>
+                </div>
+                <h4>Rechenweg</h4>
+                <pre class="code" id="bw-steps"></pre>
+                <div class="merk"><b>Die zwei Fallen:</b> GiB rechnet binär mit 1024, die Leitungsgeschwindigkeit
+                    dezimal mit 1.000.000 — nicht vermischen. Und die Leitung liefert <b>Bit</b> pro Sekunde, die
+                    Datenmenge steht in <b>Byte</b>: Faktor 8 nicht vergessen.</div>
+            </div>
+
+            <div class="panel">
+                <h3>Welche Bänder brauchen Sie? </h3>
+                <p>Gesichert wird jede Nacht ab 22:00 Uhr. Am <b>Donnerstag, 11.03.27 um 14:00 Uhr</b> fällt das
+                    Festplattensystem aus. Klicken Sie die Bänder an, die Sie für die Wiederherstellung einlesen müssen.
+                </p>
+                <div id="tapes"></div>
+                <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+                    <button class="btn" id="tape-check">Auswahl prüfen</button>
+                    <button class="btn ghost" id="tape-reset">Zurücksetzen</button>
+                    <span class="verdict" id="tape-verdict"></span>
+                </div>
+                <div class="merk" id="tape-note" style="display:none"></div>
+            </div>
+
+            <div class="grid2">
+                <div class="panel">
+                    <h3>Daten-Replikation</h3>
+                    <p>Der Datenbestand wird zwischen zwei oder mehreren Servern permanent abgeglichen. Damit entfällt
+                        der Verlust, der sonst zwischen zwei aufeinanderfolgenden Sicherungsläufen entstehen würde.</p>
+                    <div class="warn"><b>Abgrenzung zum Backup:</b> Replikate sind keine historischen Stände, sondern
+                        möglichst aktuelle Kopien. Eine versehentlich gelöschte oder verschlüsselte Datei wird sofort
+                        mitrepliziert. Replikation erhöht die Verfügbarkeit, ersetzt aber keine Sicherung.</div>
+                </div>
+                <div class="panel">
+                    <h3>Deduplizierung</h3>
+                    <p>Übereinstimmende Blöcke von Dateien, die ganz oder teilweise denselben Inhalt haben, werden nur
+                        einmal physisch gespeichert. Das spart erheblich Speicherplatz und beschleunigt Sicherung wie
+                        Wiederherstellung.</p>
+                    <p class="hint">Zwei Verfahren: <b>inline</b> prüft schon beim Schreiben auf Dubletten, <b>post
+                            process</b> schreibt zunächst alles und räumt anschließend auf.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== GLOSSAR ===================== -->
+    <section id="glossar">
+        <div class="wrap">
+            <div class="eyebrow">Neue Begriffe</div>
+            <h2>Glossar</h2>
+            <p class="lede">Die Arbeitsblätter verlangen, unbekannte Begriffe in eigenen Worten festzuhalten. Hier sind
+                die aus allen vier Blättern — tippen Sie, um zu filtern.</p>
+            <div class="panel">
+                <label class="ctl-label" for="gl-search">Begriff suchen</label>
+                <input type="text" id="gl-search" placeholder="z. B. ESP, Archiv-Bit, Deduplizierung">
+                <dl class="gloss" id="gl-list" style="margin-top:18px"></dl>
+                <p class="hint" id="gl-empty" style="display:none;margin-top:14px">Kein Treffer. Andere Schreibweise
+                    probieren?</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== QUIZ ===================== -->
+    <section id="quiz">
+        <div class="wrap">
+            <div class="eyebrow">Prüfungssimulation</div>
+            <h2>Schichtdienst im IT-Support</h2>
+            <p class="lede">Sie haben Bereitschaft. Neunzehn Tickets liegen in der Warteschlange, quer durch alle
+                Themen. Einmal pro Schicht dürfen Sie eine Kollegin fragen — danach lösen Sie allein.</p>
+
+            <div class="quizbox">
+                <div class="progress"><i id="q-prog"></i></div>
+                <div class="quiz-head" id="q-head">
+                    <div>
+                        <div class="ticket-id" id="q-ticket">TT-000</div>
+                        <div class="ticket-from" id="q-from"></div>
+                    </div>
+                    <div class="score-pill" id="q-score">0 / 19 gelöst</div>
+                </div>
+                <div class="quiz-body" id="q-body">
+                    <div class="qtext" id="q-text"></div>
+                    <div class="qmeta" id="q-meta"></div>
+                    <div class="answers" id="q-answers"></div>
+                    <div class="hintbox" id="q-hint"></div>
+                    <div class="feedback" id="q-feedback"></div>
+                </div>
+                <div class="quiz-foot">
+                    <button class="btn ghost" id="q-hintbtn">Kollegin fragen (1&times;)</button>
+                    <div style="display:flex;gap:10px">
+                        <button class="btn ghost" id="q-submit">Antwort abgeben</button>
+                        <button class="btn" id="q-next" disabled>Nächstes Ticket</button>
+                    </div>
+                </div>
+                <div class="result" id="q-result">
+                    <div class="ctl-label">Schicht beendet</div>
+                    <div class="pct" id="r-pct">0 %</div>
+                    <div class="rank" id="r-rank"></div>
+                    <p class="hint" id="r-note" style="max-width:46ch;margin:0 auto"></p>
+                    <div class="breakdown" id="r-breakdown"></div>
+                    <button class="btn" id="q-restart" style="margin-top:24px">Neue Schicht beginnen</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="wrap">Lernseite zu den Arbeitsblättern A_VPN_IPSec_1 und _2, A_Datensicherheit_IT-Sicherheit sowie
+            Block 3 Datensicherung. Aufgaben aus alten Abschlussprüfungen wurden in diesem Fork durch eigene ersetzt.</div>
+    </footer>
+
+    <script>
+        (function () {
+            "use strict";
+            const $ = (s, r) => (r || document).querySelector(s);
+            const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+            const de = n => n.toLocaleString('de-DE');
+
+            /* ============ 1. Paket-Visualisierung ============ */
+            const pktState = { modus: 'tunnel', proto: 'esp' };
+
+            function buildPacket() {
+                const t = pktState.modus === 'tunnel';
+                const esp = pktState.proto === 'esp';
+                let segs = [];
+                if (t) {
+                    segs.push({ t: 'Neuer IP-Header', s: 'Gateway → Gateway', f: 1.5, c: 'new' });
+                } else {
+                    segs.push({ t: 'IP-Header', s: 'Original, unverändert', f: 1.5, c: '' });
+                }
+                segs.push({ t: esp ? 'ESP-Header' : 'AH-Header', s: esp ? 'SPI, Seq.-Nr.' : 'SPI, ICV', f: 1, c: 'sec' });
+                if (t) segs.push({ t: 'Orig. IP-Header', s: esp ? 'verborgen' : 'mitgeführt', f: 1.4, c: esp ? 'hidden-data' : 'payload' });
+                segs.push({ t: 'TCP / UDP', s: 'Ports', f: 1.1, c: esp ? 'hidden-data' : 'payload' });
+                segs.push({ t: 'Nutzdaten', s: esp ? 'unlesbar' : 'im Klartext', f: 2.2, c: esp ? 'hidden-data' : 'payload' });
+                if (esp) segs.push({ t: 'ESP-Trailer', s: 'Padding, Auth', f: 1, c: 'sec' });
+
+                const host = $('#pkt');
+                host.innerHTML = '';
+                segs.forEach(s => {
+                    const d = document.createElement('div');
+                    d.className = 'seg-box ' + s.c;
+                    d.style.flex = s.f + ' 1 0';
+                    d.innerHTML = '<b>' + s.t + '</b><small>' + s.s + '</small>';
+                    host.appendChild(d);
+                });
+
+                // Klammer über die geschützten Segmente
+                requestAnimationFrame(() => {
+                    const boxes = $$('.seg-box', host);
+                    const total = host.getBoundingClientRect().width;
+                    let startIdx, endIdx, label;
+                    if (esp) {
+                        startIdx = 2;                       // ab dem Inhalt hinter dem ESP-Header
+                        endIdx = boxes.length - 2;        // vor Trailer
+                        label = 'verschlüsselt';
+                    } else {
+                        startIdx = 0; endIdx = boxes.length - 1;
+                        label = 'authentifiziert (ganzes Paket)';
+                    }
+                    if (!esp && t) { label = 'authentifiziert (ganzes äußeres Paket)'; }
+                    const a = boxes[startIdx].getBoundingClientRect();
+                    const b = boxes[endIdx].getBoundingClientRect();
+                    const hostBox = host.getBoundingClientRect();
+                    const left = a.left - hostBox.left;
+                    const width = b.right - a.left;
+                    $('#brk').innerHTML = '<div class="bar" style="left:' + left + 'px;width:' + Math.max(width, 20) + 'px"></div>' +
+                        '<div class="lbl" style="left:' + (left + width / 2) + 'px">' + label + '</div>';
+                });
+
+                const texts = {
+                    'tunnel-esp': '<b>Tunnelmodus mit ESP</b> — der Regelfall für ein Standort- oder Client-VPN. Das komplette ursprüngliche IP-Paket wird verschlüsselt und in ein neues Paket gekapselt. Von außen sind nur die beiden Gateway-Adressen sichtbar; die echten Quell- und Zieladressen bleiben verborgen.',
+                    'tunnel-ah': '<b>Tunnelmodus mit AH</b> — das Paket wird gekapselt und über das gesamte äußere Paket authentifiziert, aber <b>nicht verschlüsselt</b>. Jeder auf dem Weg kann mitlesen, niemand kann unbemerkt verändern.',
+                    'transport-esp': '<b>Transportmodus mit ESP</b> — der Original-IP-Header bleibt unverändert, nur die Nutzlast wird verschlüsselt. Absender und Empfänger sind für jeden im Netz sichtbar. Sinnvoll für Ende-zu-Ende-Verbindungen zwischen zwei Hosts, nicht für einen Standortverbund.',
+                    'transport-ah': '<b>Transportmodus mit AH</b> — weder Kapselung noch Verschlüsselung, nur Integritätsschutz. Der schwächste der vier Fälle in Sachen Vertraulichkeit.'
+                };
+                $('#pkt-read').innerHTML = texts[pktState.modus + '-' + pktState.proto];
+            }
+            $$('[data-modus]').forEach(b => b.addEventListener('click', () => {
+                pktState.modus = b.dataset.modus;
+                $$('[data-modus]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+                buildPacket();
+            }));
+            $$('[data-proto]').forEach(b => b.addEventListener('click', () => {
+                pktState.proto = b.dataset.proto;
+                $$('[data-proto]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+                buildPacket();
+            }));
+            buildPacket();
+            window.addEventListener('resize', () => { clearTimeout(window.__rz); window.__rz = setTimeout(buildPacket, 150); });
+
+            /* ============ 0. Drag & Drop (Maus, Touch, Tastatur) ============ */
+            const DND = (function () {
+                let drag = null, ghost = null, sx = 0, sy = 0, moved = false, selected = null, lastZone = null;
+                const homeOf = c => document.getElementById(c.dataset.home);
+
+                function place(chip, zone) {
+                    if (!zone) return;
+                    if (zone.dataset.max === '1') {
+                        Array.from(zone.querySelectorAll('.dchip')).forEach(o => { if (o !== chip) homeOf(o).appendChild(o); });
+                    }
+                    zone.appendChild(chip);
+                    chip.classList.remove('ok', 'no', 'sel');
+                    if (selected === chip) selected = null;
+                    document.dispatchEvent(new CustomEvent('dnd:change', { detail: { chip: chip, zone: zone } }));
+                }
+                function clearSel() { if (selected) { selected.classList.remove('sel'); selected = null; } }
+                function zoneAt(x, y, chip) {
+                    const el = document.elementFromPoint(x, y);
+                    const z = el ? el.closest('.dzone') : null;
+                    if (!z) return null;
+                    if (chip && z.dataset.group !== chip.dataset.group) return null;
+                    return z;
+                }
+                function endDrag() {
+                    if (ghost) { ghost.remove(); ghost = null; }
+                    if (lastZone) { lastZone.classList.remove('over'); lastZone = null; }
+                    if (drag) drag.classList.remove('dragging');
+                    drag = null; moved = false;
+                }
+
+                document.addEventListener('pointerdown', e => {
+                    const chip = e.target.closest('.dchip');
+                    if (!chip || chip.hasAttribute('disabled')) return;
+                    drag = chip; moved = false; sx = e.clientX; sy = e.clientY;
+                    try { chip.setPointerCapture(e.pointerId); } catch (err) { }
+                });
+
+                document.addEventListener('pointermove', e => {
+                    if (!drag) return;
+                    const dx = e.clientX - sx, dy = e.clientY - sy;
+                    if (!moved && Math.sqrt(dx * dx + dy * dy) < 7) return;
+                    if (!moved) {
+                        moved = true;
+                        drag.classList.add('dragging');
+                        ghost = document.createElement('div');
+                        ghost.className = 'dghost' + (drag.classList.contains('mono') ? ' mono' : '');
+                        if (drag.classList.contains('mono')) { ghost.style.fontFamily = 'var(--mono)'; ghost.style.fontSize = '13px'; }
+                        ghost.textContent = drag.textContent;
+                        ghost.style.maxWidth = Math.min(300, drag.offsetWidth + 40) + 'px';
+                        document.body.appendChild(ghost);
+                        clearSel();
+                    }
+                    ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px';
+                    const z = zoneAt(e.clientX, e.clientY, drag);
+                    if (z !== lastZone) {
+                        if (lastZone) lastZone.classList.remove('over');
+                        if (z) z.classList.add('over');
+                        lastZone = z;
+                    }
+                    e.preventDefault();
+                }, { passive: false });
+
+                document.addEventListener('pointerup', e => {
+                    if (!drag) return;
+                    if (moved) {
+                        const z = zoneAt(e.clientX, e.clientY, drag);
+                        place(drag, z || homeOf(drag));
+                        endDrag();
+                    } else {
+                        const chip = drag; endDrag();
+                        const inBank = chip.parentNode && chip.parentNode.dataset.bank === '1';
+                        if (!inBank) {
+                            homeOf(chip).appendChild(chip); chip.classList.remove('ok', 'no'); clearSel();
+                            document.dispatchEvent(new CustomEvent('dnd:change', { detail: { chip: chip, zone: homeOf(chip) } }));
+                        }
+                        else if (selected === chip) { clearSel(); }
+                        else { clearSel(); selected = chip; chip.classList.add('sel'); }
+                    }
+                });
+                document.addEventListener('pointercancel', endDrag);
+
+                document.addEventListener('click', e => {
+                    const zone = e.target.closest('.dzone');
+                    if (!zone || e.target.closest('.dchip')) return;
+                    if (selected && zone.dataset.group === selected.dataset.group) { const c = selected; clearSel(); place(c, zone); }
+                });
+
+                return {
+                    chip(text, home, data, mono) {
+                        const b = document.createElement('button');
+                        b.className = 'dchip' + (mono ? ' mono' : ''); b.type = 'button'; b.textContent = text;
+                        b.dataset.home = home;
+                        const bank = document.getElementById(home);
+                        b.dataset.group = (bank && bank.dataset.group) || home;
+                        Object.keys(data || {}).forEach(k => b.dataset[k] = data[k]);
+                        return b;
+                    },
+                    shuffle(arr) { return arr.slice().sort(() => Math.random() - .5); },
+                    clearSel: clearSel,
+                    inZone(zone) { return zone.querySelector('.dchip'); }
+                };
+            })();
+
+            /* ============ 1b. OSI-Zuordnung ============ */
+            const osiLayers = [
+                { n: 7, name: 'Anwendung', grp: 'host', d: 'Stellt Netzdienste direkt für Anwendungen bereit, etwa Webseitenabruf, Dateiübertragung oder Namensauflösung.' },
+                { n: 6, name: 'Darstellung', grp: 'host', d: 'Übersetzt Datenformate und Zeichensätze zwischen den Systemen, komprimiert und verschlüsselt.' },
+                { n: 5, name: 'Sitzung', grp: 'host', d: 'Baut Sitzungen zwischen zwei Anwendungen auf, hält sie synchron und beendet sie geordnet.' },
+                { n: 4, name: 'Transport', grp: 'media', d: 'Stellt die Ende-zu-Ende-Verbindung zwischen zwei Prozessen her, adressiert über Ports und sichert die Reihenfolge.' },
+                { n: 3, name: 'Vermittlung', grp: 'media', d: 'Adressiert logisch über IP und sucht den Weg über Netzgrenzen hinweg — die Schicht der Router.' },
+                { n: 2, name: 'Sicherung', grp: 'media', d: 'Fasst Bits zu Rahmen zusammen, adressiert über MAC-Adressen im lokalen Netz und erkennt Übertragungsfehler.' },
+                { n: 1, name: 'Bitübertragung', grp: 'media', d: 'Überträgt einzelne Bits als elektrische, optische oder Funksignale über das Medium — Kabel, Stecker, Pegel.' }
+            ];
+            function renderOSI() {
+                const bank = $('#osi-bank'); bank.innerHTML = '';
+                const stack = $('#osi-stack'); stack.innerHTML = '';
+                osiLayers.forEach(l => {
+                    const row = document.createElement('div');
+                    row.className = 'osi-row'; row.dataset.grp = l.grp;
+                    row.innerHTML = '<div class="osi-name"><span class="osi-num">' + l.n + '</span><b>' + l.name + '</b></div>' +
+                        '<div class="dzone dslot" data-group="osi" data-max="1" data-k="' + l.n + '" data-ph="Beschreibung hierher"></div>';
+                    stack.appendChild(row);
+                });
+                DND.shuffle(osiLayers).forEach(l => bank.appendChild(DND.chip(l.d, 'osi-bank', { k: l.n })));
+                $('#osi-verdict').textContent = '';
+            }
+            renderOSI();
+            $('#osi-check').addEventListener('click', () => {
+                const zones = $$('#osi-stack .dzone');
+                let ok = 0, filled = 0;
+                zones.forEach(z => {
+                    const c = z.querySelector('.dchip'); if (!c) return;
+                    filled++;
+                    const right = c.dataset.k === z.dataset.k;
+                    c.classList.toggle('ok', right); c.classList.toggle('no', !right);
+                    if (right) ok++;
+                });
+                const v = $('#osi-verdict');
+                if (filled < 7) { v.className = 'verdict bad'; v.textContent = 'Es fehlen noch ' + (7 - filled) + ' Beschreibungen.'; return; }
+                v.className = 'verdict ' + (ok === 7 ? 'good' : 'bad');
+                v.textContent = ok === 7 ? 'Alle sieben Schichten richtig.' : ok + ' von 7 richtig — die rot markierten sitzen falsch.';
+            });
+            $('#osi-reset').addEventListener('click', () => { DND.clearSel(); renderOSI(); });
+
+            /* ============ 2. VPN-Modi zuordnen ============ */
+            const cloud = '<ellipse cx="150" cy="52" rx="56" ry="30" fill="#e8eaf8" stroke="#2a31a8" stroke-width="1.2"/><text x="150" y="56" font-size="10" fill="#2a31a8" text-anchor="middle" font-family="monospace">öffentliches Netz</text>';
+            function pc(x, y, lbl) { return '<rect x="' + x + '" y="' + y + '" width="26" height="18" rx="2" fill="#fff" stroke="#14203a" stroke-width="1.4"/><rect x="' + (x + 4) + '" y="' + (y + 20) + '" width="18" height="3" fill="#14203a"/><text x="' + (x + 13) + '" y="' + (y + 34) + '" font-size="9" fill="#4d5b76" text-anchor="middle">' + lbl + '</text>'; }
+            function gw(x, y, lbl) { return '<rect x="' + x + '" y="' + y + '" width="30" height="22" rx="3" fill="#2a31a8"/><text x="' + (x + 15) + '" y="' + (y + 15) + '" font-size="9" fill="#fff" text-anchor="middle" font-family="monospace">GW</text><text x="' + (x + 15) + '" y="' + (y + 34) + '" font-size="9" fill="#4d5b76" text-anchor="middle">' + lbl + '</text>'; }
+            function lan(x, y, lbl) { return '<rect x="' + x + '" y="' + y + '" width="52" height="40" rx="3" fill="none" stroke="#b6c1d2" stroke-dasharray="4 3"/><text x="' + (x + 26) + '" y="' + (y + 24) + '" font-size="9" fill="#4d5b76" text-anchor="middle">' + lbl + '</text>'; }
+            const tunnelLine = '<line x1="60" y1="52" x2="240" y2="52" stroke="#bb1568" stroke-width="2" stroke-dasharray="6 4"/><text x="150" y="90" font-size="9" fill="#bb1568" text-anchor="middle" font-family="monospace">Tunnel</text>';
+
+            const modeCards = [
+                {
+                    id: 'm1', correct: 'End-to-End', svg:
+                        '<svg viewBox="0 0 300 110">' + cloud + tunnelLine + pc(20, 42, 'Client 1') + pc(254, 42, 'Client 2') + '</svg>'
+                },
+                {
+                    id: 'm2', correct: 'Site-to-Site', svg:
+                        '<svg viewBox="0 0 300 110">' + cloud + tunnelLine + lan(2, 32, 'LAN 1') + gw(58, 41, 'GW 1') + gw(212, 41, 'GW 2') + lan(246, 32, 'LAN 2') + '</svg>'
+                },
+                {
+                    id: 'm3', correct: 'End-to-Site', svg:
+                        '<svg viewBox="0 0 300 110">' + cloud + tunnelLine + lan(2, 32, 'LAN') + gw(58, 41, 'VPN-GW') + pc(254, 42, 'Client') + '</svg>'
+                }
+            ];
+            function renderModes() {
+                const host = $('#modes'); host.innerHTML = '';
+                modeCards.forEach(c => {
+                    const d = document.createElement('div'); d.className = 'mode-card';
+                    d.innerHTML = c.svg + '<div class="dzone dslot" data-group="vpnmode" data-max="1" data-k="' + c.correct + '" data-ph="Bezeichnung hierher" style="margin-top:10px"></div>';
+                    host.appendChild(d);
+                });
+                const bank = $('#vpnmode-bank'); bank.innerHTML = '';
+                DND.shuffle(['Site-to-Site', 'End-to-Site', 'End-to-End']).forEach(o => bank.appendChild(DND.chip(o, 'vpnmode-bank', { k: o })));
+                $('#modes-verdict').textContent = '';
+            }
+            renderModes();
+            $('#modes-check').addEventListener('click', () => {
+                const zones = $$('#modes .dzone'); let ok = 0, filled = 0;
+                zones.forEach(z => {
+                    const c = z.querySelector('.dchip'); if (!c) return; filled++;
+                    const right = c.dataset.k === z.dataset.k;
+                    c.classList.toggle('ok', right); c.classList.toggle('no', !right);
+                    if (right) ok++;
+                });
+                const v = $('#modes-verdict');
+                if (filled < 3) { v.className = 'verdict bad'; v.textContent = 'Bitte alle drei Skizzen beschriften.'; return; }
+                v.className = 'verdict ' + (ok === 3 ? 'good' : 'bad');
+                v.textContent = ok === 3 ? 'Alle drei richtig.' : ok + ' von 3 richtig.';
+            });
+            $('#modes-reset').addEventListener('click', () => { DND.clearSel(); renderModes(); });
+
+            /* ============ 3. NAT-Demo ============ */
+            $('#nat-go').addEventListener('click', () => {
+                $('#nat-src').textContent = '84.12.9.77';
+                $('#nat-ip').style.background = '#fbe7e9';
+                $('#nat-ip').style.borderColor = '#a3182f';
+                const s = $('#nat-status');
+                s.className = 'status-line bad';
+                s.innerHTML = 'Der NAT-Router hat die Quell-IP ersetzt. Der Empfänger rechnet <b>c3d7</b>, im AH-Header steht aber <b>a91f</b> — Prüfsumme ungültig, Paket verworfen. <b>AH ist nicht NAT-fähig.</b> Abhilfe: ESP mit NAT-Traversal, das die IPsec-Pakete zusätzlich in UDP 4500 kapselt.';
+            });
+            $('#nat-reset').addEventListener('click', () => {
+                $('#nat-src').textContent = '192.168.77.103';
+                $('#nat-ip').style.background = ''; $('#nat-ip').style.borderColor = '';
+                const s = $('#nat-status');
+                s.className = 'status-line'; s.style.background = 'var(--panel2)'; s.style.color = 'var(--soft)';
+                s.textContent = 'Noch nichts gesendet. Der Empfänger rechnet die Prüfsumme neu und vergleicht sie mit dem ICV im AH-Header.';
+            });
+
+            /* ============ 4. Routing-Aufgabe ============ */
+            const rtSlots = { ziel: '#rt-ziel', maske: '#rt-maske', gw: '#rt-gw', 'if': '#rt-if' };
+            const rtCorrect = { ziel: '172.20.8.0', maske: '255.255.252.0', gw: '10.99.5.1', 'if': '10.99.5.2' };
+            const rtChips = ['172.20.8.0', '192.168.77.0', '0.0.0.0', '10.99.5.0',
+                '255.255.252.0', '255.255.255.0', '255.255.255.252',
+                '10.99.5.1', '192.168.77.254', '172.20.8.100', '10.99.5.2', '192.168.77.103'];
+            function ip2n(ip) { const p = ip.split('.').map(Number); if (p.length !== 4 || p.some(isNaN)) return null; return ((p[0] << 24) >>> 0) + (p[1] << 16) + (p[2] << 8) + p[3]; }
+            function maskBits(m) { const n = ip2n(m); if (n === null) return null; let b = 0, x = n; for (let i = 31; i >= 0; i--) { if ((x >>> i) & 1) b++; else break; } return b; }
+            function rtVal(k) { const c = $(rtSlots[k]).querySelector('.dchip'); return c ? c.textContent : null; }
+            function renderRT() {
+                const bank = $('#rt-bank'); bank.innerHTML = '';
+                Object.keys(rtSlots).forEach(k => $(rtSlots[k]).innerHTML = '');
+                DND.shuffle(rtChips).forEach(t => bank.appendChild(DND.chip(t, 'rt-bank', {}, true)));
+                $$('#netdiag .lnk').forEach(l => l.classList.remove('ok', 'bad'));
+                $('#netx').style.display = 'none';
+                const tr = $('#rt-trace'); tr.className = 'trace';
+                tr.textContent = 'Noch nichts gesendet. Sie können den Ping auch mit leerer oder falscher Zeile abschicken — genau daran lässt sich der Fehler nachvollziehen.';
+            }
+            renderRT();
+            $('#rt-reset').addEventListener('click', () => { DND.clearSel(); renderRT(); });
+
+            $('#rt-check').addEventListener('click', () => {
+                let ok = 0, filled = 0;
+                Object.keys(rtSlots).forEach(k => {
+                    const c = $(rtSlots[k]).querySelector('.dchip'); if (!c) return; filled++;
+                    const right = c.textContent === rtCorrect[k];
+                    c.classList.toggle('ok', right); c.classList.toggle('no', !right);
+                    if (right) ok++;
+                });
+                const tr = $('#rt-trace');
+                if (filled < 4) { tr.className = 'trace bad'; tr.innerHTML = '<b>Die Zeile ist noch unvollständig.</b> Es fehlen ' + (4 - filled) + ' Werte.'; return; }
+                if (ok === 4) { tr.className = 'trace ok'; tr.innerHTML = '<b>Der Eintrag stimmt.</b> Schicken Sie jetzt den Ping los und sehen Sie sich den Weg an.'; }
+                else { tr.className = 'trace bad'; tr.innerHTML = '<b>' + ok + ' von 4 Feldern richtig.</b> Die rot markierten Werte passen nicht. Tipp: Das Ziel ist das <i>Netz</i> der Zentrale, nicht der einzelne Server, und das Gateway muss über das Tunnel-Interface direkt erreichbar sein.'; }
+            });
+
+            $('#rt-send').addEventListener('click', () => {
+                const ziel = rtVal('ziel'), maske = rtVal('maske'), gwv = rtVal('gw'), ifv = rtVal('if');
+                const dst = ip2n('172.20.8.100');
+                const links = $$('#netdiag .lnk'); links.forEach(l => l.classList.remove('ok', 'bad'));
+                $('#netx').style.display = 'none';
+                const tr = $('#rt-trace');
+                let steps = [], good = false, head = '';
+
+                const hasRoute = ziel && maske && ip2n(ziel) !== null && ip2n(maske) !== null &&
+                    ((ip2n(ziel) & ip2n(maske)) >>> 0) === ((dst & ip2n(maske)) >>> 0) && maskBits(maske) > 0;
+
+                if (!hasRoute) {
+                    head = 'Ziel nicht erreichbar — Zeitüberschreitung der Anforderung.';
+                    steps = [
+                        'Windows sucht in der Routing-Tabelle den Eintrag mit der längsten passenden Netzmaske für 172.20.8.100.',
+                        (ziel || maske ? 'Die eingetragene Zeile passt nicht: 172.20.8.100 liegt nicht in ' + (ziel || '?') + ' / ' + (maske || '?') + '.' : 'Es gibt keinen Eintrag für das Netz der Zentrale.'),
+                        'Übrig bleibt die Default-Route 0.0.0.0/0 über 192.168.77.254 — das Paket geht unverschlüsselt ins Café-WLAN.',
+                        '172.20.8.100 ist eine private Adresse und im Internet nicht routbar. Der erste Provider-Router verwirft das Paket.',
+                        'Merke: Der Ping auf 10.99.5.1 klappt trotzdem, weil dafür die /30-Route auf dem Tunnel-Interface existiert. Der Tunnel steht also — nur weiß der Client nicht, dass die Zentrale durch ihn erreichbar ist.'
+                    ];
+                    $('#l-1').classList.add('bad'); $('#l-2').classList.add('bad');
+                    $('#netx').style.display = '';
+                }
+                else if (gwv === rtCorrect.gw && ifv === rtCorrect['if']) {
+                    good = true;
+                    head = 'Antwort von 172.20.8.100: Zeit = 24 ms.';
+                    steps = [
+                        'Treffer in der Routing-Tabelle: 172.20.8.100 liegt in ' + ziel + ' / ' + maske + ' (/' + maskBits(maske) + ').',
+                        'Nächster Sprung ist 10.99.5.1 über die Schnittstelle 10.99.5.2 — also das Tunnel-Interface.',
+                        'IPsec kapselt und verschlüsselt das Paket und verschickt es über das WLAN Richtung öffentliche Adresse des Gateways.',
+                        'Das VPN-Gateway entpackt das Paket und stellt es im LAN 172.20.8.0/22 zu. Der Server antwortet auf demselben Weg zurück.'
+                    ];
+                    $('#l-tun').classList.add('ok'); $('#l-1').classList.add('ok'); $('#l-2').classList.add('ok');
+                    $('#l-3').classList.add('ok'); $('#l-4').classList.add('ok');
+                }
+                else if (gwv === rtCorrect.gw) {
+                    head = 'Ziel nicht erreichbar — falsche Schnittstelle.';
+                    steps = [
+                        'Die Route greift: 172.20.8.100 liegt in ' + ziel + ' / ' + maske + '.',
+                        'Als nächster Sprung steht korrekt 10.99.5.1 darin.',
+                        'Die Schnittstelle ' + (ifv || '—') + ' liegt aber nicht im Tunnelnetz 10.99.5.0/30. Über sie ist das Gateway gar nicht direkt erreichbar.',
+                        'Die Schnittstelle muss die eigene Tunnel-IP 10.99.5.2 sein — sonst wird das Paket über das falsche Interface hinausgeschickt.'
+                    ];
+                    $('#l-1').classList.add('bad');
+                }
+                else if (gwv === '192.168.77.254') {
+                    head = 'Ziel nicht erreichbar — Zeitüberschreitung der Anforderung.';
+                    steps = [
+                        'Die Route greift: 172.20.8.100 liegt in ' + ziel + ' / ' + maske + '.',
+                        'Als nächster Sprung steht aber 192.168.77.254 darin — der Router des Café-WLANs.',
+                        'Das Paket verlässt unverschlüsselt das lokale Netz und wandert ins Internet statt in den Tunnel.',
+                        'Private Adressen werden dort nicht geroutet. Die Route zeigt am Tunnel vorbei.'
+                    ];
+                    $('#l-1').classList.add('bad'); $('#l-2').classList.add('bad'); $('#netx').style.display = '';
+                }
+                else if (gwv === '172.20.8.100') {
+                    head = 'Route ungültig — Gateway nicht erreichbar.';
+                    steps = [
+                        'Die Route greift, als Gateway ist jedoch 172.20.8.100 eingetragen.',
+                        'Ein Gateway muss für den Client <i>direkt</i> erreichbar sein, also im selben Netz wie eine seiner Schnittstellen liegen.',
+                        '172.20.8.100 liegt im Zielnetz selbst — genau dorthin wollen wir ja erst gelangen. Der Eintrag verweist im Kreis.',
+                        'Richtig ist das diesseitige Tunnelende 10.99.5.1.'
+                    ];
+                    $('#l-1').classList.add('bad');
+                }
+                else {
+                    head = 'Ziel nicht erreichbar — kein gültiger nächster Sprung.';
+                    steps = [
+                        'Die Route greift für 172.20.8.100.',
+                        'Der eingetragene Gateway-Wert ' + (gwv || '—') + ' ist kein erreichbarer nächster Sprung.',
+                        'Für den Weg in die Zentrale muss das diesseitige Tunnelende 10.99.5.1 als Gateway stehen.'
+                    ];
+                    $('#l-1').classList.add('bad');
+                }
+
+                tr.className = 'trace ' + (good ? 'ok' : 'bad');
+                tr.innerHTML = '<b>' + head + '</b><ol><li>' + steps.join('</li><li>') + '</li></ol>';
+            });
+
+            /* ============ 5. Sortierübung ============ */
+            const sortItems = [
+                { t: 'Recht auf informationelle Selbstbestimmung', bin: 'schutz' },
+                { t: 'Rechtsgrundlage DSGVO', bin: 'schutz' },
+                { t: 'Betrifft nur personenbezogene Daten', bin: 'schutz' },
+                { t: 'Vertraulichkeit, Integrität, Verfügbarkeit', bin: 'sicherheit' },
+                { t: 'Gilt auch für Daten ohne Personenbezug', bin: 'sicherheit' },
+                { t: 'Festplattenverschlüsselung', bin: 'sicherheit' },
+                { t: 'Generationenprinzip', bin: 'sicherung' },
+                { t: 'Archiv-Bit', bin: 'sicherung' },
+                { t: 'Vollbackup und Inkrement', bin: 'sicherung' }
+            ];
+            function renderSort() {
+                const bank = $('#sort-bank'); bank.innerHTML = '';
+                $$('#sort-bins .drop').forEach(d => d.innerHTML = '');
+                DND.shuffle(sortItems).forEach(it => bank.appendChild(DND.chip(it.t, 'sort-bank', { k: it.bin })));
+                $('#sort-verdict').textContent = '';
+            }
+            renderSort();
+            $('#sort-check').addEventListener('click', () => {
+                const placed = $$('#sort-bins .dchip');
+                const v = $('#sort-verdict');
+                if (placed.length < sortItems.length) {
+                    v.className = 'verdict bad';
+                    v.textContent = 'Es liegen noch ' + (sortItems.length - placed.length) + ' Aussagen in der Sammlung.';
+                    return;
+                }
+                let ok = 0;
+                placed.forEach(c => {
+                    const right = c.parentNode.dataset.k === c.dataset.k;
+                    c.classList.toggle('ok', right); c.classList.toggle('no', !right);
+                    if (right) ok++;
+                });
+                v.className = 'verdict ' + (ok === sortItems.length ? 'good' : 'bad');
+                v.textContent = ok === sortItems.length ? 'Alles korrekt einsortiert.' : ok + ' von ' + sortItems.length + ' richtig.';
+            });
+            $('#sort-reset').addEventListener('click', () => { DND.clearSel(); renderSort(); });
+
+            /* ============ 6. Schutzziel-Tabelle ============ */
+            const goals = ['Vertraulichkeit', 'Integrität', 'Verfügbarkeit'];
+            const goalRows = [
+                { m: 'Bildschirm sperrt nach fünf Minuten', c: 'Vertraulichkeit', why: 'Wer vorbeigeht, kann keine offenen Daten lesen.' },
+                { m: 'Ersatz-Notebook liegt einsatzbereit im Schrank', c: 'Verfügbarkeit', why: 'Fällt ein Gerät aus, geht die Arbeit sofort weiter.' },
+                { m: 'VPN für den Zugriff von unterwegs', c: 'Vertraulichkeit', why: 'Im fremden WLAN kann niemand mitlesen.' },
+                { m: 'Preislisten ändern nur zwei Personen, jede Änderung wird protokolliert', c: 'Integrität', why: 'Unbemerkte oder unbefugte Änderungen werden verhindert.' },
+                { m: 'Prüfsumme nach dem Kopieren großer Dateien vergleichen', c: 'Integrität', why: 'Übertragungsfehler und Manipulation fallen auf.' }
+            ];
+            const goalPick = {};
+            function renderGoals() {
+                const tb = $('#goal-table tbody'); tb.innerHTML = '';
+                goalRows.forEach((r, i) => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = '<td>' + r.m + '</td>' + goals.map(g =>
+                        '<td style="text-align:center"><button class="goal-btn" type="button" data-r="' + i + '" data-g="' + g + '" aria-pressed="false" aria-label="' + g + ' für ' + r.m + '">✕</button></td>').join('')
+                        + '<td class="why" data-why="' + i + '"></td>';
+                    tb.appendChild(tr);
+                });
+                $$('#goal-table .goal-btn').forEach(b => b.addEventListener('click', () => {
+                    goalPick[b.dataset.r] = b.dataset.g;
+                    $$('#goal-table .goal-btn[data-r="' + b.dataset.r + '"]').forEach(x => {
+                        x.setAttribute('aria-pressed', String(x === b)); x.classList.remove('right', 'wrong');
+                    });
+                    $('#goal-verdict').textContent = '';
+                }));
+            }
+            renderGoals();
+            $('#goal-check').addEventListener('click', () => {
+                let ok = 0, done = 0;
+                goalRows.forEach((r, i) => {
+                    const sel = goalPick[i]; if (!sel) return; done++;
+                    const btn = $('#goal-table .goal-btn[data-r="' + i + '"][data-g="' + sel + '"]');
+                    if (sel === r.c) { btn.classList.add('right'); ok++; }
+                    else { btn.classList.add('wrong'); $('#goal-table .goal-btn[data-r="' + i + '"][data-g="' + r.c + '"]').classList.add('right'); }
+                    $('#goal-table [data-why="' + i + '"]').textContent = r.why;
+                });
+                const v = $('#goal-verdict');
+                if (done < goalRows.length) { v.className = 'verdict bad'; v.textContent = 'Noch nicht alle Zeilen bearbeitet.'; return; }
+                v.className = 'verdict ' + (ok === goalRows.length ? 'good' : 'bad');
+                v.textContent = ok === goalRows.length ? 'Alle Zuordnungen richtig.' : ok + ' von ' + goalRows.length + ' richtig — Begründungen stehen rechts.';
+            });
+            $('#goal-reset').addEventListener('click', () => { Object.keys(goalPick).forEach(k => delete goalPick[k]); renderGoals(); $('#goal-verdict').textContent = ''; });
+
+            /* ============ 7. Brute-Force-Rechner ============ */
+            const RATE = Math.pow(94, 7) / 2; // Versuche pro Sekunde laut Annahme im Text
+            function fmtTime(sec) {
+                if (sec < 1) return [sec.toFixed(3), 'Sekunden'];
+                if (sec < 120) return [sec.toFixed(1).replace('.', ','), 'Sekunden'];
+                if (sec < 7200) return [(sec / 60).toFixed(1).replace('.', ','), 'Minuten'];
+                if (sec < 172800) return [(sec / 3600).toFixed(1).replace('.', ','), 'Stunden'];
+                if (sec < 63072000) return [(sec / 86400).toFixed(1).replace('.', ','), 'Tage'];
+                const y = sec / 31536000;
+                if (y < 1e6) return [de(Math.round(y)), 'Jahre'];
+                if (y < 1e9) return [(y / 1e6).toFixed(1).replace('.', ','), 'Mio. Jahre'];
+                return [y.toExponential(1).replace('.', ','), 'Jahre'];
+            }
+            function calcPW() {
+                const len = +$('#pw-len').value, pool = +$('#pw-pool').value, days = +$('#pw-days').value;
+                $('#pw-len-out').textContent = len; $('#pw-days-out').textContent = days;
+                const combos = Math.pow(pool, len);
+                const sec = combos / RATE;
+                const [val, unit] = fmtTime(sec);
+                $('#pw-time').innerHTML = val + ' <span>' + unit + '</span>';
+                $('#pw-combos').textContent = 'Kombinationen: ' + pool + '^' + len + ' ≈ ' + combos.toExponential(2).replace('.', ',');
+                const limit = days * 86400;
+                const s = $('#pw-status');
+                if (sec < limit) {
+                    s.className = 'status-line bad';
+                    s.innerHTML = 'Geknackt, bevor gewechselt wird. Das Passwort fällt in etwa ' + val + ' ' + unit + ' — das Wechselintervall von ' + days + ' Tagen greift zu spät.';
+                } else {
+                    s.className = 'status-line ok';
+                    s.innerHTML = 'Hält länger als das Wechselintervall von ' + days + ' Tagen. Der Angreifer kommt nicht rechtzeitig zum Treffer.';
+                }
+            }
+            ['input', 'change'].forEach(ev => {
+                $('#pw-len').addEventListener(ev, calcPW); $('#pw-pool').addEventListener(ev, calcPW); $('#pw-days').addEventListener(ev, calcPW);
+            });
+            calcPW();
+
+            /* ============ 8. Richtlinienprüfer ============ */
+            function checkPolicy() {
+                const on = $$('#pw-flags .flag').filter(f => f.getAttribute('aria-pressed') === 'true');
+                const n = on.length;
+                const s = $('#pw-policy');
+                if (n >= 3) { s.className = 'status-line ok'; s.textContent = n + ' von 4 Bedingungen erfüllt — Passwort wird akzeptiert.'; }
+                else { s.className = 'status-line bad'; s.textContent = n + ' von 4 Bedingungen erfüllt — Passwort wird abgelehnt, es fehlen mindestens ' + (3 - n) + '.'; }
+            }
+            $$('#pw-flags .flag').forEach(f => f.addEventListener('click', () => {
+                f.setAttribute('aria-pressed', String(f.getAttribute('aria-pressed') !== 'true'));
+                checkPolicy();
+            }));
+            checkPolicy();
+
+            /* ============ 9. Backup-Simulator ============ */
+            const changes = [8, 6, 10, 5, 7];
+            const dayNames = ['Mo', 'Di', 'Mi', 'Do', 'Fr'];
+            const bk = { strat: 'diff', day: 4 };
+            function renderBackup() {
+                const vols = dayNames.map((d, i) => {
+                    if (bk.strat === 'voll') return 100;
+                    if (bk.strat === 'inkr') return changes[i];
+                    return changes.slice(0, i + 1).reduce((a, b) => a + b, 0);
+                });
+                const max = Math.max(100, ...vols);
+                const host = $('#bk-days'); host.innerHTML = '';
+                // Vollbackup So als erste Säule
+                const all = [{ n: 'So', v: 100, full: true }].concat(vols.map((v, i) => ({ n: dayNames[i], v: v, full: bk.strat === 'voll', idx: i })));
+                all.forEach(d => {
+                    const col = document.createElement('div'); col.className = 'day';
+                    const sel = (d.idx === bk.day);
+                    col.innerHTML = '<div class="bar-val">' + d.v + '</div><div class="bar' + (d.full ? ' full' : '') + (sel ? ' sel' : '') + '" style="height:' + Math.max(3, (d.v / max) * 140) + 'px"></div>';
+                    host.appendChild(col);
+                });
+                const lbls = $('#bk-labels'); lbls.innerHTML = '';
+                all.forEach(d => {
+                    const w = document.createElement('div'); w.style.flex = '1'; w.style.textAlign = 'center';
+                    if (d.idx === undefined) { w.innerHTML = '<span class="day-lbl">So (voll)</span>'; }
+                    else {
+                        const b = document.createElement('button');
+                        b.className = 'day-lbl' + (d.idx === bk.day ? ' sel' : ''); b.type = 'button'; b.textContent = d.n;
+                        b.onclick = () => { bk.day = d.idx; renderBackup(); };
+                        w.appendChild(b);
+                    }
+                    lbls.appendChild(w);
+                });
+
+                const dn = dayNames[bk.day];
+                $('#bk-title').textContent = 'Ausfall am ' + ({ Mo: 'Montag', Di: 'Dienstag', Mi: 'Mittwoch', Do: 'Donnerstag', Fr: 'Freitag' })[dn] + 'abend';
+                let chain = [], text = '';
+                if (bk.strat === 'voll') {
+                    chain = [{ t: 'Vollbackup ' + dn, full: true }];
+                    text = 'Jeden Tag wird der gesamte Bestand gesichert: 100 GB pro Lauf, entsprechend lange Sicherungsfenster und hoher Speicherbedarf. Dafür ist die Wiederherstellung denkbar einfach — <b>eine einzige Sicherung</b> einlesen, fertig.';
+                } else if (bk.strat === 'diff') {
+                    chain = [{ t: 'Vollbackup So', full: true }, { t: 'Differenz ' + dn }];
+                    const v = changes.slice(0, bk.day + 1).reduce((a, b) => a + b, 0);
+                    text = 'Jede Sicherung enthält alles, was sich seit dem Vollbackup geändert hat — am ' + dn + ' also ' + v + ' GB. Die Datenmenge wächst über die Woche, aber zur Wiederherstellung brauchen Sie immer nur <b>zwei</b> Sicherungen: das Vollbackup und die letzte Differenz. Das Archiv-Bit bleibt dabei gesetzt.';
+                } else {
+                    chain = [{ t: 'Vollbackup So', full: true }].concat(dayNames.slice(0, bk.day + 1).map(d => ({ t: 'Inkrement ' + d })));
+                    text = 'Gesichert wird nur, was sich seit der letzten Sicherung geändert hat — am ' + dn + ' sind das ' + changes[bk.day] + ' GB. Sehr schnell und sparsam. Der Preis zeigt sich beim Restore: Sie brauchen das Vollbackup <b>und lückenlos alle</b> ' + (bk.day + 1) + ' Inkremente. Fehlt eines davon, reißt die Kette.';
+                }
+                $('#bk-text').innerHTML = text + '<br><br><b>Benötigte Sicherungen: ' + chain.length + '</b>';
+                $('#bk-chain').innerHTML = chain.map(c => '<span class="tape' + (c.full ? ' full' : '') + '">' + c.t + '</span>').join('<span class="arrow">→</span>');
+            }
+            $$('[data-strat]').forEach(b => b.addEventListener('click', () => {
+                bk.strat = b.dataset.strat;
+                $$('[data-strat]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+                renderBackup();
+            }));
+            renderBackup();
+
+            /* ============ 9b. 3-2-1-Regel ============ */
+            const r321Opts = [
+                { n: 'Zweite Partition derselben Platte', medium: 'server', extern: false, warn: 'Die zweite Partition liegt auf derselben Festplatte wie das Original. Sie zählt weder als eigenes Medium noch als brauchbare Kopie — ein Plattendefekt nimmt beide mit.' },
+                { n: 'NAS im Serverraum', medium: 'nas', extern: false },
+                { n: 'USB-Platte im Schreibtisch', medium: 'usb', extern: false },
+                { n: 'Bandkassette im Bankschließfach', medium: 'tape', extern: true },
+                { n: 'Cloud-Backup beim Anbieter', medium: 'cloud', extern: true }
+            ];
+            function calc321() {
+                const on = $$('#r321-flags .flag').filter(f => f.getAttribute('aria-pressed') === 'true').map(f => r321Opts[+f.dataset.i]);
+                const kopien = 1 + on.length;
+                const medien = new Set(['server'].concat(on.map(o => o.medium))).size;
+                const extern = on.some(o => o.extern);
+                const set = (k, ok, txt) => {
+                    const t = $('#r321 .t[data-t="' + k + '"]');
+                    t.classList.toggle('ok', ok); t.classList.toggle('no', !ok);
+                    $('.st', t).textContent = txt;
+                };
+                set('kopien', kopien >= 3, 'aktuell: ' + kopien);
+                set('medien', medien >= 2, 'aktuell: ' + medien);
+                set('extern', extern, extern ? 'erfüllt' : 'alles am selben Ort');
+
+                const out = $('#r321-out');
+                const warn = on.filter(o => o.warn).map(o => o.warn);
+                if (kopien >= 3 && medien >= 2 && extern) {
+                    out.className = 'status-line ok';
+                    out.innerHTML = 'Die 3-2-1-Regel ist erfüllt.' + (warn.length ? ' <b>Aber:</b> ' + warn[0] : '');
+                } else {
+                    const fehlt = [];
+                    if (kopien < 3) fehlt.push('es fehlen ' + (3 - kopien) + ' Kopien');
+                    if (medien < 2) fehlt.push('alles liegt auf derselben Art von Speicher');
+                    if (!extern) fehlt.push('keine Kopie außer Haus');
+                    out.className = 'status-line bad';
+                    out.innerHTML = 'Noch nicht ausreichend: ' + fehlt.join(', ') + '.' + (warn.length ? ' <b>Hinweis:</b> ' + warn[0] : '');
+                }
+            }
+            $$('#r321-flags .flag').forEach(f => f.addEventListener('click', () => {
+                f.setAttribute('aria-pressed', String(f.getAttribute('aria-pressed') !== 'true'));
+                calc321();
+            }));
+            calc321();
+
+            /* ============ 9c. Archiv-Bit-Tabelle ============ */
+            const abCols = ['gesetzt', 'zurückgesetzt', 'unverändert'];
+            const abRows = [
+                { a: 'Eine Präsentation wird nur angesehen', c: 'unverändert', why: 'Ohne Änderung gibt es nichts neu zu sichern.' },
+                { a: 'Nachts läuft die inkrementelle Sicherung', c: 'zurückgesetzt', why: 'Die Datei ist gesichert und kommt erst nach der nächsten Änderung wieder dran.' },
+                { a: 'Eine Tabelle wird bearbeitet und gespeichert', c: 'gesetzt', why: 'Der Inhalt weicht jetzt von der letzten Sicherung ab.' },
+                { a: 'Mittags läuft die differenzielle Sicherung', c: 'unverändert', why: 'Das Bit bleibt stehen, deshalb wird die Datei bis zum nächsten Vollbackup jedes Mal wieder mitgesichert.' },
+                { a: 'Ein neues Dokument wird angelegt', c: 'gesetzt', why: 'Es wurde noch nie gesichert.' },
+                { a: 'Am Wochenende läuft die Vollsicherung', c: 'zurückgesetzt', why: 'Der gesamte Bestand ist gesichert.' }
+            ];
+            const abPick = {};
+            function renderAB() {
+                const tb = $('#ab-table tbody'); tb.innerHTML = '';
+                abRows.forEach((r, i) => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = '<td>' + r.a + '</td>' + abCols.map(c =>
+                        '<td style="text-align:center"><button class="goal-btn" type="button" data-r="' + i + '" data-c="' + c + '" aria-pressed="false" aria-label="' + c + ' bei ' + r.a + '">✕</button></td>').join('')
+                        + '<td class="why" data-abwhy="' + i + '"></td>';
+                    tb.appendChild(tr);
+                });
+                $$('#ab-table .goal-btn').forEach(b => b.addEventListener('click', () => {
+                    abPick[b.dataset.r] = b.dataset.c;
+                    $$('#ab-table .goal-btn[data-r="' + b.dataset.r + '"]').forEach(x => {
+                        x.setAttribute('aria-pressed', String(x === b)); x.classList.remove('right', 'wrong');
+                    });
+                    $('#ab-verdict').textContent = '';
+                }));
+            }
+            renderAB();
+            $('#ab-check').addEventListener('click', () => {
+                let ok = 0, done = 0;
+                abRows.forEach((r, i) => {
+                    const sel = abPick[i]; if (!sel) return; done++;
+                    const btn = $('#ab-table .goal-btn[data-r="' + i + '"][data-c="' + sel + '"]');
+                    if (sel === r.c) { btn.classList.add('right'); ok++; }
+                    else { btn.classList.add('wrong'); $('#ab-table .goal-btn[data-r="' + i + '"][data-c="' + r.c + '"]').classList.add('right'); }
+                    $('#ab-table [data-abwhy="' + i + '"]').textContent = r.why;
+                });
+                const v = $('#ab-verdict');
+                if (done < abRows.length) { v.className = 'verdict bad'; v.textContent = 'Noch nicht alle Zeilen bearbeitet.'; return; }
+                v.className = 'verdict ' + (ok === abRows.length ? 'good' : 'bad');
+                v.textContent = ok === abRows.length ? 'Alle sechs richtig.' : ok + ' von ' + abRows.length + ' richtig — Begründungen stehen rechts.';
+            });
+            $('#ab-reset').addEventListener('click', () => { Object.keys(abPick).forEach(k => delete abPick[k]); renderAB(); $('#ab-verdict').textContent = ''; });
+
+            /* ============ 9c. Bandbreitenrechner ============ */
+            function calcBW() {
+                const gib = +$('#bw-size').value, link = +$('#bw-link').value, pct = +$('#bw-pct').value;
+                $('#bw-size-out').textContent = de(gib); $('#bw-pct-out').textContent = pct;
+                const bytes = gib * Math.pow(1024, 3);
+                const bits = bytes * 8;
+                const rate = link * 1e6 * (pct / 100);
+                const sec = bits / rate;
+                const h = Math.floor(sec / 3600), m = Math.round((sec - h * 3600) / 60);
+                $('#bw-time').innerHTML = h + ' <span>h</span> ' + m + ' <span>min</span>';
+                const linkTxt = link >= 1000 ? (link / 1000).toString().replace('.', ',') + ' Gbit/s' : link + ' Mbit/s';
+                $('#bw-steps').textContent =
+                    '1)  Datenmenge in Byte\n' +
+                    '    ' + de(gib) + ' GiB × 1024³ = ' + de(bytes) + ' Byte\n\n' +
+                    '2)  Datenmenge in Bit\n' +
+                    '    ' + de(bytes) + ' Byte × 8 = ' + de(bits) + ' Bit\n\n' +
+                    '3)  Nutzbare Übertragungsrate\n' +
+                    '    ' + linkTxt + ' × ' + pct + ' % = ' + de(rate) + ' Bit/s\n\n' +
+                    '4)  Übertragungszeit\n' +
+                    '    ' + de(bits) + ' Bit ÷ ' + de(rate) + ' Bit/s = ' + sec.toFixed(1).replace('.', ',') + ' s\n\n' +
+                    '5)  Umrechnung\n' +
+                    '    ' + sec.toFixed(1).replace('.', ',') + ' s ÷ 3600 = ' + (sec / 3600).toFixed(3).replace('.', ',') + ' h\n' +
+                    '    → ' + h + ' h und ' + ((sec / 3600) - h).toFixed(3).replace('.', ',') + ' × 60 ≈ ' + m + ' min';
+                const w = $('#bw-window');
+                if (sec <= 7 * 3600) { w.className = 'status-line ok'; w.textContent = 'Passt in das nächtliche Sicherungsfenster von 22:00 bis 5:00 Uhr (7 Stunden).'; }
+                else { w.className = 'status-line bad'; w.textContent = 'Passt nicht mehr in das Fenster von 22:00 bis 5:00 Uhr — die Sicherung läuft in den Arbeitstag hinein.'; }
+            }
+            ['input', 'change'].forEach(ev => {
+                $('#bw-size').addEventListener(ev, calcBW); $('#bw-link').addEventListener(ev, calcBW); $('#bw-pct').addEventListener(ev, calcBW);
+            });
+            calcBW();
+
+            /* ============ 9d. Bänder-Übung ============ */
+            const planDays = [
+                { t: 'So', d: '07.03.', b: 'B1' }, { t: 'Mo', d: '08.03.', b: 'B2' }, { t: 'Di', d: '09.03.', b: 'B3' }, { t: 'Mi', d: '10.03.', b: 'B4' },
+                { t: 'Do', d: '11.03.', b: 'B5' }, { t: 'Fr', d: '12.03.', b: 'B6' }, { t: 'Sa', d: '13.03.', b: 'B7' }, { t: 'So', d: '14.03.', b: 'B8' }
+            ];
+            const planDefs = [
+                { id: 'diff', name: 'Plan für die <b>differenzielle</b> Datensicherung', kinds: ['voll', 'diff', 'diff', 'diff', 'diff', 'diff', 'diff', 'voll'], correct: ['B1', 'B4'] },
+                { id: 'inkr', name: 'Plan für die <b>inkrementelle</b> Datensicherung', kinds: ['voll', 'inkr', 'inkr', 'inkr', 'inkr', 'inkr', 'inkr', 'voll'], correct: ['B1', 'B2', 'B3', 'B4'] }
+            ];
+            const tapePick = { diff: [], inkr: [] };
+            function renderTapes() {
+                const host = $('#tapes'); host.innerHTML = '';
+                planDefs.forEach(p => {
+                    const d = document.createElement('div'); d.className = 'plan';
+                    d.innerHTML = '<h4>' + p.name + '</h4><div class="tape-row" data-plan="' + p.id + '">' +
+                        planDays.map((day, i) => '<button class="tapebtn" type="button" data-plan="' + p.id + '" data-b="' + day.b + '" aria-pressed="false">' +
+                            day.b + '<span>' + day.t + ' ' + day.d + '</span><span>' + p.kinds[i] + '</span></button>').join('') + '</div>';
+                    host.appendChild(d);
+                });
+                $$('#tapes .tapebtn').forEach(b => b.addEventListener('click', () => {
+                    const p = b.dataset.plan, id = b.dataset.b;
+                    const on = b.getAttribute('aria-pressed') !== 'true';
+                    b.setAttribute('aria-pressed', String(on));
+                    b.classList.remove('right', 'wrong', 'gone');
+                    tapePick[p] = on ? tapePick[p].concat(id) : tapePick[p].filter(x => x !== id);
+                    $('#tape-verdict').textContent = '';
+                }));
+                tapePick.diff = []; tapePick.inkr = [];
+                $('#tape-note').style.display = 'none';
+            }
+            renderTapes();
+            $('#tape-check').addEventListener('click', () => {
+                let allRight = true, any = false;
+                planDefs.forEach(p => {
+                    const sel = tapePick[p.id].slice().sort();
+                    if (sel.length) any = true;
+                    if (sel.join(',') !== p.correct.slice().sort().join(',')) allRight = false;
+                    $$('#tapes .tapebtn[data-plan="' + p.id + '"]').forEach(b => {
+                        const id = b.dataset.b, should = p.correct.includes(id), chosen = tapePick[p.id].includes(id);
+                        b.classList.remove('right', 'wrong', 'gone');
+                        if (should) b.classList.add(chosen ? 'right' : 'wrong');
+                        else if (chosen) b.classList.add('wrong');
+                        if (id > 'B4') b.classList.add('gone');
+                    });
+                });
+                const v = $('#tape-verdict');
+                if (!any) { v.className = 'verdict bad'; v.textContent = 'Bitte zuerst Bänder auswählen.'; return; }
+                v.className = 'verdict ' + (allRight ? 'good' : 'bad');
+                v.textContent = allRight ? 'Beide Pläne richtig.' : 'Noch nicht ganz — die Lösung steht unten.';
+                const n = $('#tape-note');
+                n.style.display = 'block';
+                n.innerHTML = '<b>Lösung:</b> Das Band <b>B5</b> vom Donnerstag würde erst ab 22:00 Uhr geschrieben, der Ausfall war um 14:00 Uhr. Es existiert also nicht. Der jüngste Stand ist B4 aus der Nacht von Mittwoch auf Donnerstag.<br><br>' +
+                    '<b>Differenziell:</b> B1 (Vollbackup), dann B4 (letzte Differenz). Zwei Bänder.<br>' +
+                    '<b>Inkrementell:</b> B1, B2, B3, B4, lückenlos in dieser Reihenfolge. Vier Bänder.<br><br>' +
+                    'Was am Donnerstag bis 14:00 Uhr entstanden ist, ist in beiden Fällen verloren.';
+            });
+            $('#tape-reset').addEventListener('click', () => { renderTapes(); $('#tape-verdict').textContent = ''; });
+
+            /* ============ 10. Glossar ============ */
+            const glossary = [
+                ['AH (Authentication Header)', 'IPsec-Protokoll Nr. 51: sichert Integrität und Authentizität über das gesamte Paket, verschlüsselt aber nichts und verträgt sich nicht mit NAT.'],
+                ['ESP (Encapsulating Security Payload)', 'IPsec-Protokoll Nr. 50: verschlüsselt die Nutzlast und authentifiziert sie ab dem ESP-Header.'],
+                ['Transportmodus', 'IPsec-Betriebsart, bei der der Original-IP-Header erhalten bleibt und nur die Nutzlast geschützt wird.'],
+                ['Tunnelmodus', 'IPsec-Betriebsart, bei der das komplette Original-Paket geschützt und in ein neues IP-Paket gekapselt wird.'],
+                ['Site-to-Site', 'VPN zwischen zwei Gateways, das zwei ganze Netze miteinander verbindet.'],
+                ['End-to-Site', 'VPN von einem einzelnen Gerät mit VPN-Client in ein Firmennetz, typisch für Homeoffice und Außendienst.'],
+                ['End-to-End', 'VPN direkt zwischen zwei Endgeräten, ohne Netz dahinter.'],
+                ['PSK (Pre-Shared Key)', 'Vorab auf beiden Seiten hinterlegtes gemeinsames Geheimnis, dessen Kenntnis beim Verbindungsaufbau per Hash nachgewiesen wird, ohne es zu übertragen.'],
+                ['IKE', 'Protokoll, das bei IPsec die Authentifizierung übernimmt und die Sitzungsschlüssel aushandelt.'],
+                ['ICV', 'Prüfwert im AH- oder ESP-Header, mit dem der Empfänger die Unversehrtheit des Pakets nachrechnet.'],
+                ['NAT-Traversal', 'Zusätzliche UDP-Kapselung (Port 4500), damit IPsec-Verkehr NAT-Router passieren kann.'],
+                ['MTU', 'Größte Nutzlast, die ein Netz pro Paket transportiert — meist 1500 Byte; bei IPsec wegen des Overheads oft auf 1400 gesenkt.'],
+                ['TTL', 'Zähler im IP-Header, den jeder Router verringert; er ist veränderlich und bleibt deshalb aus der AH-Prüfsumme ausgeklammert.'],
+                ['dev tun', 'OpenVPN-Interface, das auf Schicht 3 routet; das Gegenstück dev tap arbeitet auf Schicht 2.'],
+                ['Vertraulichkeit', 'Schutzziel: nur Befugte dürfen die Daten lesen.'],
+                ['Integrität', 'Schutzziel: Daten dürfen nicht unbemerkt verändert werden.'],
+                ['Verfügbarkeit', 'Schutzziel: Daten sind erreichbar, wenn sie gebraucht werden.'],
+                ['Datenschutz', 'Schutz personenbezogener Daten und damit der Privatsphäre; Rechtsgrundlage ist vor allem die DSGVO.'],
+                ['Datensicherheit', 'Schutz aller Daten unabhängig vom Personenbezug, gemessen an Vertraulichkeit, Integrität und Verfügbarkeit.'],
+                ['Schutzbedarfsanalyse', 'Bewertung, wie schwer ein Schaden an einer IT-Anwendung wiegt, um daraus das nötige Schutzniveau abzuleiten.'],
+                ['IT-Grundschutz', 'Methodik und Kompendium des BSI mit Standardanforderungen zur Absicherung von IT-Systemen.'],
+                ['Zwei-Faktor-Authentifizierung', 'Anmeldung mit zwei Nachweisen aus unterschiedlichen Kategorien, etwa Passwort plus Einmalcode aus einer Authenticator-App.'],
+                ['Vollbackup', 'Sicherung des gesamten Datenbestands; einfachste Wiederherstellung, größter Aufwand.'],
+                ['Differenzielles Backup', 'Sichert alle Änderungen seit dem letzten Vollbackup; Restore braucht Vollbackup plus letzte Differenz.'],
+                ['Inkrementelles Backup', 'Sichert nur die Änderungen seit der letzten Sicherung; Restore braucht Vollbackup plus die gesamte Kette.'],
+                ['Archiv-Bit', 'Dateiattribut unter Windows, das anzeigt, ob eine Datei seit der letzten Sicherung verändert wurde.'],
+                ['Generationenprinzip', 'Rotation der Sicherungen nach Großvater-Vater-Sohn über Monats-, Wochen- und Tagesstände.'],
+                ['Snapshot', 'Eingefrorene Momentaufnahme eines Datenbestands, wichtig für Systeme im Dauerbetrieb.'],
+                ['Deduplizierung', 'Speichertechnik, bei der mehrfach vorhandene Datenblöcke nur einmal abgelegt werden.'],
+                ['Datenreplikation', 'Laufende Spiegelung von Daten zwischen mehreren Servern.'],
+                ['USV', 'Unterbrechungsfreie Stromversorgung: hält den Betrieb kurz aufrecht und ermöglicht geordnetes Herunterfahren.'],
+                ['ECC-RAM', 'Arbeitsspeicher, der Bitfehler erkennt und einzelne korrigiert.'],
+                ['Failover-Server', 'Ersatzsystem, das bei Störung automatisch die Aufgaben übernimmt.'],
+                ['XCOPY', 'Windows-Kommandozeilenbefehl zum Kopieren von Dateien und Verzeichnissen, auch für einfache Sicherungen.'],
+                ['3-2-1-Regel', 'Faustformel für Sicherungskonzepte: drei Kopien der Daten, auf zwei verschiedenen Medien, davon eine an einem anderen Standort.'],
+                ['Gibibyte (GiB)', 'Binäre Speichereinheit: 1 GiB = 1024³ Byte = 1.073.741.824 Byte — nicht zu verwechseln mit dem dezimalen Gigabyte mit 10⁹ Byte.'],
+                ['Sicherungsfenster', 'Zeitraum, in dem eine Sicherung laufen darf, ohne den Betrieb zu stören — typischerweise nachts, etwa von 22:00 bis 5:00 Uhr.'],
+                ['Konsistenz einer Sicherung', 'Eigenschaft, dass alle gesicherten Daten denselben Stand abbilden; gefährdet, wenn während der Sicherung weiter geschrieben wird.'],
+                ['Inline-Deduplizierung', 'Dubletten werden schon beim Schreiben erkannt und gar nicht erst abgelegt; die Gegenvariante post process räumt erst nach dem Schreiben auf.'],
+                ['Prüfsumme als Änderungsmerkmal', 'Alternative zum Archiv-Bit: Die Sicherungssoftware erkennt an Datum oder Prüfsumme, ob eine Datei seit dem letzten Lauf verändert wurde.']
+            ];
+            function renderGloss(filter) {
+                const f = (filter || '').trim().toLowerCase();
+                const list = glossary.filter(g => !f || g[0].toLowerCase().includes(f) || g[1].toLowerCase().includes(f));
+                $('#gl-list').innerHTML = list.map(g => '<div class="term"><dt>' + g[0] + '</dt><dd>' + g[1] + '</dd></div>').join('');
+                $('#gl-empty').style.display = list.length ? 'none' : 'block';
+            }
+            $('#gl-search').addEventListener('input', e => renderGloss(e.target.value));
+            renderGloss('');
+
+            /* ============ 11. Quiz ============ */
+            const QUESTIONS = [
+                {
+                    ticket: 'TT-041', from: 'Kunde: zwei Standorte, IPsec läuft im Transportmodus', topic: 'VPN',
+                    type: 'single',
+                    q: 'Der Kunde will den Verkehr zwischen seinen beiden Standorten verschlüsseln. Welche zusätzliche Sicherheit bietet ihm der Tunnelmodus gegenüber dem Transportmodus?',
+                    opts: [
+                        'Er verschlüsselt zusätzlich die Anmeldedaten der Benutzer.',
+                        'Er verschlüsselt das komplette ursprüngliche IP-Paket und kapselt es in ein neues — die echten Quell- und Zieladressen bleiben verborgen.',
+                        'Er erhöht die MTU, damit mehr Nutzdaten in ein Paket passen.',
+                        'Er ersetzt das Protokoll AH durch das sicherere SHA-256.'
+                    ],
+                    a: 1,
+                    hint: 'Schauen Sie sich oben im Kopf der Seite an, was beim Umschalten auf Tunnelmodus vor dem alten Header passiert.',
+                    ex: 'Im Tunnelmodus wird das gesamte Originalpaket inklusive Header verschlüsselt und mit einem neuen IP-Header versehen. Von außen sieht ein Mitleser nur die beiden Gateways. Im Transportmodus bleibt der Original-Header sichtbar, Absender und Ziel sind also lesbar.'
+                },
+                {
+                    ticket: 'TT-042', from: 'Sicherheitsaudit: Mitschnitt prüfen', topic: 'VPN',
+                    type: 'single', layout: 'packet',
+                    q: 'Sie schneiden Pakete mit und sollen belegen, dass IPsec tatsächlich verschlüsselt arbeitet. Welches Feld beweist das?',
+                    opts: ['Version = 4', 'TTL = 63', 'Protocol = 50', 'Total Length = 1400'],
+                    a: 2,
+                    hint: 'Zwei Protokollnummern sind relevant: eine steht für reine Authentifizierung, die andere für Verschlüsselung.',
+                    ex: 'Das Feld Protocol beziehungsweise Next Header mit dem Wert 50 kennzeichnet ESP, und ESP ist das IPsec-Protokoll mit Verschlüsselung. Der Wert 51 stünde für AH und damit nur für Authentifizierung. Ergänzend spricht dafür, dass die Nutzdaten im Mitschnitt nicht mehr interpretierbar sind.'
+                },
+                {
+                    ticket: 'TT-043', from: 'Netzplanung Druckerei Holm', topic: 'VPN',
+                    type: 'tf',
+                    q: 'Behauptung eines Kollegen: „AH können wir bedenkenlos einsetzen, der Router davor macht zwar NAT, aber das stört IPsec nicht.“',
+                    a: false,
+                    hint: 'AH bildet die Prüfsumme über welchen Teil des Pakets?',
+                    ex: 'Falsch. AH schützt das gesamte IP-Paket einschließlich der Adressen. NAT schreibt genau diese Adressen um, wodurch die Prüfsumme beim Empfänger nicht mehr passt und das Paket verworfen wird. AH und NAT vertragen sich nicht — hier wäre ESP mit NAT-Traversal die Lösung.'
+                },
+                {
+                    ticket: 'TT-044', from: 'Geschäftsführung: Passwortrichtlinie', topic: 'Passwörter',
+                    type: 'number',
+                    q: 'Ein Passwort aus 7 Zeichen (94 Möglichkeiten je Stelle) fällt per Brute Force in 2 Sekunden. Wie lange hält eines mit 10 Zeichen? Antwort in Tagen, auf eine Nachkommastelle.',
+                    a: 19.2, tol: 0.4, unit: 'Tage',
+                    hint: 'Jede zusätzliche Stelle multipliziert die Möglichkeiten mit 94. Hier kommen drei Stellen dazu.',
+                    ex: '2 s × 94 × 94 × 94 = 2 × 830.584 = 1.661.168 Sekunden. Geteilt durch 86.400 sind das rund 19,2 Tage. Bei einem Wechsel alle 30 Tage wäre das Passwort vorher geknackt.'
+                },
+                {
+                    ticket: 'TT-045', from: 'Notfall: Server ausgefallen, Freitag 19:40', topic: 'Backup',
+                    type: 'order',
+                    q: 'Gesichert wird sonntags voll und werktags inkrementell. In welcher Reihenfolge spielen Sie zurück? Klicken Sie die Sicherungen in der richtigen Reihenfolge an.',
+                    items: ['Vollbackup Sonntag', 'Inkrement Montag', 'Inkrement Dienstag', 'Inkrement Mittwoch', 'Inkrement Donnerstag', 'Inkrement Freitag'],
+                    hint: 'Inkremente bauen jeweils auf dem Stand des Vortages auf. Die Kette darf keine Lücke haben und keine falsche Reihenfolge.',
+                    ex: 'Zuerst das Vollbackup, danach lückenlos alle Inkremente in chronologischer Reihenfolge. Bei differenzieller Sicherung wären es nur zwei Durchgänge gewesen: Vollbackup plus die Differenz vom Freitag.'
+                },
+                {
+                    ticket: 'TT-046', from: 'Druckerei Holm: Ausfallsicherheit', topic: 'Grundlagen',
+                    type: 'multi',
+                    q: 'Welche Maßnahmen dienen vor allem der Verfügbarkeit? Mehrfachauswahl.',
+                    opts: ['Zweiter Internetanschluss', 'Blickschutzfolie', 'Redundantes Netzteil im Server', 'Digitale Signatur', 'Vertrag über Austausch defekter Geräte innerhalb von vier Stunden'],
+                    a: [0, 2, 4],
+                    hint: 'Verfügbarkeit heißt: Das System läuft weiter oder ist schnell wieder da.',
+                    ex: 'Zweiter Anschluss, redundantes Netzteil und schneller Austausch halten den Betrieb am Laufen. Die Blickschutzfolie schützt die Vertraulichkeit, die Signatur Integrität und Authentizität.'
+                },
+                {
+                    ticket: 'TT-047', from: 'Prüfungsvorbereitung: OSI', topic: 'VPN',
+                    type: 'single',
+                    q: 'Auf welcher Schicht des OSI-Modells baut eine IPsec-VPN-Verbindung auf?',
+                    opts: ['Schicht 2, Sicherungsschicht', 'Schicht 3, Vermittlungsschicht', 'Schicht 3, Transportschicht', 'Schicht 7, Anwendungsschicht'],
+                    a: 1,
+                    hint: 'Der Name des Protokolls verrät die Schicht. Achten Sie außerdem auf die Bezeichnung der Schicht, nicht nur auf die Nummer.',
+                    ex: 'IPsec setzt auf IP auf und arbeitet damit auf Schicht 3. Diese heißt Vermittlungsschicht (englisch Network Layer). Die Transportschicht ist Schicht 4 — die Kombination „Schicht 3, Transport“ ist ein beliebter und teurer Flüchtigkeitsfehler.'
+                },
+                {
+                    ticket: 'TT-048', from: 'Außendienst Druckerei Holm: Tunnel steht, Server tot', topic: 'VPN',
+                    type: 'fill',
+                    q: 'Der Ping auf das VPN-Gateway 10.99.5.1 funktioniert, der Server 172.20.8.100 in der Zentrale nicht. Ergänzen Sie die fehlende Route in der Routing-Tabelle des Clients.',
+                    fields: [
+                        { label: 'Netzwerkziel', opts: ['0.0.0.0/0', '172.20.8.0/22', '192.168.77.0/24', '10.99.5.0/30'], a: 1 },
+                        { label: 'Gateway', opts: ['192.168.77.254', '127.0.0.1', '10.99.5.1', '172.20.8.100'], a: 2 }
+                    ],
+                    hint: 'Der Client kennt nur sein lokales Netz, das /30-Tunnelnetz und die Default-Route ins Internet. Was fehlt, ist der Weg zum Zielnetz.',
+                    ex: 'Es fehlt der Eintrag für das Zentralnetz 172.20.8.0/22 mit dem Tunnelende 10.99.5.1 als Gateway. Ohne ihn greift die Default-Route und die Anfrage geht ins Internet statt in den Tunnel. Dass der Ping ans Gateway selbst klappt, liegt an der vorhandenen /30-Route.'
+                },
+                {
+                    ticket: 'TT-049', from: 'Empfang: „Was ist eigentlich der Unterschied?“', topic: 'Grundlagen',
+                    type: 'single',
+                    q: 'Wie erklären Sie den Unterschied zwischen Datenschutz und Datensicherheit?',
+                    opts: [
+                        'Datenschutz ist die technische Absicherung, Datensicherheit die rechtliche Vorgabe dazu.',
+                        'Datenschutz schützt personenbezogene Daten und damit die Privatsphäre; Datensicherheit schützt alle Daten, unabhängig vom Personenbezug.',
+                        'Datenschutz betrifft Backups, Datensicherheit betrifft Passwörter.',
+                        'Beides meint dasselbe, die Begriffe unterscheiden sich nur nach Bundesland.'
+                    ],
+                    a: 1,
+                    hint: 'Fragen Sie sich: Wen oder was schützt der jeweilige Begriff?',
+                    ex: 'Datenschutz garantiert das Recht auf informationelle Selbstbestimmung und schützt Menschen vor missbräuchlicher Verwendung ihrer Daten. Datensicherheit verfolgt Vertraulichkeit, Integrität und Verfügbarkeit für sämtliche Daten — auch für solche ohne jeden Personenbezug, etwa Maschinenprotokolle.'
+                },
+                {
+                    ticket: 'TT-050', from: 'Azubi im zweiten Lehrjahr fragt nach', topic: 'VPN',
+                    type: 'tf',
+                    q: 'Behauptung: „Bei der PSK-Authentifizierung schicken sich beide Seiten beim Verbindungsaufbau den Schlüssel zu und vergleichen ihn.“',
+                    a: false,
+                    hint: 'Überlegen Sie, was ein Mitleser auf der Leitung mitbekommen würde, wenn das stimmen würde.',
+                    ex: 'Falsch. Der PSK wird niemals übertragen. Beide Seiten berechnen einen Hash beziehungsweise HMAC über Zufallswerte der Gegenstelle und den gemeinsamen Schlüssel und senden nur dieses Ergebnis. Stimmen die Werte überein, ist bewiesen, dass beide denselben Schlüssel kennen — ohne ihn preiszugeben.'
+                },
+                {
+                    ticket: 'TT-051', from: 'Provider-Wartungszugang: Performance-Beschwerde', topic: 'VPN',
+                    type: 'single',
+                    q: 'Für die IPsec-Verbindung wird die MTU auf 1.400 Byte gesenkt. Warum ist das sinnvoll?',
+                    opts: [
+                        'Um Bandbreite und damit Übertragungsvolumen einzusparen.',
+                        'Weil IPsec zusätzliche Header anfügt und das Paket sonst die zulässige Größe überschreitet — es käme zu Fragmentierung oder zu verworfenen Paketen.',
+                        'Weil AES-256 nur Pakete bis 1.400 Byte verschlüsseln kann.',
+                        'Damit der VPN-Client mehr gleichzeitige Verbindungen aufbauen kann.'
+                    ],
+                    a: 1,
+                    hint: 'Rechnen Sie mit: Standard-MTU 1500 Byte, dazu kommt der IPsec-Overhead. Was passiert mit einem zu großen Paket unterwegs?',
+                    ex: 'IPsec kapselt jedes Paket mit zusätzlichen Headern und einem Trailer. Bei einer MTU von 1500 überschreitet das gekapselte Paket die Grenze und muss fragmentiert werden — bei gesetztem DF-Bit wird es sogar verworfen. Beides kostet Durchsatz. Die abgesenkte MTU lässt Platz für den Overhead.'
+                },
+                {
+                    ticket: 'TT-052', from: 'Entwicklung: Passwortrichtlinie im Code', topic: 'Passwörter',
+                    type: 'single',
+                    q: 'Ein Passwort muss drei der vier Bedingungen gross, klein, sonder und ziffer erfüllen. Welche if-Anweisung setzt das korrekt um?',
+                    opts: [
+                        'if (gross && klein && sonder && ziffer)',
+                        'if (gross || klein || sonder || ziffer)',
+                        'if ((gross&&klein&&sonder) || (gross&&klein&&ziffer) || (gross&&sonder&&ziffer) || (klein&&sonder&&ziffer))',
+                        'if (gross && (klein || sonder || ziffer))'
+                    ],
+                    a: 2,
+                    mono: true,
+                    hint: 'Zählen Sie durch, wie viele verschiedene Dreierkombinationen es aus vier Bedingungen gibt.',
+                    ex: 'Aus vier Bedingungen lassen sich genau vier Dreiergruppen bilden. Jede davon wird mit UND verknüpft, die vier Gruppen untereinander mit ODER. Variante A verlangt alle vier, Variante B nur eine einzige, Variante D bevorzugt willkürlich gross.'
+                },
+                {
+                    ticket: 'TT-053', from: 'Einkauf: Rechnung per E-Mail', topic: 'Grundlagen',
+                    type: 'single',
+                    q: 'Ein Lieferant signiert seine Rechnungen digital. Welches Schutzziel wird dadurch neben der Authentizität gestärkt?',
+                    opts: ['Vertraulichkeit', 'Integrität', 'Verfügbarkeit', 'Datenminimierung'],
+                    a: 1,
+                    hint: 'Was fällt bei der Prüfung der Signatur auf, wenn jemand die IBAN geändert hat?',
+                    ex: 'Schon eine kleine Änderung ergibt einen anderen Hashwert, die Signatur passt dann nicht mehr. Lesen kann die Rechnung trotzdem jeder, Vertraulichkeit entsteht dadurch nicht.'
+                },
+                {
+                    ticket: 'TT-054', from: 'Druckerei Holm: Sicherungskonzept', topic: 'Backup',
+                    type: 'single',
+                    q: 'Was geschieht mit dem Archiv-Bit einer Datei, wenn eine differentielle Datensicherung durchgeführt wird?',
+                    opts: ['Es wird gesetzt.', 'Es wird zurückgesetzt.', 'Es bleibt unverändert.', 'Es wird gelöscht und die Datei als schreibgeschützt markiert.'],
+                    a: 2,
+                    hint: 'Warum wird eine differenzielle Sicherung jeden Tag größer? Die Antwort steckt genau in diesem Verhalten.',
+                    ex: 'Die differenzielle Sicherung lässt das Bit stehen. Genau deshalb erfasst sie am nächsten Tag dieselbe Datei erneut und sammelt fortlaufend alles seit dem letzten Vollbackup ein. Die inkrementelle Sicherung und das Vollbackup setzen das Bit dagegen zurück.'
+                },
+                {
+                    ticket: 'TT-055', from: 'Druckerei Holm: Sicherung in den Zweitstandort', topic: 'Backup',
+                    type: 'number',
+                    q: '1.200 GiB sollen über eine 1-Gbit/s-Leitung gesichert werden, von der 80 % nutzbar sind. Wie lange dauert das? Antwort in Stunden, auf eine Nachkommastelle.',
+                    a: 3.6, tol: 0.2, unit: 'Stunden',
+                    hint: 'GiB in Byte mit 1024³, Byte in Bit mit 8, dann durch die nutzbaren 800.000.000 Bit/s teilen.',
+                    ex: '1.200 × 1024³ = 1.288.490.188.800 Byte, mal 8 sind 10.307.921.510.400 Bit. Geteilt durch 800.000.000 Bit/s ergibt das rund 12.885 Sekunden, also etwa 3,6 Stunden.'
+                },
+                {
+                    ticket: 'TT-056', from: 'Notfall Druckerei Holm: Ausfall Mittwoch, 9:00 Uhr', topic: 'Backup',
+                    type: 'multi',
+                    q: 'Gesichert wird jede Nacht ab 22:00 Uhr: Samstag voll auf B1, danach täglich differenziell, Sonntag auf B2, Montag auf B3 und so weiter. Welche Bänder brauchen Sie nach dem Ausfall am Mittwochmorgen? Mehrfachauswahl.',
+                    opts: ['B1 (Samstag, voll)', 'B2 (Sonntag, diff)', 'B3 (Montag, diff)', 'B4 (Dienstag, diff)', 'B5 (Mittwoch, diff)'],
+                    a: [0, 3],
+                    hint: 'Prüfen Sie zuerst, welches Band am Mittwochmorgen überhaupt schon geschrieben war.',
+                    ex: 'B5 wäre erst am Mittwochabend entstanden. Der jüngste Stand ist B4 aus der Nacht von Dienstag auf Mittwoch. Differenziell genügen das Vollbackup B1 und B4. Inkrementell bräuchte man B1 bis B4 vollständig.'
+                },
+                {
+                    ticket: 'TT-057', from: 'Rückfrage Kunde: „Snapshots reichen doch?“', topic: 'Backup',
+                    type: 'single',
+                    q: 'Warum muss trotz regelmäßiger Snapshots zusätzlich ein Backup gefahren werden?',
+                    opts: [
+                        'Weil Snapshots mit der Größe des Datenbestands immer langsamer werden.',
+                        'Weil ein Snapshot auf demselben Speichersystem liegt und bei Hardwaredefekt, Brand oder Ransomware mit verloren geht.',
+                        'Weil Snapshots die Daten unverschlüsselt ablegen und damit den Datenschutz verletzen.',
+                        'Weil Snapshots nur von Datenbanken, nicht von Dateisystemen erstellt werden können.'
+                    ],
+                    a: 1,
+                    hint: 'Wo liegt der Snapshot physisch, und wovon hängt er ab?',
+                    ex: 'Ein Snapshot friert einen Stand ein und verweist dabei auf die Originaldaten auf demselben Speichersystem. Er löst das Konsistenzproblem während der Sicherung und hilft bei Bedienfehlern, schützt aber nicht vor dem Verlust des Speichers selbst. Erst eine Kopie auf einem getrennten Medium ist ein Backup. Nebenbei: Snapshots entstehen gerade unabhängig von der Datenmenge schnell.'
+                },
+                {
+                    ticket: 'TT-058', from: 'Azubi sortiert den Netzwerkschrank', topic: 'OSI',
+                    type: 'single',
+                    q: 'Auf welchen OSI-Schichten arbeiten ein Switch und ein Router?',
+                    opts: [
+                        'Switch auf Schicht 1, Router auf Schicht 2',
+                        'Switch auf Schicht 2 (MAC-Adressen), Router auf Schicht 3 (IP-Adressen)',
+                        'Beide auf Schicht 3, nur mit unterschiedlicher Geschwindigkeit',
+                        'Switch auf Schicht 3, Router auf Schicht 4'
+                    ],
+                    a: 1,
+                    hint: 'Fragen Sie sich, welche Art von Adresse das Gerät auswertet, um weiterzuleiten.',
+                    ex: 'Ein Switch leitet Rahmen anhand von MAC-Adressen innerhalb eines lokalen Netzes weiter — Schicht 2, Sicherungsschicht. Ein Router trifft seine Entscheidung anhand von IP-Adressen und verbindet verschiedene Netze — Schicht 3, Vermittlungsschicht. Auf Schicht 1 sitzen nur Hub, Repeater und Medienkonverter.'
+                },
+                {
+                    ticket: 'TT-059', from: 'Konzeptprüfung: Sicherung der Buchhaltung', topic: 'Backup',
+                    type: 'single',
+                    q: 'Die Buchhaltungsdaten liegen auf dem Server. Jede Nacht gehen Kopien auf ein NAS im Serverraum und auf eine USB-Platte im Büro nebenan. Welche Bedingung der 3-2-1-Regel fehlt noch?',
+                    opts: [
+                        'Es fehlen verschiedene Medien.',
+                        'Es fehlt eine Kopie an einem anderen Standort.',
+                        'Es fehlt die dritte Kopie.',
+                        'Die Regel ist vollständig erfüllt.'
+                    ],
+                    a: 1,
+                    hint: 'Zählen Sie die drei Bedingungen einzeln durch: Anzahl, Medien, Ort.',
+                    ex: 'Drei Kopien auf verschiedenen Geräten sind da, aber alle im selben Gebäude. Brand, Wasser oder Einbruch treffen alle zugleich. Es braucht eine Kopie außer Haus, etwa in der Cloud oder im Bankschließfach.'
+                }
+            ];
+
+            const RANKS = [
+                { min: 0, t: 'Noch in der Einarbeitung', n: 'Gehen Sie die markierten Themen oben noch einmal durch — vor allem die, bei denen die Tickets schiefgingen.' },
+                { min: .5, t: 'Solide Grundlage', n: 'Die Basis sitzt. Die Details bei IPsec und den Backup-Ketten sind erfahrungsgemäß das, was in der Prüfung die Punkte macht.' },
+                { min: .7, t: 'Prüfungsreif', n: 'Das würde in der Abschlussprüfung gut aussehen. Die verbliebenen Lücken lassen sich gezielt schließen.' },
+                { min: .85, t: 'Second-Level-Verstärkung', n: 'Sehr sicher. Sie könnten die Tickets vermutlich auch erklären, statt sie nur zu lösen — das ist die beste Vorbereitung.' },
+                { min: 1, t: 'Schicht ohne einen Kratzer', n: 'Alle neunzehn Tickets gelöst. Genau so soll das aussehen.' }
+            ];
+
+            const qs = { i: 0, score: 0, hintUsed: false, answered: false, sel: null, multi: [], order: [], fill: {}, byTopic: {} };
+
+            function renderQuestion() {
+                const q = QUESTIONS[qs.i];
+                qs.answered = false; qs.sel = null; qs.multi = []; qs.order = []; qs.fill = {};
+                $('#q-ticket').textContent = q.ticket;
+                $('#q-from').textContent = q.from;
+                $('#q-score').textContent = qs.score + ' / ' + QUESTIONS.length + ' gelöst';
+                $('#q-prog').style.width = (qs.i / QUESTIONS.length * 100) + '%';
+                $('#q-text').textContent = q.q;
+                $('#q-meta').textContent = 'Thema: ' + q.topic + '  ·  Ticket ' + (qs.i + 1) + ' von ' + QUESTIONS.length;
+                $('#q-feedback').className = 'feedback';
+                $('#q-hint').className = 'hintbox';
+                $('#q-hint').innerHTML = '<b>Kollegin:</b> ' + q.hint;
+                $('#q-next').disabled = true;
+                $('#q-submit').disabled = false;
+                $('#q-hintbtn').disabled = qs.hintUsed;
+                $('#q-hintbtn').textContent = qs.hintUsed ? 'Tipp bereits verbraucht' : 'Kollegin fragen (1×)';
+                const A = $('#q-answers'); A.innerHTML = ''; A.className = 'answers';
+
+                if (q.type === 'single') {
+                    if (q.layout === 'packet') A.classList.add('packetrow');
+                    q.opts.forEach((o, i) => {
+                        const b = document.createElement('button'); b.className = 'ans'; b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+                        b.innerHTML = (q.layout === 'packet' ? '' : '<span class="mark">' + 'ABCD'[i] + '</span>') +
+                            '<span' + (q.mono ? ' style="font-family:var(--mono);font-size:13.5px"' : '') + '>' +
+                            o.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>';
+                        b.onclick = () => { if (qs.answered) return; qs.sel = i; $$('.ans', A).forEach(x => x.setAttribute('aria-pressed', String(x === b))); };
+                        A.appendChild(b);
+                    });
+                }
+                else if (q.type === 'multi') {
+                    q.opts.forEach((o, i) => {
+                        const b = document.createElement('button'); b.className = 'ans'; b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+                        b.innerHTML = '<span class="mark">☐</span><span>' + o + '</span>';
+                        b.onclick = () => {
+                            if (qs.answered) return;
+                            const on = b.getAttribute('aria-pressed') !== 'true';
+                            b.setAttribute('aria-pressed', String(on));
+                            $('.mark', b).textContent = on ? '☑' : '☐';
+                            qs.multi = on ? qs.multi.concat(i) : qs.multi.filter(x => x !== i);
+                        };
+                        A.appendChild(b);
+                    });
+                }
+                else if (q.type === 'tf') {
+                    [['Stimmt', true], ['Stimmt nicht', false]].forEach(([lbl, val], i) => {
+                        const b = document.createElement('button'); b.className = 'ans'; b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+                        b.innerHTML = '<span class="mark">' + (val ? '✓' : '✕') + '</span><span>' + lbl + '</span>';
+                        b.onclick = () => { if (qs.answered) return; qs.sel = val; $$('.ans', A).forEach(x => x.setAttribute('aria-pressed', String(x === b))); };
+                        A.appendChild(b);
+                    });
+                }
+                else if (q.type === 'number') {
+                    const w = document.createElement('div'); w.style.maxWidth = '260px';
+                    w.innerHTML = '<label class="ctl-label" for="q-num">Ihre Antwort in ' + q.unit + '</label><input type="number" step="0.1" id="q-num" placeholder="z. B. 1,5">';
+                    A.appendChild(w);
+                }
+                else if (q.type === 'order') {
+                    const strip = document.createElement('div'); strip.className = 'orderstrip'; strip.id = 'q-strip';
+                    const pool = document.createElement('div'); pool.style.display = 'flex'; pool.style.flexWrap = 'wrap'; pool.style.gap = '6px';
+                    A.appendChild(strip); A.appendChild(pool);
+                    q.items.slice().sort(() => Math.random() - .5).forEach(it => {
+                        const c = document.createElement('button'); c.className = 'chip'; c.type = 'button'; c.textContent = it;
+                        c.onclick = () => {
+                            if (qs.answered) return;
+                            if (c.parentNode === pool) { strip.appendChild(c); qs.order.push(it); }
+                            else { pool.appendChild(c); qs.order = qs.order.filter(x => x !== it); }
+                        };
+                        pool.appendChild(c);
+                    });
+                }
+                else if (q.type === 'fill') {
+                    const row = document.createElement('div'); row.className = 'fillrow';
+                    q.fields.forEach((f, fi) => {
+                        const d = document.createElement('div');
+                        d.innerHTML = '<label class="ctl-label" for="fill' + fi + '">' + f.label + '</label><select id="fill' + fi + '"><option value="-1">— bitte wählen —</option>' +
+                            f.opts.map((o, oi) => '<option value="' + oi + '">' + o + '</option>').join('') + '</select>';
+                        row.appendChild(d);
+                    });
+                    A.appendChild(row);
+                }
+            }
+
+            function evaluate() {
+                const q = QUESTIONS[qs.i];
+                const A = $('#q-answers');
+                let correct = false, incomplete = false;
+
+                if (q.type === 'single') {
+                    if (qs.sel === null) incomplete = true;
+                    else {
+                        correct = qs.sel === q.a;
+                        $$('.ans', A).forEach((b, i) => {
+                            b.disabled = true;
+                            if (i === q.a) b.classList.add('right');
+                            else if (i === qs.sel) b.classList.add('wrong');
+                        });
+                    }
+                }
+                else if (q.type === 'tf') {
+                    if (qs.sel === null) incomplete = true;
+                    else {
+                        correct = qs.sel === q.a;
+                        $$('.ans', A).forEach((b, i) => {
+                            b.disabled = true;
+                            const val = i === 0;
+                            if (val === q.a) b.classList.add('right');
+                            else if (val === qs.sel) b.classList.add('wrong');
+                        });
+                    }
+                }
+                else if (q.type === 'multi') {
+                    if (!qs.multi.length) incomplete = true;
+                    else {
+                        const want = q.a.slice().sort().join(',');
+                        correct = qs.multi.slice().sort().join(',') === want;
+                        $$('.ans', A).forEach((b, i) => {
+                            b.disabled = true;
+                            if (q.a.includes(i)) b.classList.add('right');
+                            else if (qs.multi.includes(i)) b.classList.add('wrong');
+                        });
+                    }
+                }
+                else if (q.type === 'number') {
+                    const v = parseFloat(($('#q-num').value || '').replace(',', '.'));
+                    if (isNaN(v)) incomplete = true;
+                    else { correct = Math.abs(v - q.a) <= q.tol; $('#q-num').disabled = true; }
+                }
+                else if (q.type === 'order') {
+                    if (qs.order.length !== q.items.length) incomplete = true;
+                    else {
+                        correct = qs.order.join('|') === q.items.join('|');
+                        $$('#q-strip .chip').forEach((c, i) => { c.classList.add(c.textContent === q.items[i] ? 'right' : 'wrong'); });
+                        $$('.chip', A).forEach(c => c.disabled = true);
+                    }
+                }
+                else if (q.type === 'fill') {
+                    let all = true, allRight = true;
+                    q.fields.forEach((f, fi) => {
+                        const s = $('#fill' + fi); const v = +s.value;
+                        if (v < 0) all = false;
+                        else {
+                            if (v !== f.a) allRight = false; s.disabled = true;
+                            s.style.borderColor = v === f.a ? 'var(--ok)' : 'var(--bad)';
+                            s.style.background = v === f.a ? 'var(--ok-bg)' : 'var(--bad-bg)';
+                        }
+                    });
+                    if (!all) incomplete = true; else correct = allRight;
+                }
+
+                if (incomplete) {
+                    const f = $('#q-feedback'); f.className = 'feedback bad show';
+                    f.innerHTML = '<b>Noch unvollständig.</b> Bitte geben Sie eine vollständige Antwort ab, bevor Sie das Ticket schließen.';
+                    return;
+                }
+
+                qs.answered = true;
+                $('#q-submit').disabled = true;
+                $('#q-next').disabled = false;
+                if (!qs.byTopic[q.topic]) qs.byTopic[q.topic] = { ok: 0, n: 0 };
+                qs.byTopic[q.topic].n++;
+                if (correct) { qs.score++; qs.byTopic[q.topic].ok++; }
+                $('#q-score').textContent = qs.score + ' / ' + QUESTIONS.length + ' gelöst';
+
+                const f = $('#q-feedback');
+                f.className = 'feedback ' + (correct ? 'good' : 'bad') + ' show';
+                f.innerHTML = '<b>' + (correct ? 'Ticket gelöst.' : 'Ticket eskaliert.') + '</b>' + q.ex;
+                $('#q-next').textContent = (qs.i === QUESTIONS.length - 1) ? 'Schicht auswerten' : 'Nächstes Ticket';
+            }
+
+            $('#q-submit').addEventListener('click', evaluate);
+            $('#q-hintbtn').addEventListener('click', () => {
+                if (qs.hintUsed) return;
+                qs.hintUsed = true;
+                $('#q-hint').classList.add('show');
+                $('#q-hintbtn').disabled = true;
+                $('#q-hintbtn').textContent = 'Tipp bereits verbraucht';
+            });
+            $('#q-next').addEventListener('click', () => {
+                if (qs.i === QUESTIONS.length - 1) { showResult(); return; }
+                qs.i++; renderQuestion();
+                $('#q-head').scrollIntoView({ block: 'start' });
+            });
+
+            function showResult() {
+                $('#q-body').style.display = 'none';
+                $('.quiz-foot').style.display = 'none';
+                $('#q-head').style.display = 'none';
+                $('#q-prog').style.width = '100%';
+                const pct = qs.score / QUESTIONS.length;
+                $('#r-pct').textContent = Math.round(pct * 100) + ' %';
+                let rank = RANKS[0];
+                RANKS.forEach(r => { if (pct >= r.min) rank = r; });
+                $('#r-rank').textContent = rank.t;
+                $('#r-note').textContent = rank.n + (qs.hintUsed ? ' Den Tipp haben Sie einmal genutzt — in der Prüfung sitzen Sie allein da.' : ' Ganz ohne Tipp: stark.');
+                $('#r-breakdown').innerHTML = Object.keys(qs.byTopic).map(t => {
+                    const b = qs.byTopic[t];
+                    return '<div class="brow"><span>' + t + '</span><b>' + b.ok + ' / ' + b.n + '</b></div>';
+                }).join('');
+                $('#q-result').classList.add('show');
+            }
+            $('#q-restart').addEventListener('click', () => {
+                qs.i = 0; qs.score = 0; qs.hintUsed = false; qs.byTopic = {};
+                $('#q-result').classList.remove('show');
+                $('#q-body').style.display = ''; $('.quiz-foot').style.display = ''; $('#q-head').style.display = '';
+                renderQuestion();
+                $('#q-head').scrollIntoView({ block: 'start' });
+            });
+            renderQuestion();
+
+            /* ============ Navigation aktiv markieren ============ */
+            const links = $$('nav a');
+            const obs = new IntersectionObserver(entries => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id));
+                    }
+                });
+            }, { rootMargin: '-30% 0px -60% 0px' });
+            $$('section[id]').forEach(s => obs.observe(s));
+
+        })();
+    </script>
+</body>
+
+</html>

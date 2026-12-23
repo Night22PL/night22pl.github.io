@@ -21,7 +21,7 @@ Dieser Fork führt die [bib Lernmaterialien von Crafxi](https://github.com/Crafx
 
 ## Credits
 
-Aufbau, Idee und die Seiten in `block2/` und `block3/` stammen von Angelo ([Crafxi](https://github.com/Crafxi)). In `TGA.html` wurden einige Rechenbeispiele ersetzt. Seine Props gehen an die **pbbf[a/s]25C** und **pbbf[S/V]25B** raus, für die Mitgestaltung dieses Projektes.
+Aufbau, Idee und die Seiten in `block2/` und `block3/` stammen von Angelo ([Crafxi](https://github.com/Crafxi)). In `TGA.html`, `BNW.html` und `RWC_1.html` wurden Aufgaben aus alten Abschlussprüfungen durch eigene ersetzt. Seine Props gehen an die **pbbf[a/s]25C** und **pbbf[S/V]25B** raus, für die Mitgestaltung dieses Projektes.
 
 ## Disclaimer
 

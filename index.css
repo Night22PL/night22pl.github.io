@@ -202,3 +202,10 @@ details li {
     margin: 8px 0;
     line-height: 1.5;
 }
+
+.selten {
+    display: inline-block;
+    margin-left: 4px;
+    color: #6b6b6b;
+    font-size: 0.875rem;
+}
