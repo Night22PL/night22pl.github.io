@@ -63,20 +63,36 @@ const AP1 = (() => {
     }
     const kurz = n => String(n).replace('.', ',');
     function zeichne(id) {
-        const r = $(`[data-ex="${id}"] > .punkte`);
-        if (r) r.innerHTML = id in stand ? `${kurz(stand[id])}/${aufgaben[id].p}<small>Punkte</small>` : `<small>${aufgaben[id].p} Punkte</small>`;
+        const p = aufgaben[id].p, r = $(`[data-ex="${id}"] .punkte`);
+        if (r) {
+            r.innerHTML = id in stand ? `<b>${kurz(stand[id])}</b> von ${p} P.` : `${p} P.`;
+            r.closest('.auf').classList.toggle('voll', stand[id] >= p);
+        }
         const ges = Object.values(aufgaben).reduce((s, a) => s + a.p, 0);
         const hat = Object.keys(aufgaben).reduce((s, k) => s + (stand[k] || 0), 0);
         speicher.set('summe:' + seite, [hat, ges]);
-        const st = $('.stand'); if (st) st.textContent = `${kurz(hat)} / ${ges} P.`;
+        const st = $('.stand'); if (st) st.textContent = `${kurz(hat)} von ${ges} P.`;
+        $$('.inhalt a').forEach(a => {
+            const ids = $$('[data-ex]', document.getElementById(a.hash.slice(1))).map(x => x.dataset.ex);
+            if (!ids.length) return;
+            const n = ids.filter(k => k in stand).length;
+            $('span', a).textContent = `${n}/${ids.length}`;
+            a.classList.toggle('fertig', n === ids.length);
+        });
     }
+    /* Eine Aufgabe ist eine Zeile, die sich auf Klick öffnet */
     function rahmen(box, a, titel) {
-        box.classList.add('auf');
-        box.replaceChildren(el('div', { class: 'punkte' }));
+        box.classList.add('auf', 'ueb');
         const k = el('div', { class: 'kasten' });
-        k.append(el('div', { class: 'kopfz' }, el('b', { html: a.titel || titel }), a.kam ? el('span', {}, 'So ähnlich: ' + a.kam) : null));
+        const z = el('button', { class: 'zeile', type: 'button' },
+            el('span', { class: 'tt', html: a.titel || titel }),
+            a.kam ? el('span', { class: 'kd' }, 'So ähnlich: ' + a.kam) : null,
+            el('span', { class: 'punkte' }));
+        const zeig = auf => { box.classList.toggle('offen', auf); k.hidden = !auf; z.setAttribute('aria-expanded', auf); };
+        z.addEventListener('click', () => zeig(k.hidden));
+        box.replaceChildren(z, k);
+        zeig(box.classList.contains('offen'));
         if (a.q && a.type !== 'rechnen') k.append(el('div', { html: a.q }));
-        box.append(k);
         return k;
     }
     const knopf = (t, f, leer) => el('button', { class: 'kn' + (leer ? ' leer' : ''), type: 'button', onclick: f }, t);
@@ -109,16 +125,23 @@ const AP1 = (() => {
             const neu = () => {
                 const g = a.gen(Z);
                 const f = felder(g.f);
-                const weg = el('div', { class: 'loes', hidden: true }, el('h4', {}, 'Rechenweg'), el('ol', { class: 'weg', html: g.w.map(x => `<li>${x}</li>`).join('') }));
+                const n = g.w.length, ol = el('ol', { class: 'weg' }), weg = el('div', { class: 'loes', hidden: true }, el('h4', {}, 'Rechenweg'), ol);
+                const m = el('p', { class: 'meldung', 'aria-live': 'polite' }), text = () => { if (i >= n && !fertig) { fertig = true; f.pruefe(); } s.textContent = i < n ? (i ? `Nächster Schritt (${i} von ${n})` : 'Ersten Schritt zeigen') : 'Rechenweg schließen'; alle.hidden = !i || i >= n; weg.hidden = !i; };
+                let i = 0, fertig = false;
+                const s = knopf('', () => { if (i < n) ol.append(el('li', { class: 'neu', html: g.w[i++] })); else { i = 0; ol.replaceChildren(); } text(); }, true);
+                const alle = knopf('Alle Schritte', () => { while (i < n) ol.append(el('li', { html: g.w[i++] })); text(); }, true);
                 in_.replaceChildren(el('div', { html: g.q }), f.el, el('div', { class: 'knoepfe' },
-                    knopf('Prüfen', () => punkte(id, a.p * f.pruefe() / g.f.length)),
-                    knopf('Rechenweg zeigen', () => { weg.hidden = !weg.hidden; }, true),
-                    knopf('Neue Zahlen', neu, true)), weg);
+                    knopf('Prüfen', () => {
+                        const ok = f.pruefe(!fertig), v = g.f.length;
+                        if (!fertig) punkte(id, a.p * ok / v);
+                        m.textContent = ok === v ? 'Alles richtig.' : fertig ? 'Die Lösung ist schon aufgedeckt. Mit neuen Zahlen sammelst du Punkte.' : `${ok} von ${v} richtig. Rechne die übrigen noch einmal oder lass dir den Rechenweg Schritt für Schritt zeigen.`;
+                    }), s, alle, knopf('Neue Zahlen', neu, true)), m, weg);
+                text();
             };
             neu();
         },
         wahl(box, id, a) {
-            const k = rahmen(box, a, 'Kurz geprüft');
+            const k = rahmen(box, a, `Kurz geprüft: ${a.f.length} Fragen`);
             let ok = 0, n = 0;
             a.f.forEach(f => {
                 const d = el('div', { class: 'fr' }, el('p', { html: f.q }));
@@ -186,14 +209,15 @@ const AP1 = (() => {
             box.append(d); return { f, i, d };
         });
         return {
-            el: box, z, pruefe() {
+            /* still: nur richtig oder falsch markieren, ohne die Lösung zu verraten */
+            el: box, z, pruefe(still) {
                 let ok = 0;
                 z.forEach(({ f, i, d }) => {
                     const r = stimmt(f, i.value);
                     if (r) ok++;
-                    i.classList.toggle('richtig', r); i.classList.toggle('falsch', !r);
+                    i.classList.toggle('richtig', r); i.classList.toggle('falsch', !r && !(still && !i.value.trim()));
                     $('.soll', d)?.remove();
-                    if (!r) d.append(el('div', { class: 'soll' }, 'Richtig: ' + soll(f)));
+                    if (!r && !still) d.append(el('div', { class: 'soll' }, 'Richtig: ' + soll(f)));
                 });
                 return ok;
             }
@@ -208,14 +232,21 @@ const AP1 = (() => {
 
     /* ---------- Seitenaufbau ---------- */
     function leiste(titel, links) {
-        const nav = el('nav', { 'aria-label': 'Abschnitte' }, ...links.map(([i, t]) => el('a', { href: '#' + i }, t)));
-        const b = el('header', { class: 'leiste' }, el('a', { class: 'heim', href: '../index.html' }, 'AP1'), nav, el('span', { class: 'stand', title: 'Deine Punkte auf dieser Seite' }),
-            el('button', { class: 'modus', type: 'button', onclick: () => modus(true) }, 'Hell/Dunkel'));
-        document.body.prepend(b);
+        const nav = links.length ? el('nav', { class: 'inhalt', id: 'inhalt', 'aria-label': 'Abschnitte' }, ...links.map(([i, t]) => el('a', { href: '#' + i }, el('b', {}, t), el('span')))) : null;
+        const zu = () => { document.body.classList.remove('menue'); $('.oeffner')?.setAttribute('aria-expanded', false); };
+        document.body.prepend(el('header', { class: 'leiste' }, el('a', { class: 'heim', href: '../index.html' }, 'AP1'),
+            el('span', { class: 'seite' }, titel.split(' | ')[0]),
+            nav ? el('button', { class: 'oeffner', type: 'button', 'aria-controls': 'inhalt', 'aria-expanded': 'false', onclick: e => e.currentTarget.setAttribute('aria-expanded', document.body.classList.toggle('menue')) }, 'Abschnitte') : null,
+            el('span', { class: 'stand', title: 'Deine Punkte auf dieser Seite' }),
+            el('button', { class: 'modus', type: 'button', onclick: () => modus(true) }, 'Hell/Dunkel')));
+        const b = $('.bogen'), w = el('div', { class: 'seitenraster' + (nav ? '' : ' ohne') });
+        b.before(w); if (nav) w.append(nav); w.append(b);
+        if (!nav) return;
         const as = $$('a', nav);
+        as.forEach(a => a.addEventListener('click', zu));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') zu(); });
         const io = new IntersectionObserver(es => es.forEach(e => {
-            if (!e.isIntersecting) return;
-            as.forEach(a => { const da = a.hash === '#' + e.target.id; a.classList.toggle('da', da); if (da) nav.scrollLeft = a.offsetLeft - nav.offsetLeft - 60; });
+            if (e.isIntersecting) as.forEach(a => { const da = a.hash === '#' + e.target.id; a.classList.toggle('da', da); if (da) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
         }), { rootMargin: '-15% 0px -75% 0px' });
         links.forEach(([i]) => io.observe(document.getElementById(i)));
     }
@@ -225,17 +256,34 @@ const AP1 = (() => {
         if (wechsel) { const dunkel = r.hasAttribute('data-dunkel') || (!r.hasAttribute('data-hell') && matchMedia('(prefers-color-scheme: dark)').matches); m = dunkel ? 'hell' : 'dunkel'; speicher.set('modus', m); }
         r.toggleAttribute('data-hell', m === 'hell'); r.toggleAttribute('data-dunkel', m === 'dunkel');
     }
+    /* Überschrift vor jeder Gruppe von Aufgaben und Schalter für die Übungsansicht */
+    function gruppen() {
+        let da = false;
+        $$('[data-ex]').forEach(x => {
+            if (x.previousElementSibling?.hasAttribute('data-ex')) return;
+            let n = 0, p = 0;
+            for (let y = x; y?.hasAttribute('data-ex'); y = y.nextElementSibling) { n++; p += aufgaben[y.dataset.ex].p; }
+            x.before(el('p', { class: 'ueben' }, el('b', {}, 'Jetzt üben'), ` ${n} ${n === 1 ? 'Aufgabe' : 'Aufgaben'}, ${kurz(p)} Punkte`)); da = true;
+        });
+        const nav = $('.inhalt');
+        if (da && nav) nav.append(el('button', { class: 'nur', type: 'button', 'aria-pressed': 'false', onclick: e => {
+            const an = document.body.classList.toggle('nuraufgaben'); e.currentTarget.setAttribute('aria-pressed', an);
+            e.currentTarget.textContent = an ? 'Erklärungen wieder zeigen' : 'Nur Aufgaben zeigen'; scrollTo(0, 0);
+        } }, 'Nur Aufgaben zeigen'));
+    }
     function start({ id, ex = {} }) {
         seite = id; aufgaben = ex; stand = speicher.get('stand:' + id, {});
         modus(false);
         const b = $('.bogen');
-        b.prepend(el('div', { class: 'randwort' }, 'Korrekturrand'));
         leiste(document.title, $$('section[data-nav]').map(s => [s.id, s.dataset.nav]));
-        $$('[data-ex]').forEach(x => { const a = ex[x.dataset.ex]; if (!a) { console.error('Aufgabe fehlt', x.dataset.ex); return; } typ[a.type](x, x.dataset.ex, a); zeichne(x.dataset.ex); });
+        $$('[data-ex]').forEach(x => { const a = ex[x.dataset.ex]; if (!a) { console.error('Aufgabe fehlt', x.dataset.ex); return; } typ[a.type](x, x.dataset.ex, a); });
+        gruppen();
+        Object.keys(ex).forEach(zeichne);
         const i = SEITEN.findIndex(s => s[0] === id), v = SEITEN[i - 1], n = SEITEN[i + 1];
         b.append(el('div', { class: 'weiter' },
             el('a', { class: 'kn leer', href: v ? v[0] + '.html' : '../index.html' }, 'Zurück: ' + (v ? v[1] : 'Übersicht')),
             el('a', { class: 'kn', href: n ? n[0] + '.html' : '../index.html' }, 'Weiter: ' + (n ? n[1] : 'Übersicht'))));
+        if (location.hash) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
         document.body.append(el('p', { class: 'fuss' }, 'Inoffizielles, mit KI erstelltes Lernmaterial. Alle Aufgaben sind selbst geschrieben, keine Originalaufgaben der IHK. Gleiche Wichtiges mit Unterricht und Fachbuch ab.'));
     }
     return { SEITEN, TERMIN, speicher, $, $$, el, fmt, eur, r2, auf, zahl, Z, felder, soll, stimmt, knopf, start, kurz, leiste, modus };

@@ -1,8 +1,8 @@
-/* Gemeinsames Design der AP1-Lernseiten: ein Prüfungsbogen mit Korrekturrand.
+/* Gemeinsames Design der AP1-Lernseiten: links der Inhalt mit Fortschritt, rechts eine ruhige Lesespalte.
+   Weiß = erklären, blauer Grund = ausprobieren, Zeilen mit Rahmen = Aufgaben.
    Blau = dein Stift (alles, was du bedienen kannst), Rot = Korrektur, Lachs = Textmarker. */
 :root {
     color-scheme: light;
-    --tisch: #e4eaee;
     --blatt: #ffffff;
     --feld: #f5f8fa;
     --karo: #dfe8ef;
@@ -17,14 +17,12 @@
     --ok: #17714a;
     --ok-hell: #dff2e8;
     --rot-hell: #fbe4e4;
-    --rand: 118px;
 }
 
 @media (prefers-color-scheme: dark) {
     :root:not([data-hell]) {
         color-scheme: dark;
-        --tisch: #10171e;
-        --blatt: #18222c;
+            --blatt: #18222c;
         --feld: #1f2b36;
         --karo: #243240;
         --tinte: #e6edf3;
@@ -43,7 +41,6 @@
 
 :root[data-dunkel] {
     color-scheme: dark;
-    --tisch: #10171e;
     --blatt: #18222c;
     --feld: #1f2b36;
     --karo: #243240;
@@ -71,7 +68,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 74px }
 
 body {
     margin: 0;
-    background: var(--tisch);
+    background: var(--blatt);
     color: var(--tinte);
     font: 400 1.0625rem/1.62 "DM Sans", system-ui, sans-serif;
 }
@@ -79,13 +76,13 @@ body {
 ::selection { background: var(--marker) }
 
 h1, h2, h3 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; line-height: 1.15; text-wrap: balance }
-h1 { font-size: clamp(2.3rem, 5.4vw, 3.9rem); margin: 0 0 18px }
-h2 { font-size: clamp(1.7rem, 3.2vw, 2.25rem); margin: 0 0 10px }
-h3 { font-size: 1.32rem; margin: 30px 0 8px }
+h1 { font-size: clamp(2.1rem, 4.4vw, 2.9rem); margin: 0 0 16px }
+h2 { font-size: clamp(1.6rem, 3vw, 2rem); margin: 0 0 12px }
+h3 { font: 700 1.14rem/1.3 "DM Sans", system-ui, sans-serif; margin: 34px 0 8px }
 h4 { font-size: 1.02rem; font-weight: 700; margin: 0 0 6px }
-p { margin: 0 0 14px; max-width: 72ch }
+p { margin: 0 0 16px; max-width: 70ch }
 ul, ol { margin: 0 0 16px; padding-left: 1.3em; max-width: 72ch }
-li { margin: 3px 0 }
+li { margin: 6px 0 }
 a { color: var(--stift); text-underline-offset: 3px }
 mark { background: var(--marker); color: inherit; padding: 0 .18em; border-radius: 2px }
 code, pre, .mono { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; font-size: .92em }
@@ -97,105 +94,118 @@ pre code { background: none; border: 0; padding: 0; overflow-wrap: normal }
 /* ---------- Kopfleiste ---------- */
 .leiste {
     position: sticky; top: 0; z-index: 20;
-    display: flex; align-items: center; gap: 14px;
-    height: 56px; padding: 0 clamp(12px, 3vw, 28px);
-    background: var(--blatt); border-bottom: 1px solid var(--linie);
+    display: flex; align-items: center; gap: 16px;
+    height: 56px; padding: 0 clamp(16px, 3vw, 32px);
+    background: var(--blatt); border-bottom: 1px solid var(--karo);
 }
-.leiste .heim { font-family: "DM Serif Display", serif; font-size: 1.15rem; color: var(--tinte); text-decoration: none; white-space: nowrap }
-.leiste nav { display: flex; gap: 2px; overflow-x: auto; flex: 1; scrollbar-width: none; align-self: stretch }
-.leiste nav::-webkit-scrollbar { display: none }
-.leiste nav a {
-    display: flex; align-items: center; padding: 0 11px; white-space: nowrap;
-    color: var(--grau); text-decoration: none; font-size: .93rem; border-bottom: 3px solid transparent; border-top: 3px solid transparent;
-}
-.leiste nav a:hover { color: var(--tinte) }
-.leiste nav a.da { color: var(--tinte); font-weight: 600; border-bottom-color: var(--stift) }
-.stand { font: 400 1.12rem "Kalam", cursive; color: var(--rot); white-space: nowrap }
-.modus { border: 1px solid var(--linie); background: none; color: var(--grau); border-radius: 6px; padding: 5px 9px; font: inherit; font-size: .84rem; cursor: pointer; white-space: nowrap }
+.leiste .heim { font: 400 1.2rem "DM Serif Display", serif; color: var(--tinte); text-decoration: none }
+.leiste .heim:hover { color: var(--stift) }
+.leiste .seite { flex: 1; min-width: 0; color: var(--grau); font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.stand { font-size: .95rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap }
+.modus, .oeffner { border: 1px solid var(--linie); background: none; color: var(--tinte); border-radius: 6px; padding: 5px 10px; font: inherit; font-size: .86rem; cursor: pointer; white-space: nowrap }
+.modus:hover, .oeffner:hover { background: var(--feld) }
+.oeffner { display: none }
 
-/* ---------- Bogen ---------- */
-.bogen {
-    position: relative;
-    max-width: 1120px; margin: 26px auto 60px; background: var(--blatt);
-    border: 1px solid var(--linie);
-    padding: 0 var(--rand) 60px clamp(20px, 5vw, 64px);
-}
-.bogen::after {
-    content: ""; position: absolute; top: 0; bottom: 0; right: calc(var(--rand) - 22px); border-right: 1px solid var(--linie); pointer-events: none;
-}
-.randwort { position: absolute; top: 14px; right: 14px; font-size: .74rem; color: var(--grau) }
-.kopf { padding: 56px 0 26px }
-.kopf p { font-size: 1.16rem; line-height: 1.55; max-width: 58ch }
-.kam { color: var(--grau); font-size: .95rem !important }
-section { padding: 40px 0 6px; border-top: 1px solid var(--linie); margin-top: 34px }
-.kopf + section { margin-top: 0 }
+/* ---------- Raster: Inhalt links, Lesespalte rechts ---------- */
+.seitenraster { display: grid; grid-template-columns: 232px minmax(0, 860px); gap: clamp(32px, 5vw, 72px); justify-content: center; padding: 0 clamp(16px, 3vw, 32px) }
+.seitenraster.ohne { grid-template-columns: minmax(0, 860px) }
+.inhalt { position: sticky; top: 56px; align-self: start; max-height: calc(100vh - 56px); overflow-y: auto; padding: 44px 0 32px; font-size: .95rem; line-height: 1.35 }
+.inhalt a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 12px; border-radius: 6px; color: var(--grau); text-decoration: none }
+.inhalt a b { font-weight: 400 }
+.inhalt a span { font-size: .84rem; font-variant-numeric: tabular-nums; color: var(--grau) }
+.inhalt a:hover { background: var(--feld); color: var(--tinte) }
+.inhalt a.da { background: var(--stift-hell); color: var(--tinte) }
+.inhalt a.da b { font-weight: 600 }
+.inhalt a.fertig span { color: var(--ok); font-weight: 700 }
+.inhalt .nur { margin: 18px 0 0 12px; border: 0; background: none; padding: 0; color: var(--stift); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left }
+
+.bogen { min-width: 0; padding-bottom: 40px }
+.kopf { padding: 44px 0 0 }
+.kopf p { font-size: 1.14rem; line-height: 1.6; max-width: 60ch }
+.kam { color: var(--grau); font-size: .95rem !important; line-height: 1.55 !important }
+section { padding-top: 64px }
 
 /* ---------- Merkkasten, Tabellen, Raster ---------- */
-.merk { background: var(--feld); border-left: 5px solid var(--marker); padding: 13px 18px; margin: 18px 0; max-width: 76ch }
+.merk { background: color-mix(in srgb, var(--marker) 34%, var(--blatt)); border-radius: 8px; padding: 14px 18px; margin: 20px 0; max-width: 76ch }
 .merk p:last-child, .merk ul:last-child { margin-bottom: 0 }
-.falle { border-left-color: var(--rot) }
-.tab { overflow-x: auto; margin: 16px 0 20px }
-table { border-collapse: collapse; width: 100%; font-size: .96rem; line-height: 1.45 }
-th, td { text-align: left; vertical-align: top; padding: 9px 12px; border: 1px solid var(--linie) }
-thead th { background: var(--feld); font-weight: 600 }
+.falle { background: var(--rot-hell) }
+.tab { overflow-x: auto; margin: 18px 0 24px }
+table { border-collapse: collapse; width: 100%; font-size: .97rem; line-height: 1.5 }
+th, td { text-align: left; vertical-align: top; padding: 10px 20px 10px 0; border-bottom: 1px solid var(--karo) }
+th { font-weight: 600 }
+thead th { border-bottom: 1.5px solid var(--tinte); vertical-align: bottom }
+tr:last-child > td, tbody tr:last-child > th { border-bottom-color: var(--linie) }
 td.z, th.z { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap }
-.zwei { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 6px 34px }
-.formel { font-family: "JetBrains Mono", monospace; background: var(--stift-hell); padding: 10px 14px; margin: 0 0 14px; overflow-x: auto; font-size: .95rem }
+td:last-child, th:last-child { padding-right: 0 }
+.zwei { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 0 40px }
+.zwei h3 { margin-top: 18px }
+.formel { font-family: "JetBrains Mono", monospace; background: var(--feld); border-radius: 8px; padding: 13px 16px; margin: 0 0 16px; overflow-x: auto; font-size: .95rem }
 
-/* ---------- Aufgaben mit Korrekturrand ---------- */
-.auf { position: relative; margin: 26px 0 }
-.auf > .punkte {
-    position: absolute; top: 14px; right: calc(-1 * var(--rand) + 2px); width: calc(var(--rand) - 32px); text-align: center;
-    font: 400 1.5rem/1 "Kalam", cursive; color: var(--rot);
-}
-.auf > .punkte small { display: block; font: 400 .76rem/1.3 "DM Sans", sans-serif; color: var(--grau); margin-top: 5px }
-.auf > .kasten { border: 1.5px solid var(--tinte); padding: 18px clamp(14px, 2.6vw, 26px) 20px }
-.auf .kopfz { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; margin-bottom: 8px }
-.auf .kopfz b { font-size: 1.06rem }
-.auf .kopfz span { color: var(--grau); font-size: .9rem; white-space: nowrap }
-.karo {
-    background-color: var(--blatt);
-    background-image: linear-gradient(var(--karo) 1px, transparent 1px), linear-gradient(90deg, var(--karo) 1px, transparent 1px);
-    background-size: 18px 18px;
-}
+/* ---------- Aufgaben ---------- */
+.ueben { margin: 34px 0 10px; color: var(--grau); font-size: .95rem }
+.ueben b { color: var(--tinte); font-size: 1.05rem; margin-right: 6px }
+h2 + .ueben { margin-top: 0 }
+.auf { position: relative; margin: 10px 0; border: 1px solid var(--linie); border-radius: 8px; background: var(--blatt) }
+.auf.offen { border-color: var(--stift) }
+.zeile { display: flex; align-items: baseline; gap: 6px 18px; width: 100%; padding: 14px 18px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: 8px }
+.zeile:hover { background: var(--feld) }
+.zeile .tt { flex: 1; font-weight: 600 }
+.zeile .kd { color: var(--grau); font-size: .88rem; white-space: nowrap }
+.punkte { color: var(--grau); font-size: .92rem; font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 68px; text-align: right }
+.punkte b { font: 400 1.2rem/1 "Kalam", cursive; color: var(--rot) }
+.voll .punkte, .voll .punkte b { color: var(--ok) }
+.kasten { padding: 16px 18px 20px }
+.ueb > .kasten { padding-top: 4px }
+/* Übungsprüfung: Aufgaben ohne Klappzeile */
+.auf > .punkte { position: absolute; top: 16px; right: 18px }
+.auf > .punkte small { display: block; font: 400 .88rem/1.4 "DM Sans", sans-serif; color: var(--grau) }
+.auf > .punkte + .kasten { padding-right: 104px }
 textarea, input[type=text], select {
-    font: inherit; color: var(--tinte); background: var(--blatt); border: 1px solid var(--grau); border-radius: 3px; padding: 8px 10px; max-width: 100%;
+    font: inherit; color: var(--tinte); background: var(--blatt); border: 1px solid var(--grau); border-radius: 6px; padding: 8px 11px; max-width: 100%;
 }
 textarea { display: block; width: 100%; min-height: 108px; resize: vertical; line-height: 1.55 }
-.felder { display: grid; gap: 10px; margin: 14px 0 }
+.felder { display: grid; gap: 10px; margin: 16px 0 }
 .fz { display: grid; grid-template-columns: minmax(0, 1fr) 190px 62px; gap: 10px; align-items: center }
-.fz.text { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) }
-.fz.text input { font-family: "JetBrains Mono", monospace; font-size: .95rem }
+.fz.text { grid-template-columns: minmax(0, 1fr) 262px }
+.fz.text input { font-family: "JetBrains Mono", monospace; font-size: .92rem; text-align: left }
 .fz input { width: 100%; text-align: right; font-variant-numeric: tabular-nums }
-.fz .soll { grid-column: 1 / -1; font-size: .93rem; color: var(--rot) }
+.fz .soll { grid-column: 1 / -1; font-size: .95rem; color: var(--rot) }
 .richtig { border-color: var(--ok) !important; background: var(--ok-hell) !important }
 .falsch { border-color: var(--rot) !important; background: var(--rot-hell) !important }
-.knoepfe { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; margin-top: 14px }
-.kn { font: inherit; font-weight: 600; font-size: .97rem; border-radius: 6px; border: 1.5px solid var(--stift); padding: 8px 15px; cursor: pointer; background: var(--stift); color: var(--auf-stift); text-decoration: none; display: inline-block }
-.kn.leer { background: transparent; color: var(--stift) }
+.knoepfe { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; margin-top: 16px }
+.kn { font: inherit; font-weight: 600; font-size: .96rem; border-radius: 6px; border: 1.5px solid var(--stift); padding: 8px 15px; cursor: pointer; background: var(--stift); color: var(--auf-stift); text-decoration: none; display: inline-block }
+.kn[hidden] { display: none }
+.kn.leer { background: transparent; color: var(--stift); border-color: var(--linie) }
 .kn:hover { filter: brightness(1.08) }
-.kn.leer:hover { background: var(--stift-hell) }
-.kn[aria-pressed=true] { background: var(--stift); color: var(--auf-stift) }
+.kn.leer:hover { background: var(--stift-hell); border-color: var(--stift) }
+.kn[aria-pressed=true] { background: var(--stift); color: var(--auf-stift); border-color: var(--stift) }
 .kn:disabled { opacity: .45; cursor: default }
-.loes { border-top: 1px dashed var(--grau); margin-top: 18px; padding-top: 14px }
+.loes { background: var(--feld); border-radius: 8px; margin-top: 18px; padding: 16px 18px }
+.loes > :last-child { margin-bottom: 0 }
 .loes ul.krit { list-style: none; padding: 0; max-width: none }
-.krit label { display: grid; grid-template-columns: 22px 1fr auto; gap: 9px; padding: 6px 0; cursor: pointer; align-items: start }
+.krit label { display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; padding: 7px 0; cursor: pointer; align-items: start }
 .krit input { margin: 5px 0 0; width: 17px; height: 17px; accent-color: var(--rot) }
 .krit em { font: 400 1.05rem "Kalam", cursive; color: var(--rot); white-space: nowrap }
-.weg { margin: 0; padding-left: 1.3em }
-.weg li { margin: 6px 0 }
+.meldung { margin: 12px 0 0; color: var(--grau); font-size: .97rem }
+.meldung:empty { display: none }
+.weg { margin: 0; padding-left: 1.5em }
+.weg li { margin: 9px 0 }
+.weg li::marker { font-weight: 700; color: var(--stift) }
+.weg li.neu { animation: schritt .5s ease-out }
+@keyframes schritt { from { background: var(--marker) } }
 
 /* Auswahlfragen */
-.fr { padding: 16px 0; border-top: 1px solid var(--linie) }
-.fr:first-child { border-top: 0; padding-top: 4px }
+.fr { padding: 20px 0 6px }
+.fr + .fr { border-top: 1px solid var(--karo); margin-top: 14px }
+.fr:first-child { padding-top: 4px }
 .fr > p { font-weight: 600; margin-bottom: 9px }
-.op { display: block; width: 100%; text-align: left; font: inherit; color: inherit; background: var(--blatt); border: 1px solid var(--linie); border-radius: 4px; padding: 9px 13px; margin: 6px 0; cursor: pointer }
+.op { display: block; width: 100%; text-align: left; font: inherit; color: inherit; background: var(--blatt); border: 1px solid var(--linie); border-radius: 6px; padding: 9px 13px; margin: 7px 0; cursor: pointer }
 .op:hover:not(:disabled) { border-color: var(--stift); background: var(--stift-hell) }
 .op:disabled { cursor: default; color: inherit }
-.warum { font-size: .97rem; margin: 9px 0 0; padding-left: 13px; border-left: 3px solid var(--marker) }
+.warum { font-size: .97rem; margin: 10px 0 0; padding: 9px 13px; background: var(--feld); border-radius: 6px }
 
 /* Zuordnen und Sortieren */
-.zu { display: grid; grid-template-columns: minmax(0, 1fr) minmax(170px, 250px); gap: 8px 16px; align-items: center; padding: 9px 0; border-top: 1px solid var(--linie) }
+.zu { display: grid; grid-template-columns: minmax(0, 1fr) minmax(170px, 250px); gap: 8px 16px; align-items: center; padding: 10px 0; border-top: 1px solid var(--karo) }
 .zu:first-child { border-top: 0 }
 .zu select { width: 100% }
 .zu .warum { grid-column: 1 / -1; margin: 0 }
@@ -205,49 +215,61 @@ textarea { display: block; width: 100%; min-height: 108px; resize: vertical; lin
 .reihe i { font: 400 1.25rem/1 "Kalam", cursive; color: var(--stift); text-align: center }
 
 /* ---------- Labore ---------- */
-.labor { border: 1.5px solid var(--stift); padding: 20px clamp(14px, 2.6vw, 26px) 22px; margin: 24px 0 }
+.labor { --stift-hell: color-mix(in srgb, var(--stift) 24%, var(--blatt)); background: color-mix(in srgb, var(--stift) 7%, var(--blatt)); border-radius: 10px; padding: 22px clamp(14px, 2.6vw, 26px) 24px; margin: 28px 0 }
 .labor > h3:first-child { margin-top: 0 }
+.labor .kn.leer { background: var(--blatt) }
+.labor .kn.leer:hover { background: var(--stift-hell) }
+.labor .kn[aria-pressed=true] { background: var(--stift) }
+.labor table { --karo: var(--linie) }
 .regler { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: end; margin: 12px 0 16px }
 .regler label { display: grid; gap: 4px; font-size: .93rem; color: var(--grau) }
 .regler input[type=range] { width: 210px; accent-color: var(--stift) }
 .regler output { color: var(--tinte); font-weight: 600 }
-.werte { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); margin: 14px 0; padding: 0 1px 1px 0 }
-.werte > div { border: 1px solid var(--linie); margin: 0 -1px -1px 0; padding: 10px 13px }
-.werte span { display: block; font-size: .86rem; color: var(--grau) }
+.werte { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 24px; margin: 18px 0 0 }
+.werte span { display: block; font-size: .88rem; color: var(--grau) }
 .werte b { font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere }
 .gut { color: var(--ok) } .schlecht { color: var(--rot) }
 
 /* ---------- Spickzettel ---------- */
-.spick { columns: 2; column-gap: 34px; font-size: .96rem }
-.spick > div { break-inside: avoid; padding: 0 0 16px }
-.spick h3 { margin: 0 0 4px; font-size: 1.1rem }
+.spick { columns: 2; column-gap: 40px; font-size: .96rem }
+.spick > div { break-inside: avoid; padding: 0 0 18px }
+.spick h3 { margin: 0 0 3px; font-size: 1.02rem }
 .spick p, .spick ul { margin-bottom: 6px }
 
-.weiter { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--linie) }
+.weiter { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-top: 64px }
 .fuss { text-align: center; color: var(--grau); font-size: .88rem; padding: 0 20px 40px; margin: 0 auto; max-width: 70ch }
 
-@media (max-width: 860px) {
-    :root { --rand: 20px }
-    .bogen { padding: 0 18px 44px; margin: 0; border: 0 }
-    .bogen::after, .randwort { display: none }
-    .kopf { padding-top: 34px }
-    .auf > .punkte { position: static; width: auto; text-align: left; display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; min-height: 0 }
-    .auf > .punkte small { margin: 0 }
+/* Übungsansicht: nur Überschriften und Aufgaben */
+.nuraufgaben .kopf > p, .nuraufgaben section > :not(h2, .auf, .ueben), .nuraufgaben section:not(:has(.auf)) { display: none }
+.nuraufgaben section { padding-top: 40px }
+
+@media (max-width: 1000px) {
+    .seitenraster { grid-template-columns: minmax(0, 860px) }
+    .oeffner { display: block }
+    .inhalt { display: none; position: fixed; z-index: 19; top: 56px; left: 0; right: 0; background: var(--blatt); border-bottom: 1px solid var(--linie); padding: 12px clamp(8px, 2vw, 24px) 20px; box-shadow: 0 14px 24px #0002 }
+    .menue .inhalt { display: block }
+    .inhalt a { padding: 11px 12px }
+}
+@media (max-width: 640px) {
     .leiste { gap: 10px }
-    .auf .kopfz { flex-wrap: wrap; gap: 0 14px }
-    .auf .kopfz span { white-space: normal }
+    .leiste .modus { display: none }
+    .kopf { padding-top: 30px }
+    section { padding-top: 52px }
+    .zeile { flex-wrap: wrap }
+    .zeile .tt { flex-basis: calc(100% - 90px) }
+    .zeile .kd { order: 3; flex-basis: 100%; white-space: normal }
+    .auf > .punkte { position: static; text-align: left; padding: 12px 18px 0 }
+    .auf > .punkte + .kasten { padding: 8px 18px 20px }
     .fz, .fz.text { grid-template-columns: 1fr 44px }
     .fz.text input { grid-column: 1 / -1 }
     .fz > label { grid-column: 1 / -1 }
     .zu { grid-template-columns: 1fr }
     .spick { columns: 1 }
 }
-@media (max-width: 520px) { .leiste .modus { display: none } }
 
 @media print {
     body { background: #fff; font-size: 10pt }
-    .leiste, .kopf, section:not(.spickseite), .weiter, .fuss, .knoepfe, .randwort { display: none !important }
-    .bogen { border: 0; margin: 0; padding: 0; max-width: none }
-    .bogen::after { display: none }
-    section { border: 0; margin: 0; padding: 0 }
+    .leiste, .inhalt, .kopf, section:not(.spickseite), .weiter, .fuss, .knoepfe { display: none !important }
+    .seitenraster { display: block; padding: 0 }
+    section { padding: 0 }
 }

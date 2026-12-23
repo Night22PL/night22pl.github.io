@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
     <title>AP1-Lernseiten</title>
-    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="./ap1/ap1.css">
+    <link rel="stylesheet" href="./index.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -17,50 +18,46 @@
 
 <body>
     <main>
-        <h1>Lernmaterialien für die AP1</h1>
-        <p>Lernseiten für „Einrichten eines IT-gestützten Arbeitsplatzes“, den ersten Teil der Abschlussprüfung in den
-            IT-Berufen. Die Themen sind danach gewichtet, was in den zehn AP1-Prüfungen von Herbst 2021 bis Frühjahr 2026
-            wirklich Punkte gebracht hat.<br><br>Dies ist ein Fork der <a
-                href="https://github.com/Crafxi/bib_lernmaterial" target="_blank">bib-Lernmaterialien von Angelo
-                (Crafxi)</a>. Die Seiten sind mit KI erstellt und können Fehler enthalten. Alle AP1-Aufgaben sind selbst
-            geschrieben, Originalaufgaben der IHK stehen hier nicht.</p>
-        <p class="countdown" id="countdown"></p>
-        <p>Neu hier? Starte mit dem <a href="./ap1/plan.html">Prüfungsradar und Lernplan</a>.</p>
-        <div class="table-scroll">
+        <header class="start">
+            <h1>Lernmaterialien für die AP1</h1>
+            <p class="countdown" id="countdown"></p>
+            <div class="knoepfe">
+                <a class="kn" id="weiter" href="./ap1/wirtschaft.html">Anfangen mit Beschaffung und Wirtschaft</a>
+                <a class="kn leer" href="./ap1/plan.html">Lernplan ansehen</a>
+                <a class="kn leer" href="./ap1/simulation.html">Übungsprüfung schreiben</a>
+            </div>
+            <p class="kam" id="grund"></p>
+        </header>
+        <h2>Themen</h2>
+        <p>Sortiert nach den Punkten, die sie in den zehn AP1-Prüfungen von Herbst 2021 bis Frühjahr 2026 gebracht haben.</p>
+        <div class="tab">
             <table>
                 <thead>
                     <tr>
                         <th>Thema</th>
                         <th class="num">Punkte von 1.000</th>
-                        <th class="num">Dein Stand</th>
+                        <th class="fort">Dein Fortschritt</th>
                     </tr>
                 </thead>
                 <tbody id="themen">
-                    <tr><td><a href="./ap1/wirtschaft.html">Beschaffung und Wirtschaft</a></td><td class="num">172</td><td class="num"></td></tr>
-                    <tr><td><a href="./ap1/sicherheit.html">IT-Sicherheit und Datenschutz</a></td><td class="num">151</td><td class="num"></td></tr>
-                    <tr><td><a href="./ap1/arbeitsplatz.html">Arbeitsplatz, Software und Kommunikation</a></td><td class="num">121</td><td class="num"></td></tr>
-                    <tr><td><a href="./ap1/ki.html">KI im Detail</a></td><td class="num">davon 24</td><td class="num"></td></tr>
-                    <tr><td><a href="./ap1/netzwerk.html">Netzwerk</a></td><td class="num">121</td><td class="num"></td></tr>
-                    <tr><td><a href="./ap1/programmierung.html">Programmieren und UML</a></td><td class="num">95</td><td class="num"></td></tr>
-                    <tr><td><a href="./ap1/projekt.html">Projektmanagement</a></td><td class="num">94</td><td class="num"></td></tr>
-                    <tr><td><a href="./ap1/hardware.html">Hardware und Energie</a></td><td class="num">91</td><td class="num"></td></tr>
-                    <tr><td><a href="./ap1/rechnen.html">IT-Rechnen</a></td><td class="num">50</td><td class="num"></td></tr>
-                    <tr><td><a href="./ap1/datenbanken.html">Datenbanken und ERM</a></td><td class="num">43</td><td class="num"></td></tr>
+                    <tr><td><a href="./ap1/wirtschaft.html">Beschaffung und Wirtschaft</a></td><td class="num">172</td><td class="fort"><span class="balken"><i></i></span><span class="wert"></span></td></tr>
+                    <tr><td><a href="./ap1/sicherheit.html">IT-Sicherheit und Datenschutz</a></td><td class="num">151</td><td class="fort"><span class="balken"><i></i></span><span class="wert"></span></td></tr>
+                    <tr><td><a href="./ap1/arbeitsplatz.html">Arbeitsplatz, Software und Kommunikation</a></td><td class="num">121</td><td class="fort"><span class="balken"><i></i></span><span class="wert"></span></td></tr>
+                    <tr><td><a href="./ap1/ki.html">KI im Detail</a></td><td class="num">davon 24</td><td class="fort"><span class="balken"><i></i></span><span class="wert"></span></td></tr>
+                    <tr><td><a href="./ap1/netzwerk.html">Netzwerk</a></td><td class="num">121</td><td class="fort"><span class="balken"><i></i></span><span class="wert"></span></td></tr>
+                    <tr><td><a href="./ap1/programmierung.html">Programmieren und UML</a></td><td class="num">95</td><td class="fort"><span class="balken"><i></i></span><span class="wert"></span></td></tr>
+                    <tr><td><a href="./ap1/projekt.html">Projektmanagement</a></td><td class="num">94</td><td class="fort"><span class="balken"><i></i></span><span class="wert"></span></td></tr>
+                    <tr><td><a href="./ap1/hardware.html">Hardware und Energie</a></td><td class="num">91</td><td class="fort"><span class="balken"><i></i></span><span class="wert"></span></td></tr>
+                    <tr><td><a href="./ap1/rechnen.html">IT-Rechnen</a></td><td class="num">50</td><td class="fort"><span class="balken"><i></i></span><span class="wert"></span></td></tr>
+                    <tr><td><a href="./ap1/datenbanken.html">Datenbanken und ERM</a></td><td class="num">43</td><td class="fort"><span class="balken"><i></i></span><span class="wert"></span></td></tr>
                 </tbody>
             </table>
         </div>
-        <details open>
-            <summary>
-                Prüfungssimulation
-            </summary>
-            <ul>
-                <li><a href="./ap1/simulation.html">Zwei Übungsprüfungen | 90 Minuten, 100 Punkte, mit Lösungen und
-                        Note</a></li>
-            </ul>
-        </details>
+        <h2>Zum Vertiefen</h2>
+        <p>Lernseiten von Crafxi. Die Hinweise zeigen, was in der AP1 selten vorkommt.</p>
         <details>
             <summary>
-                Zum Vertiefen: Lernseiten von Crafxi aus Block 2
+                Block 2
             </summary>
             <ul>
                 <li><a href="./block2/TGA.html">TGA | Strom, Hardware, Homeoffice, Green IT</a></li>
@@ -72,7 +69,7 @@
         </details>
         <details>
             <summary>
-                Zum Vertiefen: Lernseiten von Crafxi aus Block 3
+                Block 3
             </summary>
             <ul>
                 <li><a href="./block3/ITH.html">ITH | MAC, IPs, Subnetting, ARP</a></li>
@@ -85,6 +82,9 @@
                 <li><a href="./block3/DBK.html">DBK | SQL</a> <span class="selten">seit 2025 kein AP1-Stoff mehr, erst in der AP2</span></li>
             </ul>
         </details>
+        <h2>Über dieses Projekt</h2>
+        <p>Lernseiten für „Einrichten eines IT-gestützten Arbeitsplatzes“, den ersten Teil der Abschlussprüfung in den IT-Berufen. Dies ist ein Fork der <a href="https://github.com/Crafxi/bib_lernmaterial" target="_blank">bib-Lernmaterialien von Angelo (Crafxi)</a>. Die Seiten sind mit KI erstellt und können Fehler enthalten. Alle AP1-Aufgaben sind selbst geschrieben, Originalaufgaben der IHK stehen hier nicht.</p>
+        <p class="kam">Dein Fortschritt wird nur in diesem Browser gespeichert.</p>
     </main>
 </body>
 
@@ -96,13 +96,24 @@
 <script src="./ap1/ap1.js"></script>
 <script>
     (() => {
+        AP1.modus(false);
         const t = new Date(AP1.TERMIN + 'T08:00:00'), r = Math.ceil((t - new Date()) / 864e5);
         const d = t.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
-        document.getElementById('countdown').textContent = r > 0 ? `Noch ${r} ${r === 1 ? 'Tag' : 'Tage'} bis zur AP1 am ${d}` : `Die AP1 war am ${d}`;
+        document.getElementById('countdown').textContent = r > 0 ? `Noch ${r} ${r === 1 ? 'Tag' : 'Tage'} bis zur Prüfung am ${d}` : `Die AP1 war am ${d}`;
+        /* Vorschlag: das Thema, bei dem noch die meisten Prüfungspunkte offen sind */
+        let best = null, angefangen = false;
         document.querySelectorAll('#themen tr').forEach(z => {
-            const s = AP1.speicher.get('summe:' + z.querySelector('a').getAttribute('href').match(/(\w+)\.html/)[1], null);
-            z.lastElementChild.textContent = s ? `${AP1.kurz(s[0])} von ${s[1]}` : 'noch offen';
+            const a = z.querySelector('a'), s = AP1.speicher.get('summe:' + a.getAttribute('href').match(/(\w+)\.html/)[1], null);
+            const anteil = s && s[1] ? s[0] / s[1] : 0, offen = Number(z.children[1].textContent.replace(/\D/g, '')) * (1 - anteil);
+            if (anteil) angefangen = true;
+            z.querySelector('i').style.width = anteil * 100 + '%';
+            z.querySelector('.wert').textContent = anteil ? Math.round(anteil * 100) + ' %' : 'offen';
+            if (!best || offen > best.offen) best = { offen, a };
         });
+        const w = document.getElementById('weiter');
+        w.href = best.a.getAttribute('href');
+        w.textContent = (angefangen ? 'Weiter mit ' : 'Anfangen mit ') + best.a.textContent;
+        document.getElementById('grund').textContent = 'Vorschlag, weil dort noch die meisten Prüfungspunkte für dich offen sind.';
     })();
 </script>
 
