@@ -1,32 +1,24 @@
-# Simple workflow for deploying static content to GitHub Pages
+# Veröffentlicht die Seite auf GitHub Pages, nach jedem Upload in "main" oder von Hand über "Run workflow".
 name: Deploy static content to Pages
 
 on:
-  # Runs on pushes targeting the default branch
   push:
     branches: ["main"]
-
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+# Immer nur eine Veröffentlichung gleichzeitig, eine laufende wird nicht abgebrochen
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
 jobs:
-  # Single deploy job since we're just deploying
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  # 1. Seite packen
+  packen:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -36,8 +28,27 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
           path: '.'
+
+  # 2. Paket veröffentlichen. Eigener Job mit Pause, weil GitHub ein frisches Paket manchmal erst
+  #    nach ein paar Sekunden findet (Fehler: No artifacts named "github-pages" were found).
+  deploy:
+    needs: packen
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.versuch1.outputs.page_url || steps.versuch2.outputs.page_url }}
+    steps:
+      - name: Kurz warten
+        run: sleep 15
       - name: Deploy to GitHub Pages
-        id: deployment
+        id: versuch1
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - name: Vor dem zweiten Versuch warten
+        if: steps.versuch1.outcome == 'failure'
+        run: sleep 45
+      - name: Zweiter Versuch
+        id: versuch2
+        if: steps.versuch1.outcome == 'failure'
         uses: actions/deploy-pages@v5
