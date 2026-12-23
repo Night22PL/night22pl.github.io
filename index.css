@@ -10,9 +10,10 @@ main > h2 { margin: 60px 0 8px }
 #themen td { vertical-align: middle; padding-top: 12px; padding-bottom: 12px }
 #themen a { font-weight: 600; text-decoration: none; color: var(--tinte) }
 #themen a:hover { color: var(--stift); text-decoration: underline }
-th.fort, td.fort { width: 340px; padding-left: 28px }
+th.fort, td.fort { width: 290px; padding-left: 28px }
 td.fort { white-space: nowrap }
-.nullen { border: 0; background: none; padding: 4px 0; margin-left: 4px; color: var(--stift); font: inherit; font-size: .92rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer }
+.nullen { width: 34px; height: 34px; margin: -8px 0; border: 0; border-radius: 6px; background: none; padding: 0; color: var(--grau); font: inherit; font-size: 1.35rem; line-height: 1; vertical-align: middle; cursor: pointer }
+.nullen:hover { background: var(--rot-hell); color: var(--rot) }
 .nullen[hidden] { display: none }
 .balken { display: inline-block; vertical-align: middle; width: 140px; height: 8px; border-radius: 4px; background: var(--karo); overflow: hidden }
 .balken i { display: block; height: 100%; width: 0; background: var(--ok) }
@@ -27,6 +28,15 @@ td.fort { white-space: nowrap }
 .verbinden label { flex-basis: 100%; font-weight: 600 }
 .verbinden input { width: 230px; font-family: "JetBrains Mono", ui-monospace, Consolas, monospace }
 #abgleich > .kam { margin: 18px 0 0 }
+
+dialog { width: min(440px, calc(100vw - 32px)); border: 1px solid var(--linie); border-radius: 12px; padding: 24px; background: var(--blatt); color: var(--tinte) }
+dialog::backdrop { background: rgb(0 0 0 / .5) }
+dialog h2 { font-size: 1.5rem }
+.haken { display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: start; cursor: pointer }
+.haken[hidden] { display: none }
+.haken input { width: 18px; height: 18px; margin: 4px 0 0; accent-color: var(--rot) }
+dialog .knoepfe { justify-content: flex-end; margin-top: 22px }
+.kn.rot { background: var(--rot); border-color: var(--rot) }
 
 details { border: 1px solid var(--linie); border-radius: 8px; margin: 10px 0 }
 summary { padding: 14px 18px; font-weight: 600; cursor: pointer; border-radius: 8px }
@@ -45,6 +55,6 @@ footer img { width: 1em; height: 1em; vertical-align: middle; filter: invert(.5)
     .tab th, .tab td { padding-right: 10px }
     .tab th.fort, .tab td.fort { width: 84px; padding: 12px 0 12px 8px }
     .balken { width: 76px }
-    .wert { display: block; padding: 3px 0 0; width: auto }
-    .nullen { margin: 0; font-size: .84rem }
+    .wert { padding: 0; width: 42px }
+    .balken { display: block; margin-bottom: 3px }
 }

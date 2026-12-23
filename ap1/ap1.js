@@ -24,7 +24,13 @@ const AP1 = (() => {
     const speicher = {
         get(k, d) { try { const v = localStorage.getItem('ap1:' + k); if (v !== null) return JSON.parse(v); } catch (e) { } return k in mem ? mem[k] : d; },
         set(k, v) { mem[k] = v; try { localStorage.setItem('ap1:' + k, JSON.stringify(v)); } catch (e) { } abgleich.spaeter(k); },
-        weg(k) { delete mem[k]; try { localStorage.removeItem('ap1:' + k); } catch (e) { } }
+        weg(k) { delete mem[k]; try { localStorage.removeItem('ap1:' + k); } catch (e) { } },
+        /* gesamten Lernfortschritt löschen, Einstellungen bleiben */
+        leeren() {
+            const k = new Set(Object.keys(mem));
+            try { Object.keys(localStorage).forEach(x => x.startsWith('ap1:') && k.add(x.slice(4))); } catch (e) { }
+            k.forEach(x => /^(stand:|summe:|text:|sim|plan$)/.test(x) && speicher.weg(x));
+        }
     };
     /* Abgleich zwischen Geräten über einen Lerncode, ohne Konto. Jeder Wert liegt einzeln in der Datenbank.
        "basis" ist der Stand beim letzten Abgleich: So ist zu erkennen, welches Gerät etwas geändert hat. */
