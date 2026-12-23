@@ -17,12 +17,127 @@ const AP1 = (() => {
     ];
     /* Termin der schriftlichen AP1, Frühjahr 2027. Hier ändern, falls du später schreibst. */
     const TERMIN = '2027-02-24';
+    /* Adresse der Firebase Realtime Database für den Abgleich zwischen Geräten. Leer = Abgleich aus. */
+    const ABGLEICH_URL = 'https://ap1-lernen-default-rtdb.europe-west1.firebasedatabase.app';
 
     const mem = {};
     const speicher = {
         get(k, d) { try { const v = localStorage.getItem('ap1:' + k); if (v !== null) return JSON.parse(v); } catch (e) { } return k in mem ? mem[k] : d; },
-        set(k, v) { mem[k] = v; try { localStorage.setItem('ap1:' + k, JSON.stringify(v)); } catch (e) { } }
+        set(k, v) { mem[k] = v; try { localStorage.setItem('ap1:' + k, JSON.stringify(v)); } catch (e) { } abgleich.spaeter(k); },
+        weg(k) { delete mem[k]; try { localStorage.removeItem('ap1:' + k); } catch (e) { } }
     };
+    /* Abgleich zwischen Geräten über einen Lerncode, ohne Konto. Jeder Wert liegt einzeln in der Datenbank.
+       "basis" ist der Stand beim letzten Abgleich: So ist zu erkennen, welches Gerät etwas geändert hat. */
+    const abgleich = (() => {
+        const RAUS = ['code', 'basis', 'modus', 'nachricht'], ZEICHEN = 'abcdefghjkmnpqrstuvwxyz23456789';
+        const url = c => `${abgleich.url.replace(/\/+$/, '')}/stand/${c}.json`;
+        let uhr = null, laeuft = null, intern = false;
+        /* Speicher in einzelne Werte zerlegen und zurück */
+        function flach() {
+            const o = {};
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                if (!k.startsWith('ap1:') || RAUS.includes(k.slice(4))) continue;
+                const n = k.slice(4), v = speicher.get(n);
+                if (n.startsWith('summe:')) o['ges:' + n.slice(6)] = v[1];
+                else if (n === 'plan' || n.startsWith('stand:')) for (const [x, y] of Object.entries(v)) o[n + '|' + x] = y;
+                else if (typeof v === 'number' || (typeof v === 'string' && v.length < 9000)) o[n] = v;
+            }
+            return o;
+        }
+        function zurueck(m) {
+            const obj = {}, ges = {};
+            for (const [k, v] of Object.entries(m)) {
+                const [n, x] = k.split('|');
+                if (x !== undefined) (obj[n] ??= {})[x] = v;
+                else if (k.startsWith('ges:')) ges[k.slice(4)] = v;
+                else if (/^(text:|sim)/.test(k)) speicher.set(k, v);
+            }
+            for (const [n, v] of Object.entries(obj)) speicher.set(n, v);
+            for (const [s, g] of Object.entries(ges)) speicher.set('summe:' + s, [Object.values(obj['stand:' + s] || {}).reduce((a, b) => a + b, 0), g]);
+        }
+        function einer(l, r, b) {
+            if (l === r || r === undefined) return l;
+            if (l === undefined || l === b) return r;
+            if (r === b) return l;
+            if (typeof l === 'number') return Math.max(l, r);
+            if (typeof l === 'boolean') return l || r;
+            return String(l).length >= String(r).length ? l : r;
+        }
+        async function hol(c, o) {
+            const a = await fetch(url(c), { cache: 'no-store', ...o });
+            if (!a.ok) throw new Error('Antwort ' + a.status);
+            return a.json();
+        }
+        const schick = (c, d, o) => hol(c, { method: 'PATCH', body: JSON.stringify(d), ...o });
+        async function lauf() {
+            const c = abgleich.code; if (!c) return;
+            const r = await hol(c);
+            if (c !== abgleich.code) return;
+            if (!r?.seit) { /* auf einem anderen Gerät gelöscht: Reste entfernen und nicht neu hochladen */
+                if (r) await hol(c, { method: 'DELETE' });
+                abgleich.trennen(); speicher.set('nachricht', 'Die Online-Daten zu deinem Lerncode wurden gelöscht. Dein Fortschritt auf diesem Gerät ist noch da.'); return;
+            }
+            const l = flach(), b = speicher.get('basis', {}), m = {}, neu = {}; let hier = false;
+            for (const k of new Set([...Object.keys(l), ...Object.keys(r)])) {
+                m[k] = einer(l[k], r[k], b[k]);
+                if (m[k] !== r[k]) neu[k] = m[k];
+                if (m[k] !== l[k] && k !== 'seit') hier = true;
+            }
+            if (hier) { intern = true; try { zurueck(m); } finally { intern = false; } }
+            if (Object.keys(neu).length) await schick(c, neu);
+            if (c === abgleich.code) speicher.set('basis', m);
+            abgleich.fehler = ''; abgleich.zuletzt = new Date();
+            if (hier) { intern = true; try { uebernimm(); } finally { intern = false; } }
+        }
+        /* Offene Seite auf den neuen Stand bringen */
+        function uebernimm() {
+            if (seite) {
+                stand = speicher.get('stand:' + seite, {});
+                Object.keys(aufgaben).forEach(k => {
+                    zeichne(k);
+                    const t = $(`[data-ex="${k}"] textarea`);
+                    if (t && t !== document.activeElement) t.value = speicher.get('text:' + seite + k, '');
+                });
+            }
+        }
+        const melde = () => window.dispatchEvent(new Event('ap1:abgleich'));
+        return {
+            url: ABGLEICH_URL, fehler: '', zuletzt: null,
+            get code() { return speicher.get('code', null); },
+            jetzt() {
+                clearTimeout(uhr); uhr = null;
+                if (!abgleich.url || !abgleich.code) return Promise.resolve();
+                return laeuft ??= lauf().catch(() => { abgleich.fehler = 'Gerade keine Verbindung. Dein Fortschritt ist auf diesem Gerät gespeichert und wird später abgeglichen.'; }).finally(() => { laeuft = null; melde(); });
+            },
+            spaeter(k) { if (!RAUS.includes(k) && !intern && abgleich.url && abgleich.code) { clearTimeout(uhr); uhr = setTimeout(abgleich.jetzt, 2000); } },
+            /* Beim Verlassen der Seite nur schnell die eigenen Änderungen abschicken */
+            schluss() {
+                if (!uhr || !abgleich.code) return;
+                clearTimeout(uhr); uhr = null;
+                const l = flach(), b = speicher.get('basis', {}), n = {};
+                for (const k in l) if (l[k] !== b[k]) n[k] = l[k];
+                if (Object.keys(n).length) schick(abgleich.code, n, { keepalive: true }).catch(() => { });
+            },
+            async neu() {
+                let c;
+                do c = [...crypto.getRandomValues(new Uint32Array(6))].map(x => ZEICHEN[x % ZEICHEN.length]).join(''); while (await hol(c)); /* schon vergeben? dann neu */
+                await schick(c, { seit: Date.now() });
+                speicher.weg('basis'); speicher.weg('nachricht'); speicher.set('code', c);
+                await abgleich.jetzt();
+            },
+            async verbinden(text) {
+                const c = String(text).toLowerCase().replace(/[^a-z0-9]/g, '');
+                if (c.length !== 6) throw new Error('Ein Lerncode hat 6 Zeichen.');
+                if (!(await hol(c))?.seit) throw new Error('Zu diesem Code ist nichts gespeichert. Prüf ihn auf Tippfehler.');
+                speicher.weg('basis'); speicher.weg('nachricht'); speicher.set('code', c);
+                await abgleich.jetzt();
+            },
+            trennen() { clearTimeout(uhr); uhr = null; speicher.weg('code'); speicher.weg('basis'); melde(); },
+            async loeschen() { await hol(abgleich.code, { method: 'DELETE' }); abgleich.trennen(); },
+            schoen: c => c.match(/.{3}/g).join('-')
+        };
+    })();
     const $ = (s, r = document) => r.querySelector(s);
     const $$ = (s, r = document) => [...r.querySelectorAll(s)];
     function el(tag, attr = {}, ...kinder) {
@@ -286,5 +401,11 @@ const AP1 = (() => {
         if (location.hash) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
         document.body.append(el('p', { class: 'fuss' }, 'Inoffizielles, mit KI erstelltes Lernmaterial. Alle Aufgaben sind selbst geschrieben, keine Originalaufgaben der IHK. Gleiche Wichtiges mit Unterricht und Fachbuch ab.'));
     }
-    return { SEITEN, TERMIN, speicher, $, $$, el, fmt, eur, r2, auf, zahl, Z, felder, soll, stimmt, knopf, start, kurz, leiste, modus };
+    if (abgleich.url) {
+        abgleich.jetzt();
+        document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' ? abgleich.schluss() : abgleich.jetzt());
+        addEventListener('pagehide', abgleich.schluss);
+        addEventListener('online', abgleich.jetzt);
+    }
+    return { SEITEN, TERMIN, abgleich, speicher, $, $$, el, fmt, eur, r2, auf, zahl, Z, felder, soll, stimmt, knopf, start, kurz, leiste, modus };
 })();

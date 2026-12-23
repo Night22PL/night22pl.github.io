@@ -88,6 +88,7 @@ const W=[[8,`${L('sicherheit','IT-Sicherheit')}: Seite durcharbeiten, offene Auf
 const jetzt=new Date(),fertig=speicher.get('plan',{});
 $('#lp').innerHTML=`<div class="tab"><table><thead><tr><th>Erledigt</th><th>Woche ab</th><th>Das steht an</th></tr></thead>${W.map(([w,t])=>{const s=new Date(mo);s.setDate(mo.getDate()-7*w);const e=new Date(s);e.setDate(s.getDate()+7);const da=jetzt>=s&&jetzt<e;return`<tr${da?' style="background:var(--stift-hell)"':''}><td><input type="checkbox" data-w="${w}" aria-label="Woche ab ${D(s)} erledigt" style="width:18px;height:18px;accent-color:var(--rot)"${fertig[w]?' checked':''}></td><td style="white-space:nowrap">${D(s)}${da?'<br><b>diese Woche</b>':''}</td><td>${t}</td></tr>`}).join('')}</table></div>`;
 AP1.$$('#lp input').forEach(i=>i.onchange=()=>{fertig[i.dataset.w]=i.checked;speicher.set('plan',fertig)});
+addEventListener('ap1:abgleich',()=>{Object.assign(fertig,speicher.get('plan',{}));AP1.$$('#lp input').forEach(i=>i.checked=!!fertig[i.dataset.w])});
 const r=Math.ceil((T-jetzt)/tag);$('#rest').textContent=`Schriftliche AP1: ${T.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}${r>0?`, noch ${r} ${r===1?'Tag':'Tage'}`:''}. Maßgeblich ist deine Einladung von der IHK.`;
 </script>
 </body>

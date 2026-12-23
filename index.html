@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&display=swap"
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap"
         rel="stylesheet">
     <link rel="icon" href="./resources/favicon.ico" type="image/x-icon">
 </head>
@@ -58,6 +58,10 @@
                 </tbody>
             </table>
         </div>
+        <section id="geraete" hidden>
+            <h2>Auf mehreren Geräten lernen</h2>
+            <div id="abgleich"></div>
+        </section>
         <h2>Zum Vertiefen</h2>
         <p>Lernseiten von Crafxi. Die Hinweise zeigen, was in der AP1 selten vorkommt.</p>
         <details>
@@ -89,7 +93,7 @@
         </details>
         <h2>Über dieses Projekt</h2>
         <p>Lernseiten für „Einrichten eines IT-gestützten Arbeitsplatzes“, den ersten Teil der Abschlussprüfung in den IT-Berufen. Dies ist ein Fork der <a href="https://github.com/Crafxi/bib_lernmaterial" target="_blank">bib-Lernmaterialien von Angelo (Crafxi)</a>. Die Seiten sind mit KI erstellt und können Fehler enthalten. Alle AP1-Aufgaben sind selbst geschrieben, Originalaufgaben der IHK stehen hier nicht.</p>
-        <p class="kam">Dein Fortschritt wird nur in diesem Browser gespeichert.</p>
+        <p class="kam" id="datenhinweis">Dein Fortschritt wird nur in diesem Browser gespeichert.</p>
     </main>
 </body>
 
@@ -107,6 +111,7 @@
         const d = t.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
         document.getElementById('countdown').textContent = r > 0 ? `Noch ${r} ${r === 1 ? 'Tag' : 'Tage'} bis zur Prüfung am ${d}` : `Die AP1 war am ${d}`;
         /* Vorschlag: das Thema, bei dem noch die meisten Prüfungspunkte offen sind */
+        function themen() {
         let best = null, angefangen = false;
         document.querySelectorAll('#themen tr').forEach(z => {
             const a = z.querySelector('a'), s = AP1.speicher.get('summe:' + a.getAttribute('href').match(/(\w+)\.html/)[1], null);
@@ -120,6 +125,46 @@
         w.href = best.a.getAttribute('href');
         w.textContent = (angefangen ? 'Weiter mit ' : 'Anfangen mit ') + best.a.textContent;
         document.getElementById('grund').textContent = 'Vorschlag, weil dort noch die meisten Prüfungspunkte für dich offen sind.';
+        }
+        themen();
+
+        /* Lerncode */
+        const A = AP1.abgleich, { el, knopf } = AP1, box = document.getElementById('abgleich');
+        const ausLink = (location.hash.match(/^#code=([a-z0-9-]+)$/i) || [])[1];
+        let offen = !!ausLink, meldung = '';
+        const tu = f => async e => {
+            const b = e.currentTarget; b.disabled = true; meldung = '';
+            try { await f(); offen = false; } catch (x) { meldung = /^(Ein|Zu) /.test(x.message) ? x.message : 'Das hat nicht geklappt. Prüf deine Internetverbindung und versuch es noch einmal.'; }
+            zeig();
+        };
+        function zeig() {
+            const c = A.code, m = meldung || A.fehler || AP1.speicher.get('nachricht', ''), hinweis = m ? el('p', { class: 'hinweis', role: 'status' }, m) : null;
+            if (c) {
+                const link = location.href.split('#')[0] + '#code=' + c;
+                const kopf = knopf('Link fürs andere Gerät kopieren', async () => { try { await navigator.clipboard.writeText(link); kopf.textContent = 'Link kopiert'; } catch (e) { prompt('Diesen Link auf dem anderen Gerät öffnen:', link); } });
+                let sicher = false;
+                const weg = knopf('Online-Daten löschen', e => { if (!sicher) { sicher = true; weg.textContent = 'Wirklich online löschen?'; return; } tu(() => A.loeschen())(e); }, true);
+                box.replaceChildren(el('p', {}, 'Dein Fortschritt gleicht sich automatisch ab. Öffne den Link auf dem anderen Gerät oder gib dort diesen Lerncode ein:'),
+                    el('p', { class: 'code' }, A.schoen(c)), ...(hinweis ? [hinweis] : []),
+                    el('div', { class: 'knoepfe' }, kopf, knopf('Auf diesem Gerät trennen', () => { A.trennen(); meldung = 'Getrennt. Dein Fortschritt bleibt auf diesem Gerät.'; zeig(); }, true), weg),
+                    el('p', { class: 'kam' }, `${A.zuletzt ? 'Zuletzt abgeglichen um ' + A.zuletzt.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr. ' : ''}Wer den Code hat, kann deinen Fortschritt sehen und ändern. Gib ihn nicht weiter und schreib ihn dir auf.`));
+            } else {
+                const f = el('input', { type: 'text', id: 'codefeld', autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false', placeholder: 'abc-def' });
+                if (ausLink) f.value = ausLink;
+                const v = knopf('Verbinden', tu(async () => { await A.verbinden(f.value); history.replaceState(null, '', location.pathname); }));
+                f.addEventListener('keydown', e => { if (e.key === 'Enter') v.click(); });
+                box.replaceChildren(el('p', {}, 'Am PC anfangen und am Handy weitermachen: Erstell einen Lerncode und gib ihn auf dem anderen Gerät ein. Ein Konto brauchst du nicht.'), ...(hinweis ? [hinweis] : []),
+                    offen ? el('div', { class: 'verbinden' }, el('label', { for: 'codefeld' }, 'Dein Lerncode'), f, v) : el('div', { class: 'knoepfe' }, knopf('Lerncode erstellen', tu(() => A.neu())), knopf('Ich habe schon einen Code', () => { offen = true; meldung = ''; zeig(); document.getElementById('codefeld').focus(); }, true)),
+                    el('p', { class: 'kam' }, 'Mit einem Lerncode werden deine Punkte, deine getippten Antworten und deine Haken im Lernplan bei Google Firebase gespeichert, unter dem Code und ohne deinen Namen. Dabei wird wie bei jedem Seitenaufruf deine IP-Adresse übertragen. Schreib in die Antworten nichts Privates.'));
+            }
+            document.getElementById('datenhinweis').textContent = c ? 'Dein Fortschritt wird in diesem Browser und unter deinem Lerncode bei Google Firebase gespeichert.' : 'Dein Fortschritt wird nur in diesem Browser gespeichert.';
+        }
+        if (A.url) {
+            document.getElementById('geraete').hidden = false;
+            addEventListener('ap1:abgleich', () => { themen(); zeig(); });
+            zeig();
+            if (ausLink && !A.code) document.getElementById('geraete').scrollIntoView();
+        }
     })();
 </script>
 
