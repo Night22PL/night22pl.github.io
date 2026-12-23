@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Programmieren und UML | AP1</title>
+    <link rel="icon" href="../resources/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=DM+Sans:opsz,wght@9..40,400..700&family=DM+Serif+Display&family=Kalam&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="ap1.css">
+    <script src="ap1.js"></script>
+</head>
+
+<body>
+<main class="bogen">
+<div class="kopf">
+<h1>Code lesen, nicht nur schreiben</h1>
+<p>Du musst in der AP1 selten selbst programmieren. Du sollst fremden Pseudocode verstehen, Schritt für Schritt durchspielen und Fehler finden. Dazu kommen drei UML-Diagramme.</p>
+<p class="kam">Kam dran in 6 von 9 AP1-Prüfungen, zusammen 78 von 900 Punkten. Seit Herbst 2024 jedes Mal mit 17 bis 20 Punkten. Struktogramm und Programmablaufplan sind seit 2025 kein Prüfungsstoff mehr.</p>
+</div>
+
+<section id="test" data-nav="Schreibtischtest">
+<h2>Schreibtischtest</h2>
+<p>Du spielst Computer: Leg eine Tabelle mit einer Spalte je Variable an und trag nach jeder Zeile die neuen Werte ein. Rate nie, was das Programm „wohl“ macht.</p>
+<div class="labor"><h3>Schritt für Schritt</h3><div class="knoepfe" id="pw" style="margin:0 0 12px"></div><div class="zwei"><pre id="pc" style="margin:0"></pre><div><div class="tab" id="pv" style="margin:0"></div><p id="pe" aria-live="polite" style="margin:10px 0 0"></p></div></div><div class="knoepfe" id="pk"></div></div>
+<div data-ex="t1"></div>
+<div data-ex="t2"></div>
+<h3>Bedingungen genau lesen</h3>
+<p>Der Unterschied zwischen <code>&gt;</code> und <code>&gt;=</code> kostet regelmäßig Punkte. Prüf bei jeder Grenze: Was passiert, wenn der Wert <mark>genau gleich</mark> ist?</p>
+<div data-ex="t3"></div>
+</section>
+
+<section id="fehler" data-nav="Fehler finden">
+<h2>Fehler finden und beheben</h2>
+<div class="tab"><table><thead><tr><th>Fehlerart</th><th>Beispiel</th><th>Wer findet ihn?</th></tr></thead><tr><th>Syntaxfehler</th><td>Klammer fehlt, Befehl falsch geschrieben</td><td>Compiler oder Editor</td></tr><tr><th>Laufzeitfehler</th><td>Teilen durch null, Datei fehlt, Index zu groß</td><td>Fällt erst beim Ausführen auf</td></tr><tr><th>Logischer Fehler</th><td>Falsches Vorzeichen, falscher Vergleich, falscher Startwert</td><td>Nur du: durch Tests, Schreibtischtest, Debugger</td></tr></table></div>
+<div class="merk"><p><b>Checkliste für logische Fehler:</b> Startwert (0 bei Summen, 1 bei Produkten), Rechenzeichen, Vergleichsrichtung, Schleifengrenze (Index beginnt bei 0), Rückgabe an der richtigen Stelle.</p></div>
+<div data-ex="b1"></div>
+<div data-ex="b2"></div>
+</section>
+
+<section id="usecase" data-nav="Use Case">
+<h2>Anwendungsfalldiagramm</h2>
+<p>Zeigt, <b>wer</b> mit dem System <b>was</b> tun kann. Nicht wie und nicht in welcher Reihenfolge.</p>
+<svg viewBox="0 0 700 300" style="width:100%;max-width:700px" role="img" aria-label="Use-Case-Diagramm: Mitglied leiht Rad aus, darin ist Anmelden enthalten. Technikerin erbt vom Mitglied und kann zusätzlich Rad sperren." font-family="DM Sans" font-size="14" fill="var(--tinte)"><defs><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L9 5L0 10" fill="none" stroke="var(--tinte)" stroke-width="1.4"/></marker></defs><g fill="none" stroke="var(--tinte)" stroke-width="1.6"><rect x="200" y="14" width="480" height="272"/><circle cx="70" cy="40" r="11"/><path d="M70 51V80M48 62H92M70 80L54 102M70 80L86 102"/><circle cx="70" cy="190" r="11"/><path d="M70 201V230M48 212H92M70 230L54 252M70 230L86 252"/><ellipse cx="330" cy="75" rx="88" ry="28"/><ellipse cx="330" cy="215" rx="88" ry="28"/><ellipse cx="560" cy="145" rx="92" ry="28"/><path d="M96 72L242 75M96 222L242 217"/><path d="M414 86L494 122" stroke-dasharray="6 5" marker-end="url(#o)"/><path d="M414 206L494 168" stroke-dasharray="6 5" marker-end="url(#o)"/><path d="M70 176V142"/><path d="M62 142L70 128L78 142Z" fill="var(--blatt)"/></g><text x="212" y="34" font-weight="600">Radverleih</text><g text-anchor="middle"><text x="70" y="120">Mitglied</text><text x="70" y="272">Technikerin</text><text x="330" y="80">Rad ausleihen</text><text x="330" y="220">Rad sperren</text><text x="560" y="150">Berechtigung prüfen</text><text x="478" y="92" font-size="12">«include»</text><text x="478" y="204" font-size="12">«include»</text></g></svg>
+<ul><li><b>«include»:</b> passiert <mark>immer</mark> mit. Der Pfeil zeigt auf den enthaltenen Fall.</li><li><b>«extend»:</b> passiert <mark>nur manchmal</mark>. Der Pfeil zeigt auf den Fall, der erweitert wird.</li><li><b>Vererbung</b> zwischen Akteuren (leere Pfeilspitze): Die Technikerin kann alles, was ein Mitglied kann, und mehr.</li></ul>
+<div data-ex="u1"></div>
+</section>
+
+<section id="aktiv" data-nav="Aktivitätsdiagramm">
+<h2>Aktivitätsdiagramm</h2>
+<p>Zeigt den Ablauf eines Prozesses. Seit 2025 ersetzt es Struktogramm und PAP, im Herbst 2025 gab es dafür 9 Punkte. Die Aufgabe beschreibt einen Prozess, du zeichnest.</p>
+<div class="labor"><h3>Urlaubsantrag: Welches Element gehört wohin?</h3><p>Reicht der Resturlaub nicht, wird abgelehnt. Sonst werden <b>gleichzeitig</b> der Kalender gepflegt und das Team informiert.</p><div class="zwei"><div id="ad"></div><div id="as"></div></div></div>
+<div class="merk"><p><b>So gehst du vor:</b> Verben sind Aktionen (abgerundete Kästen). „Falls, sonst, wenn“ ergibt eine Raute mit Bedingungen in eckigen Klammern. „Gleichzeitig, parallel“ ergibt Teilungs- und Synchronisationsbalken. Jeder Weg muss an einem Endknoten ankommen.</p></div>
+</section>
+
+<section id="klasse" data-nav="Klassendiagramm">
+<h2>Klassendiagramm und Objektorientierung</h2>
+<div class="zwei"><div><p>Drei Fächer: <b>Name</b>, <b>Attribute</b> (Eigenschaften), <b>Methoden</b> (Verhalten).</p><ul><li><code>+</code> public: überall sichtbar</li><li><code>-</code> private: nur in der Klasse</li><li><code>#</code> protected: auch in Unterklassen</li></ul></div><div><ul><li><b>Klasse</b> ist der Bauplan, <b>Objekt</b> das gebaute Exemplar.</li><li><b>Vererbung:</b> Unterklasse übernimmt Attribute und Methoden.</li><li><b>Kapselung:</b> Attribute sind privat, Zugriff nur über Methoden.</li><li><b>Polymorphie:</b> gleiche Methode, je Klasse anders umgesetzt.</li></ul></div></div>
+<svg viewBox="0 0 620 330" style="width:100%;max-width:620px" role="img" aria-label="Klassendiagramm: Notebook und Drucker erben von Gerät" font-family="DM Sans" font-size="13.5" fill="var(--tinte)"><g fill="none" stroke="var(--tinte)" stroke-width="1.6"><rect x="190" y="6" width="240" height="126"/><path d="M190 32H430M190 100H430"/><rect x="20" y="206" width="240" height="106"/><path d="M20 232H260M20 278H260"/><rect x="360" y="206" width="240" height="106"/><path d="M360 232H600M360 278H600"/><path d="M140 206V172H480V206M310 172V150"/><path d="M300 150L310 133L320 150Z" fill="var(--blatt)"/></g><g font-weight="600" text-anchor="middle"><text x="310" y="24">Gerät</text><text x="140" y="224">Notebook</text><text x="480" y="224">Drucker</text></g><g font-family="JetBrains Mono" font-size="12"><text x="200" y="50">- inventarnummer : int</text><text x="200" y="70">- kaufdatum : Date</text><text x="200" y="90"># neupreis : double</text><text x="200" y="120">+ restwertBerechnen() : double</text><text x="30" y="254">- akkukapazitaet : int</text><text x="30" y="300">+ restwertBerechnen() : double</text><text x="370" y="254">- seitenzaehler : int</text><text x="370" y="300">+ restwertBerechnen() : double</text></g></svg>
+<p><b>Faustregel:</b> Was in allen Unterklassen gleich ist, wandert in die Oberklasse. Was verschieden gerechnet wird, steht in jeder Unterklasse.</p>
+<div data-ex="k1"></div>
+<div data-ex="k2"></div>
+</section>
+
+<section id="sprachen" data-nav="Sprachen und Tests">
+<h2>Übersetzen, testen, ausliefern</h2>
+<div class="tab"><table><thead><tr><th></th><th>Compiler</th><th>Interpreter</th></tr></thead><tr><th>Arbeitsweise</th><td>Übersetzt das ganze Programm vorab in Maschinencode</td><td>Übersetzt und führt Zeile für Zeile zur Laufzeit aus</td></tr><tr><th>Stärke</th><td>Läuft schnell, Fehler fallen vor dem Start auf</td><td>Sofort testbar, plattformunabhängig</td></tr><tr><th>Beispiele</th><td>C, C++, Rust, Go</td><td>Python, PHP, JavaScript</td></tr></table></div>
+<p>Java und C# sind Mischformen: Sie werden zuerst in Zwischencode übersetzt, den dann eine Laufzeitumgebung ausführt.</p>
+<p><b>Sprache auswählen:</b> Passt sie zur Aufgabe? Kann das Team sie? Gibt es Bibliotheken und Werkzeuge? Wird sie langfristig gepflegt?</p>
+<p><b>Statische Webseite:</b> fertige Datei, für alle gleich. <b>Dynamische Webseite:</b> Der Inhalt entsteht beim Aufruf, etwa aus einer Datenbank. Sprachen dafür: PHP, JavaScript, Python, Java, C#, Ruby. <mark>HTML und CSS sind keine Programmiersprachen</mark> und geben hier keinen Punkt.</p>
+<p><b>Black-Box-Test:</b> prüft nur Eingabe und Ausgabe. <b>White-Box-Test:</b> kennt und prüft den Code. <b>Teststufen:</b> Komponententest, Integrationstest, Systemtest, Abnahmetest. Ein <b>Debugger</b> hält das Programm an Haltepunkten an und zeigt Variablenwerte.</p>
+<div data-ex="s1"></div>
+<h3>Datentypen</h3>
+<div data-ex="s2"></div>
+</section>
+
+<section id="ernst" data-nav="Prüfungsaufgaben">
+<h2>So wird gefragt</h2>
+<div data-ex="f1"></div><div data-ex="f2"></div><div data-ex="f3"></div>
+</section>
+
+<section id="spick" class="spickseite" data-nav="Spickzettel">
+<h2>Spickzettel Programmieren</h2>
+<div class="spick"><div><h3>Schreibtischtest</h3><p>Eine Spalte je Variable, eine Zeile je Schritt</p></div><div><h3>Use Case</h3><p>include: immer. extend: manchmal. Leere Pfeilspitze: Vererbung</p></div><div><h3>Aktivitätsdiagramm</h3><p>Punkt: Start. Punkt im Kreis: Ende. Raute: Entscheidung. Balken: parallel. [Bedingung]</p></div><div><h3>Klassendiagramm</h3><p>+ public, − private, # protected. Gemeinsames in die Oberklasse</p></div><div><h3>Compiler, Interpreter</h3><p>Vorab alles, zur Laufzeit zeilenweise</p></div><div><h3>Typische Fehler</h3><p>Startwert, Rechenzeichen, Vergleich, Schleifengrenze</p></div></div>
+<div class="knoepfe"><button class="kn leer" onclick="print()">Spickzettel drucken</button></div>
+</section>
+</main>
+<script>
+const {$,el,fmt,eur,Z}=AP1;const code=t=>`<pre><code>${t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</code></pre>`;
+AP1.start({id:'programmierung',ex:{
+t1:{type:'rechnen',p:4,titel:'Schleife mit Bedingung',kam:'2025 H',gen(Z){const g=Z.aus([10,20,25,30]),L=Z.misch([g,...Array.from({length:4},()=>Z.int(g-9,g+15))]);let a=0,s=0;L.forEach(x=>{if(x<g)a++;else s+=x});return{q:`<p>Führe den Schreibtischtest durch.</p>${code(`werte = [${L.join(', ')}]
+anzahl = 0
+summe = 0
+Für jeden wert in werte:
+    Wenn wert < ${g}:
+        anzahl = anzahl + 1
+    Sonst:
+        summe = summe + wert
+Ausgabe anzahl, summe`)}`,f:[{l:'anzahl',v:a,d:0},{l:'summe',v:s,d:0}],w:[...L.map(x=>`${x} < ${g}? ${x<g?'ja, anzahl erhöhen':'nein, zur summe addieren'}`),`Achtung bei ${g}: ${g} < ${g} ist falsch.`,`Ergebnis: anzahl = <b>${a}</b>, summe = <b>${s}</b>`]}}},
+t2:{type:'rechnen',p:4,titel:'Zweidimensionales Array',kam:'2024 H',gen(Z){const D=[0,1,2,3].map(()=>[Z.int(1,9),Z.int(1,9),Z.int(1,9)]);const z=Z.int(0,3),s=Z.int(0,2),sp=Z.int(0,2);const sum=D.reduce((a,r)=>a+r[sp],0);let m=D[0][sp],mi=0;D.forEach((r,i)=>{if(r[sp]>m){m=r[sp];mi=i}});return{q:`<p>Zeilen- und Spaltenindex beginnen bei 0.</p>${code(`d = [${D.map(r=>'['+r.join(', ')+']').join(',\n     ')}]
+summe = 0
+max = d[0][${sp}]
+pos = 0
+Für i von 0 bis 3:
+    summe = summe + d[i][${sp}]
+    Wenn d[i][${sp}] > max:
+        max = d[i][${sp}]
+        pos = i`)}`,f:[{l:`Wert von d[${z}][${s}]`,v:D[z][s],d:0},{l:'summe nach der Schleife',v:sum,d:0},{l:'max nach der Schleife',v:m,d:0},{l:'pos nach der Schleife',v:mi,d:0}],w:[`d[${z}][${s}]: Zeile ${z+1}, Spalte ${s+1} beim Zählen ab 1, also ${D[z][s]}`,`Spalte mit Index ${sp}: ${D.map(r=>r[sp]).join(' + ')} = ${sum}`,`Größter Wert ist ${m}, zum ersten Mal bei i = ${mi}. Bei gleichem Wert ändert > nichts mehr.`]}}},
+t3:{type:'rechnen',p:4,titel:'Verschachtelte Bedingungen',kam:'2025 F',gen(Z){const f=(t,v,a)=>t<=5?(v?(a>90?'A':'B'):'C'):(a>=50?(v?'D':'E'):'F');const q=()=>{const t=Z.aus([3,5,5,6,8]),v=Z.aus([true,false]),a=Z.aus([40,49,50,90,91,95]);return[t,v,a]};let S;do S=[q(),q(),q(),q()];while(new Set(S.map(x=>f(...x))).size<3||new Set(S.map(String)).size<4);const T=x=>`stufe(${x[0]}, ${x[1]?'Wahr':'Falsch'}, ${x[2]})`;return{q:`${code(`Funktion stufe(alter, garantie, akku):
+    Wenn alter <= 5:
+        Wenn garantie:
+            Wenn akku > 90:
+                Rückgabe "A"
+            Sonst:
+                Rückgabe "B"
+        Sonst:
+            Rückgabe "C"
+    Sonst:
+        Wenn akku >= 50:
+            Wenn garantie:
+                Rückgabe "D"
+            Sonst:
+                Rückgabe "E"
+        Sonst:
+            Rückgabe "F"`)}<p>Was liefern diese Aufrufe?</p>`,f:S.map(x=>({l:T(x),s:f(...x)})),w:S.map(x=>`${T(x)}: ${x[0]} <= 5 ist ${x[0]<=5?'wahr':'falsch'}, ${x[0]<=5?`garantie ist ${x[1]?'wahr':'falsch'}${x[1]?`, ${x[2]} > 90 ist ${x[2]>90?'wahr':'falsch'}`:''}`:`${x[2]} >= 50 ist ${x[2]>=50?'wahr':'falsch'}${x[2]>=50?`, garantie ist ${x[1]?'wahr':'falsch'}`:''}`}. Ergebnis <b>${f(...x)}</b>`)}}},
+b1:{type:'wahl',p:4,titel:'Wo steckt der Fehler?',kam:'2021 H, 2025 H',f:[{q:`Die Funktion soll den Durchschnitt liefern.${code('summe = 0\nFür jede note in noten:\n    summe = note\nRückgabe summe / anzahl(noten)')}`,o:['summe = summe + note','summe muss mit 1 starten','Die Rückgabe gehört in die Schleife'],a:0,e:'So wird summe bei jedem Durchlauf überschrieben, am Ende steht nur die letzte Note darin.'},{q:`Es soll gewarnt werden, wenn weniger als 20 % Akku übrig sind.${code('Wenn akku > 20:\n    Ausgabe "Bitte laden"')}`,o:['akku < 20','akku = 20','akku >= 20'],a:0,e:'Der Vergleich zeigt in die falsche Richtung.'},{q:`Alle Elemente eines Arrays mit 6 Werten sollen ausgegeben werden. Der Index beginnt bei 0.${code('Für i von 1 bis 6:\n    Ausgabe feld[i]')}`,o:['i von 0 bis 6','i von 0 bis 5','i von 1 bis 5'],a:1,e:'Sechs Elemente haben die Indizes 0 bis 5. feld[6] gibt es nicht.'},{q:`Der Rabatt soll als Prozentwert abgezogen werden, rabatt ist zum Beispiel 15.${code('preis = preis - preis * rabatt')}`,o:['preis * rabatt / 100','preis + preis * rabatt','preis - rabatt'],a:0,e:'15 % sind 15 / 100. Ohne die Division wäre der Preis negativ.'}]},
+b2:{type:'frei',p:5,titel:'Produkt statt Summe',kam:'2025 H',q:`<p>Die Funktion soll aus Stunden und Stundensätzen die Kosten eines Auftrags berechnen, liefert aber immer 0.</p>${code('Funktion kosten(auftrag):\n    ergebnis = 0\n    Für jeden posten in auftrag:\n        ergebnis = ergebnis * (posten.stunden * posten.satz)\n    Rückgabe ergebnis')}<p><b>Erklären</b> Sie den Fehler und <b>korrigieren</b> Sie die Zeile. (5 Punkte)</p>`,k:[['ergebnis startet mit 0',1],['In der Schleife wird multipliziert, 0 mal irgendetwas bleibt 0',2],['Korrektur: <code>ergebnis = ergebnis + (posten.stunden * posten.satz)</code>',2]]},
+u1:{type:'zuordnung',p:5,titel:'Beziehung wählen',kam:'2023 H, 2024 H',o:['«include»','«extend»','Vererbung','Assoziation'],z:[['Beim Bezahlen wird immer der Warenkorb geprüft.','«include»'],['Beim Bezahlen kann man auf Wunsch einen Gutschein einlösen.','«extend»'],['Eine Filialleiterin darf alles, was eine Verkäuferin darf, und zusätzlich Preise ändern.','Vererbung'],['Ein Kunde führt den Anwendungsfall Bestellen aus.','Assoziation','Die einfache Linie zwischen Akteur und Anwendungsfall.'],['Nach dem Anmelden erscheint manchmal ein Hinweis zum Passwortwechsel.','«extend»']]},
+k1:{type:'wahl',p:4,f:[{q:'Was bedeutet das Minus vor einem Attribut?',o:['Das Attribut ist optional.','Es ist nur innerhalb der Klasse sichtbar.','Es wird nicht gespeichert.'],a:1,e:'Minus steht für private.'},{q:'PKW und LKW haben beide ein Kennzeichen. Wohin damit?',o:['In beide Klassen','In die gemeinsame Oberklasse Fahrzeug','In eine eigene Datenbank'],a:1,e:'Gemeinsames gehört in die Oberklasse, dann steht es nur einmal da.'},{q:'Wohin zeigt die leere Pfeilspitze bei der Vererbung?',o:['Zur Oberklasse','Zur Unterklasse','In beide Richtungen'],a:0,e:'Lies den Pfeil als „ist ein“: Notebook ist ein Gerät.'},{q:'Was ist ein Objekt?',o:['Der Bauplan einer Klasse','Ein konkretes Exemplar einer Klasse','Eine Sammlung von Methoden'],a:1,e:'Aus der Klasse Notebook entsteht zum Beispiel das Notebook mit der Inventarnummer 4711.'}]},
+k2:{type:'frei',p:8,titel:'Klassen entwerfen',kam:'2023 F',q:'<p>Ein Kulturzentrum verkauft Tickets. <b>Konzert:</b> Titel, Datum, Grundpreis, Band, Stehplätze, preisBerechnen(), stornieren(). <b>Lesung:</b> Titel, Datum, Grundpreis, Autorin, Dauer, preisBerechnen(), stornieren(). Der Preis wird unterschiedlich berechnet, die Stornierung läuft gleich. <b>Erstellen</b> Sie eine Klassenhierarchie mit der Oberklasse Veranstaltung. (8 Punkte) Skizziere auf Papier oder beschreib sie hier.</p>',k:[['Veranstaltung enthält Titel, Datum, Grundpreis',2],['Veranstaltung enthält stornieren()',1],['Konzert enthält nur noch Band, Stehplätze und preisBerechnen()',1.5],['Lesung enthält nur noch Autorin, Dauer und preisBerechnen()',1.5],['Vererbungspfeile mit leerer Spitze von Konzert und Lesung zu Veranstaltung',2]],l:'<p>preisBerechnen() darf zusätzlich in der Oberklasse stehen, das ist Polymorphie.</p>'},
+s1:{type:'wahl',p:4,f:[{q:'Welche Aussage trifft auf einen Compiler zu?',o:['Er führt den Quellcode Zeile für Zeile aus.','Er übersetzt den gesamten Quellcode vor der Ausführung.','Er findet logische Fehler.'],a:1,e:'Zeilenweise arbeitet der Interpreter. Logische Fehler findet keiner von beiden.'},{q:'Eine Testerin kennt nur die Anforderungen, nicht den Code. Welcher Test ist das?',o:['White-Box-Test','Black-Box-Test','Komponententest'],a:1,e:'Geprüft wird nur, ob zur Eingabe die erwartete Ausgabe kommt.'},{q:'Eine Seite zeigt jedem Kunden seine eigenen Bestellungen. Was ist das?',o:['Eine statische Webseite','Eine dynamische Webseite','Eine lokale Datei'],a:1,e:'Der Inhalt wird beim Aufruf aus der Datenbank erzeugt.'},{q:'Wozu setzt man einen Haltepunkt?',o:['Um das Programm anzuhalten und Variablen anzusehen','Um das Programm zu beenden','Um Kommentare zu markieren'],a:0,e:'Das ist die Kernfunktion eines Debuggers.'}]},
+s2:{type:'zuordnung',p:5,titel:'Welcher Datentyp passt?',o:['Integer','Double','Boolean','String','Array'],z:[['Anzahl der Teilnehmenden','Integer'],['Preis mit Nachkommastellen','Double','Für echte Geldbeträge nimmt man in der Praxis lieber einen Dezimaltyp.'],['Beamer vorhanden: ja oder nein','Boolean'],['Raumnummer wie B 1.07','String','Sobald Buchstaben oder führende Nullen vorkommen, ist es Text. Das gilt auch für Postleitzahlen.'],['Temperaturen der letzten 24 Stunden','Array']]},
+f1:{type:'frei',p:3,titel:'Compiler oder Interpreter',kam:'2024 H',q:'<p><b>Erläutern</b> Sie den wesentlichen Unterschied zwischen Compiler- und Interpretersprachen. (3 Punkte)</p>',k:[['Compiler übersetzt den gesamten Code vorab in Maschinencode',1],['Interpreter übersetzt und führt zeilenweise zur Laufzeit aus',1],['Folge: Kompilierte Programme laufen meist schneller, interpretierte lassen sich schneller ändern und testen',1]]},
+f2:{type:'frei',p:3,titel:'Programmiersprache auswählen',kam:'2024 H',q:'<p><b>Nennen</b> Sie ein Kriterium für die Wahl einer Programmiersprache und <b>begründen</b> Sie es. (3 Punkte)</p>',k:[['Kriterium genannt: Kenntnisse im Team, Eignung für die Aufgabe, Bibliotheken, Zukunftssicherheit oder Zielplattform',1],['Begründung mit konkreter Folge, zum Beispiel: Kann das Team die Sprache schon, entfällt die Einarbeitung und es entstehen weniger Fehler',2]]},
+f3:{type:'frei',p:3,titel:'Zeilen erläutern',kam:'2025 H',q:`${code('1  FUNCTION findLate(orders, maxDays):\n2      FOR each order IN orders:\n3          IF order.days > maxDays:\n4              PRINT order.id, " is late"')}<p><b>Erläutern</b> Sie die Zeilen 2 bis 4. (3 Punkte)</p>`,k:[['Zeile 2: Die Schleife geht alle übergebenen Bestellungen nacheinander durch',1],['Zeile 3: Sie prüft, ob die Bestellung mehr Tage braucht als erlaubt',1],['Zeile 4: Wenn ja, gibt sie die Nummer der Bestellung mit dem Hinweis „is late“ aus',1]]}
+}});
+/* Schreibtischtest-Labor */
+(function(){const P={'Bestand prüfen':{z:['bestand = [12, 4, 9, 2]','fehlt = 0','Für i von 0 bis 3:','    Wenn bestand[i] < 5:','        fehlt = fehlt + 1','Ausgabe fehlt'],v:['i','bestand[i]','fehlt'],*r(){const b=[12,4,9,2];let f=0;yield[0,{}];yield[1,{fehlt:0}];for(let i=0;i<4;i++){yield[2,{i,'bestand[i]':b[i],fehlt:f}];yield[3,{i,'bestand[i]':b[i],fehlt:f},`${b[i]} < 5 ist ${b[i]<5?'wahr':'falsch'}.`];if(b[i]<5){f++;yield[4,{i,'bestand[i]':b[i],fehlt:f}]}}yield[5,{i:3,'bestand[i]':2,fehlt:f},`Ausgabe: <b>${f}</b>`]}},'Sparziel':{z:['guthaben = 100','monat = 0','Solange guthaben < 200:','    guthaben = guthaben + 40','    monat = monat + 1','Ausgabe monat'],v:['guthaben','monat'],*r(){let g=100,m=0;yield[0,{guthaben:g}];yield[1,{guthaben:g,monat:m}];while(true){yield[2,{guthaben:g,monat:m},`${g} < 200 ist ${g<200?'wahr, weiter in der Schleife':'falsch, die Schleife endet'}.`];if(g>=200)break;g+=40;yield[3,{guthaben:g,monat:m}];m++;yield[4,{guthaben:g,monat:m}]}yield[5,{guthaben:g,monat:m},`Ausgabe: <b>${m}</b>`]}},'Werte tauschen':{z:['a = 7','b = 3','hilf = a','a = b','b = hilf','Ausgabe a, b'],v:['a','b','hilf'],*r(){yield[0,{a:7}];yield[1,{a:7,b:3}];yield[2,{a:7,b:3,hilf:7},'Ohne die Hilfsvariable wäre der Wert 7 gleich verloren.'];yield[3,{a:3,b:3,hilf:7}];yield[4,{a:3,b:7,hilf:7}];yield[5,{a:3,b:7,hilf:7},'Ausgabe: <b>3, 7</b>']}}};
+let n='Bestand prüfen',S,i;function l(x){n=x;S=[...P[n].r()];i=0;z()}function z(){$('#pw').replaceChildren(...Object.keys(P).map(k=>{const b=AP1.knopf(k,()=>l(k),true);b.setAttribute('aria-pressed',k===n);return b}));$('#pc').innerHTML=P[n].z.map((t,j)=>`<span style="display:block;padding:1px 6px;margin:0 -6px;${S[i][0]===j?'background:var(--marker)':''}">${t.replace(/</g,'&lt;')}</span>`).join('');
+$('#pv').innerHTML=`<table><thead><tr><th>Zeile</th>${P[n].v.map(v=>`<th class="z">${v}</th>`).join('')}</tr></thead>${S.slice(0,i+1).map((s,j)=>[s,j]).slice(-9).map(([s,j])=>`<tr><td>${s[0]+1}</td>${P[n].v.map(v=>{const x=s[1][v],a=j?S[j-1][1][v]:undefined;return`<td class="z">${x===undefined?'':x!==a?`<mark>${x}</mark>`:x}</td>`}).join('')}</tr>`).join('')}</table>`;$('#pe').innerHTML=S[i][2]||'';
+const v=AP1.knopf('Nächster Schritt',()=>{i++;z()}),r=AP1.knopf('Zurück',()=>{i--;z()},true);v.disabled=i===S.length-1;r.disabled=!i;$('#pk').replaceChildren(v,r,AP1.knopf('Von vorn',()=>{i=0;z()},true))}l(n)})();
+/* Aktivitätsdiagramm */
+(function(){const Nn=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="13" fill="var(--marker)" stroke="var(--tinte)"/><text x="${x}" y="${y+5}" text-anchor="middle" font-weight="600">${n}</text>`,A=(x,y,t,w=150)=>`<rect x="${x-w/2}" y="${y-18}" width="${w}" height="36" rx="16" fill="var(--blatt)" stroke="var(--tinte)" stroke-width="1.6"/><text x="${x}" y="${y+5}" text-anchor="middle">${t}</text>`,L=d=>`<path d="${d}" fill="none" stroke="var(--tinte)" stroke-width="1.6" marker-end="url(#o)"/>`;
+$('#ad').innerHTML=`<svg viewBox="0 0 400 560" style="width:100%;max-width:400px" role="img" aria-label="Aktivitätsdiagramm mit fünf nummerierten Lücken" font-family="DM Sans" font-size="13.5" fill="var(--tinte)">${L('M150 32V62')}${L('M150 100V134')}${L('M164 148H248')}${L('M325 166V478')}${L('M150 162V232')}${L('M100 256V292')}${L('M220 256V292')}${L('M100 330V378')}${L('M220 330V378')}${L('M160 402V478')}${A(150,81,'Resturlaub prüfen')}${A(325,148,'Antrag ablehnen',140)}${A(92,311,'Kalender pflegen',136)}${A(236,311,'Team informieren',136)}<text x="170" y="138" font-size="12">[reicht nicht]</text><text x="86" y="200" font-size="12">[reicht]</text>${Nn(150,18,1)}${Nn(150,148,2)}<rect x="60" y="238" width="200" height="16" fill="var(--blatt)" stroke="var(--tinte)" stroke-dasharray="5 4"/><rect x="60" y="380" width="200" height="16" fill="var(--blatt)" stroke="var(--tinte)" stroke-dasharray="5 4"/>${Nn(160,246,3)}${Nn(160,388,4)}${Nn(160,494,5)}${Nn(325,494,5)}</svg>`;
+const O=['Startknoten','Endknoten','Entscheidung','Teilung (Splitting)','Synchronisation'],R=[0,2,3,4,1],W=['Der gefüllte Punkt. Hier beginnt jeder Ablauf.','Die Raute mit zwei Bedingungen in eckigen Klammern.','Ein dicker Balken, aus dem mehrere Pfeile herausführen.','Ein dicker Balken, der wartet, bis beide Wege angekommen sind.','Ein Punkt im Kreis. Hier endet der Prozess.'],F=['<circle cx="22" cy="22" r="11" fill="var(--tinte)"/>','<path d="M22 6L38 22L22 38L6 22Z" fill="none" stroke="var(--tinte)" stroke-width="2"/>','<path d="M22 4V18M4 20H40M12 22V38M32 22V38" stroke="var(--tinte)" stroke-width="2"/><path d="M4 20H40" stroke="var(--tinte)" stroke-width="5"/>','<path d="M12 4V20M32 4V20M22 24V40" stroke="var(--tinte)" stroke-width="2"/><path d="M4 22H40" stroke="var(--tinte)" stroke-width="5"/>','<circle cx="22" cy="22" r="14" fill="none" stroke="var(--tinte)" stroke-width="2"/><circle cx="22" cy="22" r="8" fill="var(--tinte)"/>'];
+R.forEach((r,i)=>{const w=el('div',{class:'warum'});w.hidden=true;const s=el('select',{'aria-label':'Element '+(i+1),onchange:()=>{const ok=s.value===O[r];s.className=ok?'richtig':'falsch';w.hidden=false;w.innerHTML=ok?`<svg viewBox="0 0 44 44" width="40" height="40" style="float:left;margin-right:10px">${F[i]}</svg>${W[i]}`:'Passt hier nicht. Schau, wie viele Pfeile hinein- und herausführen.'}},el('option',{},'wählen'),...O.map(o=>el('option',{},o)));$('#as').append(el('div',{class:'zu',style:'grid-template-columns:34px 1fr'},el('b',{},String(i+1)),s,w))})})();
+</script>
+</body>
+
+</html>

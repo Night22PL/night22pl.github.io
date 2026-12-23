@@ -1,0 +1,253 @@
+/* Gemeinsames Design der AP1-Lernseiten: ein Prüfungsbogen mit Korrekturrand.
+   Blau = dein Stift (alles, was du bedienen kannst), Rot = Korrektur, Lachs = Textmarker. */
+:root {
+    color-scheme: light;
+    --tisch: #e4eaee;
+    --blatt: #ffffff;
+    --feld: #f5f8fa;
+    --karo: #dfe8ef;
+    --tinte: #1b2733;
+    --grau: #566472;
+    --linie: #c4cfd8;
+    --stift: #1f4fa8;
+    --stift-hell: #e3ecfb;
+    --auf-stift: #ffffff;
+    --rot: #c1272d;
+    --marker: #ffd2cb;
+    --ok: #17714a;
+    --ok-hell: #dff2e8;
+    --rot-hell: #fbe4e4;
+    --rand: 118px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-hell]) {
+        color-scheme: dark;
+        --tisch: #10171e;
+        --blatt: #18222c;
+        --feld: #1f2b36;
+        --karo: #243240;
+        --tinte: #e6edf3;
+        --grau: #a3b3c1;
+        --linie: #3a4a58;
+        --stift: #8fb6ff;
+        --stift-hell: #22344f;
+        --auf-stift: #0f1a2b;
+        --rot: #ff8f8b;
+        --marker: #74392f;
+        --ok: #74d6a5;
+        --ok-hell: #1d3b2f;
+        --rot-hell: #45272a;
+    }
+}
+
+:root[data-dunkel] {
+    color-scheme: dark;
+    --tisch: #10171e;
+    --blatt: #18222c;
+    --feld: #1f2b36;
+    --karo: #243240;
+    --tinte: #e6edf3;
+    --grau: #a3b3c1;
+    --linie: #3a4a58;
+    --stift: #8fb6ff;
+    --stift-hell: #22344f;
+    --auf-stift: #0f1a2b;
+    --rot: #ff8f8b;
+    --marker: #74392f;
+    --ok: #74d6a5;
+    --ok-hell: #1d3b2f;
+    --rot-hell: #45272a;
+}
+
+*, *::before, *::after { box-sizing: border-box }
+
+html { scroll-behavior: smooth; scroll-padding-top: 74px }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto }
+    * { animation: none !important; transition: none !important }
+}
+
+body {
+    margin: 0;
+    background: var(--tisch);
+    color: var(--tinte);
+    font: 400 1.0625rem/1.62 "DM Sans", system-ui, sans-serif;
+}
+
+::selection { background: var(--marker) }
+
+h1, h2, h3 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; line-height: 1.15; text-wrap: balance }
+h1 { font-size: clamp(2.3rem, 5.4vw, 3.9rem); margin: 0 0 18px }
+h2 { font-size: clamp(1.7rem, 3.2vw, 2.25rem); margin: 0 0 10px }
+h3 { font-size: 1.32rem; margin: 30px 0 8px }
+h4 { font-size: 1.02rem; font-weight: 700; margin: 0 0 6px }
+p { margin: 0 0 14px; max-width: 72ch }
+ul, ol { margin: 0 0 16px; padding-left: 1.3em; max-width: 72ch }
+li { margin: 3px 0 }
+a { color: var(--stift); text-underline-offset: 3px }
+mark { background: var(--marker); color: inherit; padding: 0 .18em; border-radius: 2px }
+code, pre, .mono { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; font-size: .92em }
+code { background: var(--feld); border: 1px solid var(--linie); border-radius: 4px; padding: 0 .32em; overflow-wrap: anywhere }
+pre { background: var(--feld); border: 1px solid var(--linie); padding: 14px 16px; overflow-x: auto; line-height: 1.55; margin: 0 0 16px }
+pre code { background: none; border: 0; padding: 0; overflow-wrap: normal }
+:focus-visible { outline: 3px solid var(--stift); outline-offset: 2px }
+
+/* ---------- Kopfleiste ---------- */
+.leiste {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; gap: 14px;
+    height: 56px; padding: 0 clamp(12px, 3vw, 28px);
+    background: var(--blatt); border-bottom: 1px solid var(--linie);
+}
+.leiste .heim { font-family: "DM Serif Display", serif; font-size: 1.15rem; color: var(--tinte); text-decoration: none; white-space: nowrap }
+.leiste nav { display: flex; gap: 2px; overflow-x: auto; flex: 1; scrollbar-width: none; align-self: stretch }
+.leiste nav::-webkit-scrollbar { display: none }
+.leiste nav a {
+    display: flex; align-items: center; padding: 0 11px; white-space: nowrap;
+    color: var(--grau); text-decoration: none; font-size: .93rem; border-bottom: 3px solid transparent; border-top: 3px solid transparent;
+}
+.leiste nav a:hover { color: var(--tinte) }
+.leiste nav a.da { color: var(--tinte); font-weight: 600; border-bottom-color: var(--stift) }
+.stand { font: 400 1.12rem "Kalam", cursive; color: var(--rot); white-space: nowrap }
+.modus { border: 1px solid var(--linie); background: none; color: var(--grau); border-radius: 6px; padding: 5px 9px; font: inherit; font-size: .84rem; cursor: pointer; white-space: nowrap }
+
+/* ---------- Bogen ---------- */
+.bogen {
+    position: relative;
+    max-width: 1120px; margin: 26px auto 60px; background: var(--blatt);
+    border: 1px solid var(--linie);
+    padding: 0 var(--rand) 60px clamp(20px, 5vw, 64px);
+}
+.bogen::after {
+    content: ""; position: absolute; top: 0; bottom: 0; right: calc(var(--rand) - 22px); border-right: 1px solid var(--linie); pointer-events: none;
+}
+.randwort { position: absolute; top: 14px; right: 14px; font-size: .74rem; color: var(--grau) }
+.kopf { padding: 56px 0 26px }
+.kopf p { font-size: 1.16rem; line-height: 1.55; max-width: 58ch }
+.kam { color: var(--grau); font-size: .95rem !important }
+section { padding: 40px 0 6px; border-top: 1px solid var(--linie); margin-top: 34px }
+.kopf + section { margin-top: 0 }
+
+/* ---------- Merkkasten, Tabellen, Raster ---------- */
+.merk { background: var(--feld); border-left: 5px solid var(--marker); padding: 13px 18px; margin: 18px 0; max-width: 76ch }
+.merk p:last-child, .merk ul:last-child { margin-bottom: 0 }
+.falle { border-left-color: var(--rot) }
+.tab { overflow-x: auto; margin: 16px 0 20px }
+table { border-collapse: collapse; width: 100%; font-size: .96rem; line-height: 1.45 }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border: 1px solid var(--linie) }
+thead th { background: var(--feld); font-weight: 600 }
+td.z, th.z { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap }
+.zwei { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 6px 34px }
+.formel { font-family: "JetBrains Mono", monospace; background: var(--stift-hell); padding: 10px 14px; margin: 0 0 14px; overflow-x: auto; font-size: .95rem }
+
+/* ---------- Aufgaben mit Korrekturrand ---------- */
+.auf { position: relative; margin: 26px 0 }
+.auf > .punkte {
+    position: absolute; top: 14px; right: calc(-1 * var(--rand) + 2px); width: calc(var(--rand) - 32px); text-align: center;
+    font: 400 1.5rem/1 "Kalam", cursive; color: var(--rot);
+}
+.auf > .punkte small { display: block; font: 400 .76rem/1.3 "DM Sans", sans-serif; color: var(--grau); margin-top: 5px }
+.auf > .kasten { border: 1.5px solid var(--tinte); padding: 18px clamp(14px, 2.6vw, 26px) 20px }
+.auf .kopfz { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; margin-bottom: 8px }
+.auf .kopfz b { font-size: 1.06rem }
+.auf .kopfz span { color: var(--grau); font-size: .9rem; white-space: nowrap }
+.karo {
+    background-color: var(--blatt);
+    background-image: linear-gradient(var(--karo) 1px, transparent 1px), linear-gradient(90deg, var(--karo) 1px, transparent 1px);
+    background-size: 18px 18px;
+}
+textarea, input[type=text], select {
+    font: inherit; color: var(--tinte); background: var(--blatt); border: 1px solid var(--grau); border-radius: 3px; padding: 8px 10px; max-width: 100%;
+}
+textarea { display: block; width: 100%; min-height: 108px; resize: vertical; line-height: 1.55 }
+.felder { display: grid; gap: 10px; margin: 14px 0 }
+.fz { display: grid; grid-template-columns: minmax(0, 1fr) 190px 62px; gap: 10px; align-items: center }
+.fz.text { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) }
+.fz.text input { font-family: "JetBrains Mono", monospace; font-size: .95rem }
+.fz input { width: 100%; text-align: right; font-variant-numeric: tabular-nums }
+.fz .soll { grid-column: 1 / -1; font-size: .93rem; color: var(--rot) }
+.richtig { border-color: var(--ok) !important; background: var(--ok-hell) !important }
+.falsch { border-color: var(--rot) !important; background: var(--rot-hell) !important }
+.knoepfe { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; margin-top: 14px }
+.kn { font: inherit; font-weight: 600; font-size: .97rem; border-radius: 6px; border: 1.5px solid var(--stift); padding: 8px 15px; cursor: pointer; background: var(--stift); color: var(--auf-stift); text-decoration: none; display: inline-block }
+.kn.leer { background: transparent; color: var(--stift) }
+.kn:hover { filter: brightness(1.08) }
+.kn.leer:hover { background: var(--stift-hell) }
+.kn[aria-pressed=true] { background: var(--stift); color: var(--auf-stift) }
+.kn:disabled { opacity: .45; cursor: default }
+.loes { border-top: 1px dashed var(--grau); margin-top: 18px; padding-top: 14px }
+.loes ul.krit { list-style: none; padding: 0; max-width: none }
+.krit label { display: grid; grid-template-columns: 22px 1fr auto; gap: 9px; padding: 6px 0; cursor: pointer; align-items: start }
+.krit input { margin: 5px 0 0; width: 17px; height: 17px; accent-color: var(--rot) }
+.krit em { font: 400 1.05rem "Kalam", cursive; color: var(--rot); white-space: nowrap }
+.weg { margin: 0; padding-left: 1.3em }
+.weg li { margin: 6px 0 }
+
+/* Auswahlfragen */
+.fr { padding: 16px 0; border-top: 1px solid var(--linie) }
+.fr:first-child { border-top: 0; padding-top: 4px }
+.fr > p { font-weight: 600; margin-bottom: 9px }
+.op { display: block; width: 100%; text-align: left; font: inherit; color: inherit; background: var(--blatt); border: 1px solid var(--linie); border-radius: 4px; padding: 9px 13px; margin: 6px 0; cursor: pointer }
+.op:hover:not(:disabled) { border-color: var(--stift); background: var(--stift-hell) }
+.op:disabled { cursor: default; color: inherit }
+.warum { font-size: .97rem; margin: 9px 0 0; padding-left: 13px; border-left: 3px solid var(--marker) }
+
+/* Zuordnen und Sortieren */
+.zu { display: grid; grid-template-columns: minmax(0, 1fr) minmax(170px, 250px); gap: 8px 16px; align-items: center; padding: 9px 0; border-top: 1px solid var(--linie) }
+.zu:first-child { border-top: 0 }
+.zu select { width: 100% }
+.zu .warum { grid-column: 1 / -1; margin: 0 }
+.zu svg { display: block; height: 58px; width: auto; max-width: 100% }
+.reihe { list-style: none; padding: 0; margin: 12px 0; max-width: none; display: grid; gap: 7px }
+.reihe button { display: grid; grid-template-columns: 30px 1fr; gap: 8px; align-items: center; margin: 0 }
+.reihe i { font: 400 1.25rem/1 "Kalam", cursive; color: var(--stift); text-align: center }
+
+/* ---------- Labore ---------- */
+.labor { border: 1.5px solid var(--stift); padding: 20px clamp(14px, 2.6vw, 26px) 22px; margin: 24px 0 }
+.labor > h3:first-child { margin-top: 0 }
+.regler { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: end; margin: 12px 0 16px }
+.regler label { display: grid; gap: 4px; font-size: .93rem; color: var(--grau) }
+.regler input[type=range] { width: 210px; accent-color: var(--stift) }
+.regler output { color: var(--tinte); font-weight: 600 }
+.werte { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); margin: 14px 0; padding: 0 1px 1px 0 }
+.werte > div { border: 1px solid var(--linie); margin: 0 -1px -1px 0; padding: 10px 13px }
+.werte span { display: block; font-size: .86rem; color: var(--grau) }
+.werte b { font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere }
+.gut { color: var(--ok) } .schlecht { color: var(--rot) }
+
+/* ---------- Spickzettel ---------- */
+.spick { columns: 2; column-gap: 34px; font-size: .96rem }
+.spick > div { break-inside: avoid; padding: 0 0 16px }
+.spick h3 { margin: 0 0 4px; font-size: 1.1rem }
+.spick p, .spick ul { margin-bottom: 6px }
+
+.weiter { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--linie) }
+.fuss { text-align: center; color: var(--grau); font-size: .88rem; padding: 0 20px 40px; margin: 0 auto; max-width: 70ch }
+
+@media (max-width: 860px) {
+    :root { --rand: 20px }
+    .bogen { padding: 0 18px 44px; margin: 0; border: 0 }
+    .bogen::after, .randwort { display: none }
+    .kopf { padding-top: 34px }
+    .auf > .punkte { position: static; width: auto; text-align: left; display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; min-height: 0 }
+    .auf > .punkte small { margin: 0 }
+    .leiste { gap: 10px }
+    .auf .kopfz { flex-wrap: wrap; gap: 0 14px }
+    .auf .kopfz span { white-space: normal }
+    .fz, .fz.text { grid-template-columns: 1fr 44px }
+    .fz.text input { grid-column: 1 / -1 }
+    .fz > label { grid-column: 1 / -1 }
+    .zu { grid-template-columns: 1fr }
+    .spick { columns: 1 }
+}
+@media (max-width: 520px) { .leiste .modus { display: none } }
+
+@media print {
+    body { background: #fff; font-size: 10pt }
+    .leiste, .kopf, section:not(.spickseite), .weiter, .fuss, .knoepfe, .randwort { display: none !important }
+    .bogen { border: 0; margin: 0; padding: 0; max-width: none }
+    .bogen::after { display: none }
+    section { border: 0; margin: 0; padding: 0 }
+}

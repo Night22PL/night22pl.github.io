@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Projektmanagement | AP1</title>
+    <link rel="icon" href="../resources/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=DM+Sans:opsz,wght@9..40,400..700&family=DM+Serif+Display&family=Kalam&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="ap1.css">
+    <script src="ap1.js"></script>
+</head>
+
+<body>
+<main class="bogen">
+<div class="kopf">
+<h1>Vom Lastenheft zum kritischen Pfad</h1>
+<p>Der Netzplan ist die ergiebigste Einzelaufgabe der ganzen Prüfung. Wer ihn dreimal geübt hat, holt die Punkte in zehn Minuten.</p>
+<p class="kam">Kam dran in 7 von 9 AP1-Prüfungen, zusammen 88 von 900 Punkten. Netzplan oder Gantt-Diagramm stand außerdem in den meisten Zwischenprüfungen.</p>
+</div>
+
+<section id="grund" data-nav="Projekt und Ziele">
+<h2>Was macht ein Projekt aus?</h2>
+<p><b>Merkmale:</b> einmalig, zeitlich begrenzt, klares Ziel, begrenzte Mittel (Geld, Personal), eigene Organisation, komplex oder neuartig.</p>
+<div class="tab"><table><thead><tr><th>SMART</th><th>Bedeutung</th><th>Statt „Das WLAN soll besser werden“</th></tr></thead><tr><th>S</th><td>spezifisch</td><td>WLAN in allen 12 Büros im 1. OG</td></tr><tr><th>M</th><td>messbar</td><td>mindestens 200 Mbit/s an jedem Schreibtisch</td></tr><tr><th>A</th><td>akzeptiert, attraktiv, erreichbar</td><td>mit Betriebsrat und Haustechnik abgestimmt</td></tr><tr><th>R</th><td>realistisch</td><td>mit 8.000 EUR und zwei Technikern machbar</td></tr><tr><th>T</th><td>terminiert</td><td>bis 30. Juni</td></tr></table></div>
+<p><b>Phasen:</b> Initiierung, Definition (Ist-Zustand, Soll-Konzept), Planung, Durchführung, Abschluss mit Kontrolle der Ziele und Ausblick.</p>
+<p><b>Stakeholder</b> sind alle, die das Projekt betrifft oder die es beeinflussen: Auftraggeber (Geld, Entscheidungen), Beschäftigte (Akzeptanz), Kunden, Lieferanten (Termine), Betriebsrat (Mitbestimmung).</p>
+<div data-ex="g1"></div>
+</section>
+
+<section id="hefte" data-nav="Lasten- und Pflichtenheft">
+<h2>Lastenheft und Pflichtenheft</h2>
+<div class="tab"><table><thead><tr><th></th><th>Lastenheft</th><th>Pflichtenheft</th></tr></thead><tr><th>Wer schreibt es?</th><td><b>Auftraggeber</b></td><td><b>Auftragnehmer</b></td></tr><tr><th>Frage</th><td><b>Was</b> und wofür?</td><td><b>Wie</b> und womit?</td></tr><tr><th>Inhalt</th><td>Ausgangslage, Ziele, Anforderungen, Rahmenbedingungen, Schnittstellen, Termine</td><td>Lösungskonzept, technische Umsetzung, Zeitplan, Testfälle, Abnahmekriterien</td></tr><tr><th>Zeitpunkt</th><td>vor dem Angebot</td><td>nach dem Lastenheft, vor der Umsetzung</td></tr></table></div>
+<div data-ex="h1"></div>
+<h3>Bedarf und Ist-Zustand ermitteln</h3>
+<p>Interview, Fragebogen, Beobachtung, Workshop, Auswertung von Dokumenten, Tickets und Beschwerden. Interviews liefern Tiefe, Fragebögen Menge.</p>
+</section>
+
+<section id="netz" data-nav="Netzplan">
+<h2>Netzplan</h2>
+<div class="zwei"><div><h3>1. Vorwärts</h3><p>FAZ des Starts ist 0. <b>FEZ = FAZ + Dauer.</b> Der FAZ eines Vorgangs ist der <mark>größte</mark> FEZ seiner Vorgänger.</p></div><div><h3>2. Rückwärts</h3><p>SEZ am Ende = FEZ am Ende. <b>SAZ = SEZ − Dauer.</b> Der SEZ eines Vorgangs ist der <mark>kleinste</mark> SAZ seiner Nachfolger.</p></div><div><h3>3. Puffer</h3><p><b>GP = SAZ − FAZ.</b> So lange darf er sich verspäten, ohne das Projektende zu gefährden.<br><b>FP = kleinster FAZ der Nachfolger − FEZ.</b> So lange stört es keinen Nachfolger.</p></div><div><h3>4. Kritischer Pfad</h3><p>Alle Vorgänge mit GP = 0. Verspätet sich hier etwas, verspätet sich das ganze Projekt.</p></div></div>
+<div class="labor"><h3>Netzplan-Trainer</h3><p>Fülle die Knoten aus. Mit Tab springst du weiter. Grün ist richtig, Rot falsch.</p><div id="np" style="overflow-x:auto"></div><div class="knoepfe" id="npk"></div><p id="npt" aria-live="polite" style="margin:14px 0 0"></p></div>
+<div data-ex="n1"></div>
+</section>
+
+<section id="gantt" data-nav="Gantt">
+<h2>Gantt-Diagramm</h2>
+<p>Dasselbe Projekt wie oben im Netzplan-Trainer, diesmal als Balken. Der helle Teil ist der Gesamtpuffer, die blauen Balken liegen auf dem kritischen Pfad.</p>
+<div class="labor"><div id="ga" style="overflow-x:auto"></div></div>
+<div class="tab"><table><thead><tr><th></th><th>Gantt-Diagramm</th><th>Netzplan</th></tr></thead><tr><th>Darstellung</th><td>Balken auf einer Zeitachse</td><td>Knoten mit Pfeilen</td></tr><tr><th>Stärke</th><td>Dauer und Überschneidungen auf einen Blick, leicht verständlich</td><td>Abhängigkeiten, Puffer, kritischer Pfad</td></tr><tr><th>Schwäche</th><td>Abhängigkeiten sind schwer zu sehen</td><td>Zeitlicher Ablauf weniger anschaulich</td></tr></table></div>
+</section>
+
+<section id="modelle" data-nav="Vorgehensmodelle">
+<h2>Klassisch oder agil</h2>
+<div class="zwei"><div><h3>Wasserfall</h3><p>Phasen nacheinander, jede wird abgeschlossen. Passt, wenn die Anforderungen feststehen. Änderungen sind teuer.</p></div><div><h3>Agil, zum Beispiel Scrum</h3><p>Kurze Sprints, nach jedem ein nutzbares Ergebnis. Passt, wenn sich Anforderungen ändern. Rollen: Product Owner, Scrum Master, Entwicklungsteam.</p></div></div>
+<p><b>Iterativ</b> heißt: Phasen werden wiederholt durchlaufen. <b>Kick-off-Meeting:</b> offizieller Start mit Zielen, Rollen, Terminen und Spielregeln. <b>Teamphasen:</b> Forming, Storming, Norming, Performing.</p>
+<div data-ex="m1"></div>
+</section>
+
+<section id="ernst" data-nav="Prüfungsaufgaben">
+<h2>So wird gefragt</h2>
+<div data-ex="f1"></div><div data-ex="f2"></div><div data-ex="f3"></div>
+</section>
+
+<section id="spick" class="spickseite" data-nav="Spickzettel">
+<h2>Spickzettel Projektmanagement</h2>
+<div class="spick"><div><h3>Netzplan</h3><p>FEZ = FAZ + Dauer, bei mehreren Vorgängern das Maximum<br>SAZ = SEZ − Dauer, bei mehreren Nachfolgern das Minimum<br>GP = SAZ − FAZ<br>FP = FAZ Nachfolger − FEZ</p></div><div><h3>Kritischer Pfad</h3><p>Alle Vorgänge mit GP = 0</p></div><div><h3>SMART</h3><p>spezifisch, messbar, akzeptiert, realistisch, terminiert</p></div><div><h3>Lastenheft</h3><p>Auftraggeber, was und wofür</p></div><div><h3>Pflichtenheft</h3><p>Auftragnehmer, wie und womit</p></div><div><h3>Projektmerkmale</h3><p>einmalig, befristet, Ziel, begrenzte Mittel, eigene Organisation, komplex</p></div></div>
+<div class="knoepfe"><button class="kn leer" onclick="print()">Spickzettel drucken</button></div>
+</section>
+</main>
+<script>
+const {$,$$,el,fmt,Z}=AP1;
+AP1.start({id:'projekt',ex:{
+g1:{type:'zuordnung',p:5,titel:'Welches SMART-Kriterium fehlt?',o:['spezifisch','messbar','akzeptiert','realistisch','terminiert'],z:[['„Der Support soll bis Ende März spürbar schneller antworten.“','messbar','Was heißt spürbar? Besser: Erstantwort in höchstens 4 Stunden.'],['„Irgendwann sollen alle 40 PCs auf Windows 11 laufen.“','terminiert'],['„Ein Azubi ersetzt bis morgen allein alle 200 Notebooks.“','realistisch'],['„Bis Mai wird die IT zu 20 % verbessert.“','spezifisch','Es bleibt offen, was genau verbessert wird.'],['„Ab Juni wird jede Arbeitsminute per Software erfasst. Betriebsrat und Team lehnen das ab.“','akzeptiert']]},
+h1:{type:'zuordnung',p:6,titel:'Lastenheft oder Pflichtenheft?',kam:'2021 H, 2023 F, 2024 H',o:['Lastenheft','Pflichtenheft'],z:[['„Die Kasse muss auch ohne Internet weiterarbeiten.“','Lastenheft'],['„Wir speichern Buchungen lokal in SQLite und gleichen sie später ab.“','Pflichtenheft'],['Beschreibung der heutigen IT-Ausstattung beim Kunden','Lastenheft'],['Testszenarien und Abnahmekriterien des Anbieters','Pflichtenheft'],['Grundlage, auf der mehrere Anbieter ein Angebot abgeben','Lastenheft'],['Wird vom Auftragnehmer geschrieben','Pflichtenheft']]},
+n1:{type:'wahl',p:4,f:[{q:'Ein Vorgang hat GP = 6 und FP = 2. Er verspätet sich um 4 Tage. Was passiert?',o:['Nichts, niemand merkt es.','Das Projektende bleibt, aber mindestens ein Nachfolger beginnt später.','Das Projekt endet 4 Tage später.'],a:1,e:'4 ist kleiner als der Gesamtpuffer, aber größer als der freie Puffer.'},{q:'Ein Vorgang auf dem kritischen Pfad dauert 3 Tage länger. Was passiert?',o:['Das Projekt endet 3 Tage später.','Der Puffer fängt es auf.','Nur der direkte Nachfolger ist betroffen.'],a:0,e:'Auf dem kritischen Pfad ist der Puffer 0.'},{q:'D hat die Vorgänger B (FEZ 9) und C (FEZ 12). Wie groß ist der FAZ von D?',o:['9','12','21'],a:1,e:'D kann erst starten, wenn beide fertig sind, also gilt das Maximum.'},{q:'Welche Aussage ist immer richtig?',o:['FP ist nie größer als GP.','GP ist nie größer als FP.','FP und GP sind gleich.'],a:0,e:'Wer keinen Nachfolger stört, gefährdet auch das Projektende nicht.'}]},
+m1:{type:'wahl',p:3,f:[{q:'Ein Kunde will alle zwei Wochen etwas ausprobieren und Wünsche ändern. Welches Vorgehen passt?',o:['Wasserfall','Scrum','Keines, der Kunde muss sich festlegen'],a:1,e:'Kurze Sprints liefern regelmäßig nutzbare Zwischenstände.'},{q:'Wer priorisiert in Scrum die Anforderungen?',o:['Scrum Master','Product Owner','Der dienstälteste Entwickler'],a:1,e:'Der Product Owner pflegt das Product Backlog.'},{q:'In welcher Teamphase treten typischerweise die ersten Konflikte auf?',o:['Forming','Storming','Performing'],a:1,e:'Danach einigt man sich auf Regeln (Norming) und arbeitet produktiv (Performing).'}]},
+f1:{type:'frei',p:4,titel:'Ist das ein Projekt?',kam:'2021 H',q:'<p>Eine Zahnarztpraxis führt eine neue Praxissoftware ein. <b>Nennen</b> Sie vier Merkmale, an denen man erkennt, dass es sich um ein Projekt handelt. (4 Punkte)</p>',k:[['Klare Zielvorgabe',1],['Zeitlich begrenzt, Anfang und Ende',1],['Einmalig, keine Routine',1],['Begrenzte Mittel: Geld, Personal',1],['Eigene Projektorganisation oder Projektteam',1],['Komplex oder neuartig',1]]},
+f2:{type:'frei',p:4,titel:'Zwei Hefte, zwei Aufgaben',kam:'2023 F, 2024 H',q:'<p><b>Beschreiben</b> Sie zwei Unterschiede zwischen Lastenheft und Pflichtenheft. (4 Punkte)</p>',k:[['Verfasser: Lastenheft vom Auftraggeber, Pflichtenheft vom Auftragnehmer',2],['Inhalt: Lastenheft nennt die Anforderungen (was, wofür), Pflichtenheft die geplante Umsetzung (wie, womit)',2],['Zweck: Lastenheft ist Grundlage für Angebote, Pflichtenheft ist verbindliche Grundlage für Umsetzung und Abnahme',2]]},
+f3:{type:'frei',p:5,titel:'Externe Beratung einbinden?',kam:'2022 H',q:'<p>Ein Logistikbetrieb überlegt, für die Einführung eines neuen Lagersystems eine externe Projektleitung zu holen. <b>Nennen</b> Sie insgesamt fünf Vor- und Nachteile. (5 Punkte)</p>',k:[['Vorteil: Erfahrung aus vielen ähnlichen Projekten',1],['Vorteil: Eigenes Personal wird entlastet',1],['Vorteil: Neutraler Blick von außen',1],['Nachteil: Zusätzliche Kosten',1],['Nachteil: Kennt interne Abläufe nicht, braucht Einarbeitung',1],['Nachteil: Wissen verlässt nach dem Projekt das Haus',1],['Nachteil: Mehr Aufwand für Datenschutz und Zugänge',1]]}
+}});
+/* Netzplan */
+const VOR=[{n:[['A','Ist-Analyse',0,1],['B','Konzept',1,1],['C','Hardware bestellen',2,0],['D','Verkabelung',2,2],['E','Server einrichten',3,0],['F','Schulung planen',3,2],['G','Inbetriebnahme',4,1]],k:['AB','BC','BD','CE','DE','DF','EG','FG']},{n:[['A','Kick-off',0,1],['B','Anforderungen',1,0],['C','Anbieter suchen',1,2],['D','Entwurf',2,0],['E','Verträge',2,2],['F','Umsetzung',3,1],['G','Doku',3,2],['H','Abnahme',4,1]],k:['AB','AC','BD','CE','DF','EF','EG','FH','GH']},{n:[['A','Planung',0,1],['B','Räume',1,0],['C','Geräte',1,1],['D','Software',1,2],['E','Aufbau',2,0],['F','Images',2,2],['G','Test',3,1],['H','Übergabe',4,1]],k:['AB','AC','AD','BE','CE','CF','DF','EG','FG','GH']}];
+let P;const KEY=['FAZ','FEZ','SAZ','SEZ','GP','FP'];
+function rechne(v){const N={};v.n.forEach(([id,t,x,y])=>N[id]={id,t,x,y,d:Z.int(1,9),v:[],n:[]});v.k.forEach(([a,b])=>{N[a].n.push(b);N[b].v.push(a)});const L=Object.values(N);
+L.forEach(k=>{k.FAZ=Math.max(0,...k.v.map(i=>N[i].FEZ));k.FEZ=k.FAZ+k.d});const E=Math.max(...L.map(k=>k.FEZ));[...L].reverse().forEach(k=>{k.SEZ=k.n.length?Math.min(...k.n.map(i=>N[i].SAZ)):E;k.SAZ=k.SEZ-k.d;k.GP=k.SAZ-k.FAZ;k.FP=(k.n.length?Math.min(...k.n.map(i=>N[i].FAZ)):E)-k.FEZ});return{N,L,E,k:v.k}}
+function neu(){P=rechne(Z.aus(VOR));zeig()}
+function zeig(){const W=136,H=104,dx=176,dy=128,bx=k=>10+k.x*dx,by=k=>10+k.y*dy;const w=10+5*dx-30,h=10+3*dy-10;let s=`<div style="position:relative;width:${w}px;height:${h}px"><svg width="${w}" height="${h}" style="position:absolute;inset:0" aria-hidden="true"><defs><marker id="pf" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--grau)"/></marker></defs>`+P.k.map(([a,b])=>{const p=P.N[a],q=P.N[b];return`<path d="M${bx(p)+W} ${by(p)+H/2}L${bx(q)-2} ${by(q)+H/2}" stroke="var(--grau)" stroke-width="1.6" marker-end="url(#pf)"/>`}).join('')+'</svg>';
+const f=(k,n)=>`<input type="text" inputmode="numeric" data-k="${k.id}" data-n="${n}" aria-label="${n} von ${k.id}" placeholder="${n}" style="width:100%;padding:2px 0;text-align:center;font-size:.86rem;border-radius:0">`;
+s+=P.L.map(k=>`<div style="position:absolute;left:${bx(k)}px;top:${by(k)}px;width:${W}px;background:var(--blatt);border:1.5px solid var(--tinte);font-size:.82rem;line-height:1.3"><div style="display:grid;grid-template-columns:1fr 1fr">${f(k,'FAZ')}${f(k,'FEZ')}</div><div style="padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b>${k.id}</b> ${k.t}</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr"><b style="text-align:center;align-self:center" title="Dauer">${k.d}</b>${f(k,'GP')}${f(k,'FP')}</div><div style="display:grid;grid-template-columns:1fr 1fr">${f(k,'SAZ')}${f(k,'SEZ')}</div></div>`).join('')+'</div>';
+$('#np').innerHTML=s;$('#npt').innerHTML='Im Knoten: oben FAZ und FEZ, darunter der Vorgang, dann <b>Dauer</b>, GP und FP, unten SAZ und SEZ.';
+const m=Math.max(...P.L.map(k=>k.SEZ)),u=Math.max(17,Math.floor(720/m));$('#ga').innerHTML=`<div id="gv" hidden></div>`;const g=el('div');$('#ga').append(AP1.knopf('Gantt-Diagramm zum Netzplan zeigen',e=>{e.currentTarget.remove();g.innerHTML=`<svg width="${170+m*u+10}" height="${P.L.length*32+34}" font-family="DM Sans" font-size="13" fill="var(--tinte)" role="img" aria-label="Gantt-Diagramm, Projektdauer ${m} Tage">`+Array.from({length:m+1},(_,i)=>`<path d="M${170+i*u} 22V${P.L.length*32+26}" stroke="var(--karo)"/>`+(i<m&&(u>21||i%2===0)?`<text x="${170+i*u+u/2}" y="15" text-anchor="middle" font-size="11">${i+1}</text>`:'')).join('')+P.L.map((k,i)=>`<text x="0" y="${i*32+45}">${k.id} ${k.t}</text><rect x="${170+k.FAZ*u}" y="${i*32+30}" width="${k.d*u}" height="21" fill="${k.GP?'var(--grau)':'var(--stift)'}"/>`+(k.GP?`<rect x="${170+k.FEZ*u}" y="${i*32+30}" width="${k.GP*u}" height="21" fill="none" stroke="var(--grau)" stroke-dasharray="4 3"/>`:'')).join('')+'</svg>'}),g)}
+const inp=()=>$$('#np input');
+$('#npk').append(AP1.knopf('Prüfen',()=>{let ok=0,n=0;inp().forEach(i=>{if(i.value.trim()==='')return i.classList.remove('richtig','falsch');n++;const r=Number(i.value)===P.N[i.dataset.k][i.dataset.n];if(r)ok++;i.classList.toggle('richtig',r);i.classList.toggle('falsch',!r)});const a=P.L.length*6;$('#npt').innerHTML=n<a?`${ok} von ${n} ausgefüllten Feldern richtig, ${a-n} noch leer.`:ok===a?`<b class="gut">Alles richtig.</b> Projektdauer ${P.E} Tage, kritisch: ${P.L.filter(k=>!k.GP).map(k=>k.id).join(', ')}.`:`${ok} von ${a} Feldern richtig. Prüf zuerst die Vorwärtsrechnung, Fehler ziehen sich durch.`}),
+AP1.knopf('Lösung eintragen',()=>{inp().forEach(i=>{i.value=P.N[i.dataset.k][i.dataset.n];i.classList.remove('falsch','richtig')});$('#npt').innerHTML=`Projektdauer <b>${P.E} Tage</b>. Kritisch sind ${P.L.filter(k=>!k.GP).map(k=>k.id).join(', ')}.`},true),AP1.knopf('Neuer Netzplan',neu,true));
+neu();window.__P=()=>P;
+</script>
+</body>
+
+</html>

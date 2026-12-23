@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Prüfungsradar und Lernplan | AP1</title>
+    <link rel="icon" href="../resources/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=DM+Sans:opsz,wght@9..40,400..700&family=DM+Serif+Display&family=Kalam&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="ap1.css">
+    <script src="ap1.js"></script>
+</head>
+
+<body>
+<main class="bogen">
+<div class="kopf">
+<h1>Was kommt dran, und wie viel zählt es?</h1>
+<p>Ausgewertet sind alle neun AP1-Prüfungen von Herbst 2021 bis Herbst 2025, Teilaufgabe für Teilaufgabe. Zusammen 900 Punkte.</p>
+<p class="kam" id="rest"></p>
+</div>
+
+<section id="radar" data-nav="Prüfungsradar">
+<h2>Prüfungsradar</h2>
+<p>Je kräftiger das Feld, desto mehr Punkte gab es. F steht für Frühjahr, H für Herbst. Die Zuordnung ist von Hand gemacht, manche Teilaufgabe hätte auch in ein Nachbarthema gepasst.</p>
+<div class="tab" id="mx"></div>
+<div class="merk"><p><b>Was daraus folgt:</b> Wirtschaft, Sicherheit und der Block Arbeitsplatz, Software, Kommunikation bringen zusammen fast die Hälfte der Punkte. Programmieren und UML hat seit Herbst 2024 stark zugelegt. Vergangene Prüfungen sagen aber nichts sicher voraus: Lass kein Thema ganz weg.</p></div>
+</section>
+
+<section id="neu" data-nav="Neu und gestrichen">
+<h2>Was seit 2025 anders ist</h2>
+<p>Seit Frühjahr 2025 gilt die zweite Auflage des Prüfungskatalogs. Wenn du ältere Prüfungen übst, überspring die gestrichenen Teile.</p>
+<div class="zwei"><div><h3>Nicht mehr in der AP1</h3><ul><li>SQL-Abfragen (nur noch AP2)</li><li>RAID (nur noch AP2)</li><li>Struktogramm</li><li>Programmablaufplan (PAP)</li></ul><p>Das waren 62 der 900 Punkte.</p></div><div><h3>Neu dazugekommen</h3><ul><li>UML-Aktivitätsdiagramm</li><li>KI-Software und KI-Anwendungen</li><li>Virtuelle Desktops</li><li>Vertragsarten</li></ul></div></div>
+<h3>Und die alten Zwischenprüfungen?</h3>
+<p>1998 bis Frühjahr 2021 war es eine andere Prüfung: fast nur Ankreuzen und Zuordnen, dazu Wirtschafts- und Sozialkunde. Zum Üben lohnen sich daraus vor allem Rechnen mit Speicher und Übertragung, Stromkosten, Netzplan, Datentypen, Klassendiagramm und Hardware. Tarifrecht, Jugendarbeitsschutz und Sozialversicherung kannst du dir für die AP2 aufheben.</p>
+<p class="kam">Quellen zum Katalog: <a href="https://www.ihk.de/hannover/hauptnavigation/ausbildung-und-weiterbildung/ausbildung/ausbildung-a-z/neuordnungen/pruefungskataloge-it-berufe-6438900">IHK Hannover</a> und <a href="https://www.europa-lehrmittel.de/beileger30982_03">Europa-Lehrmittel</a>. Den vollständigen Katalog verkauft der U-Form-Verlag.</p>
+</section>
+
+<section id="plan" data-nav="Lernplan">
+<h2>Lernplan bis zur Prüfung</h2>
+<p>Die Termine rechnen sich rückwärts vom Prüfungstag. Hak ab, was erledigt ist.</p>
+<div id="lp"></div>
+</section>
+
+<section id="regeln" data-nav="Prüfungsregeln">
+<h2>Punkte holen, ohne mehr zu wissen</h2>
+<ul><li><b>90 Minuten, 100 Punkte:</b> Pro Punkt hast du etwa 50 Sekunden. Für eine Teilaufgabe mit 4 Punkten also gut drei Minuten.</li><li><b>Nur die ersten Antworten zählen.</b> Sind drei gefordert und du nennst fünf, werden die ersten drei gewertet. Die beste zuerst.</li><li><b>Stichworte reichen,</b> außer die Aufgabe verlangt ganze Sätze.</li><li><b>Rechenweg immer hinschreiben.</b> Es gibt Teilpunkte, und Folgefehler kosten meist nichts extra.</li><li><b>Gerundet eingetragen, gerundet weiterrechnen.</b></li><li><b>Ersatzwerte nutzen:</b> Oft steht dabei, womit du weiterrechnen darfst, wenn dir ein Ergebnis fehlt.</li><li><b>Nichts leer lassen.</b> Falsche Antworten geben keine Minuspunkte.</li><li><b>Taschenrechner:</b> nicht programmierbar und ohne Netz.</li></ul>
+<h3>Was das Verb verlangt</h3>
+<div class="tab"><table><thead><tr><th>Operator</th><th>Das wird erwartet</th><th>Beispiel zu VPN</th></tr></thead><tr><th>Nennen</th><td>Stichwort genügt</td><td>Verschlüsselter Tunnel</td></tr><tr><th>Beschreiben</th><td>Merkmale oder Ablauf in ein bis zwei Sätzen</td><td>Ein VPN baut über das Internet einen verschlüsselten Tunnel zum Firmennetz auf.</td></tr><tr><th>Erklären, Erläutern</th><td>Zusammenhang mit Ursache und Wirkung, am besten mit Beispiel</td><td>Dadurch kann im Hotel-WLAN niemand mitlesen, obwohl das Netz unsicher ist.</td></tr><tr><th>Begründen</th><td>Entscheidung plus Argument</td><td>Ich wähle ein VPN, weil Kundendaten übertragen werden.</td></tr><tr><th>Berechnen, Ermitteln</th><td>Rechenweg, Ergebnis, Einheit</td><td></td></tr></table></div>
+<h3>Notenschlüssel</h3>
+<div class="tab" style="max-width:560px"><table><thead><tr><th>Note</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead><tr><th>Punkte ab</th><td>92</td><td>81</td><td>67</td><td>50</td><td>30</td><td>0</td></tr></table></div>
+<p>Die AP1 zählt 20 % der Gesamtnote. Du kannst nicht durchfallen im Sinne von „nicht weitermachen“, aber die Punkte nimmst du mit in die AP2.</p>
+</section>
+
+<section id="orig" data-nav="Originale üben">
+<h2>Welche Originalaufgabe passt zu welchem Thema?</h2>
+<p>Die Originalprüfungen liegen nicht in diesem Repo, weil die ZPA ihre Veröffentlichung untersagt. Wenn du sie über Betrieb oder Schule hast, siehst du hier, wo du aufschlagen musst.</p>
+<div class="tab"><table><thead><tr><th>Thema</th><th>Aufgaben in den Originalen</th></tr></thead>
+<tr><td><a href="sicherheit.html">IT-Sicherheit</a></td><td>2021 H: 4. 2023 F: 3. 2023 H: 3. 2024 F: 4a bis e. 2024 H: 1a bis c, 3c. 2025 F: 1e, 2. 2025 H: 3a bis d, 3h</td></tr>
+<tr><td><a href="wirtschaft.html">Wirtschaft</a></td><td>2021 H: 3b. 2022 F: 4c. 2022 H: 1a, e, f, 3g. 2023 F: 1b bis 2b. 2023 H: 2e. 2024 F: 1a, b, d bis f. 2024 H: 2a, 2f, 3a, 4c bis e. 2025 F: 1a, 4c. 2025 H: 1a bis d, 2cc</td></tr>
+<tr><td><a href="netzwerk.html">Netzwerk</a></td><td>2022 F: 3. 2022 H: 3a bis f. 2024 F: 2. 2024 H: 1d. 2025 F: 1d, 2db, 4e. 2025 H: 3f, g</td></tr>
+<tr><td><a href="arbeitsplatz.html">Arbeitsplatz, KI, Kommunikation</a></td><td>2021 H: 3c, d. 2022 F: 1a, b, 4a, b. 2023 F: 4a. 2023 H: 1b bis e, 2a bis d, f. 2025 F: 2c, 4a, b, d. 2025 H: 1e, 2a, 2bb</td></tr>
+<tr><td><a href="projekt.html">Projektmanagement</a></td><td>2021 H: 1, 3a. 2022 F: 1c. 2022 H: 1b bis d. 2023 F: 4b. 2023 H: 4a, b. 2024 H: 4a. 2025 F: 3a</td></tr>
+<tr><td><a href="hardware.html">Hardware und Energie</a></td><td>2021 H: 2a bis d. 2022 F: 2. 2022 H: 2e. 2023 F: 1a. 2024 F: 1c, 3e, f. 2024 H: 3b. 2025 F: 1b, c. 2025 H: 3e</td></tr>
+<tr><td><a href="programmierung.html">Programmieren und UML</a></td><td>2021 H: 2e. 2023 F: 4c. 2023 H: 1a. 2024 H: 2b bis e. 2025 F: 3b bis e. 2025 H: 2ba, 4c, d</td></tr>
+<tr><td><a href="rechnen.html">IT-Rechnen</a></td><td>2022 F: 4e. 2022 H: 2a, b. 2024 F: 3a bis d, 4f. 2025 H: 2ca, cb</td></tr>
+<tr><td><a href="datenbanken.html">Datenbanken</a></td><td>2022 H: 4c. 2023 H: 4ca. 2024 H: 4b. 2025 F: 4f. 2025 H: 4a, b</td></tr></table></div>
+<div class="merk falle"><p>Zwei Lösungshinweise sind mit Vorsicht zu lesen. 2025 H, 2cb: Aus 9,91 GiB werden dort 9,92, also wurde aufgerundet, obwohl „runden“ verlangt ist. 2021 H, 2a: Dort steht „0,3 Cent/kWh“, gemeint sind 0,30 EUR.</p></div>
+</section>
+</main>
+<script>
+AP1.start({id:'plan',ex:{}});
+document.querySelector('.stand').remove();
+const {$,el,speicher}=AP1;
+/* Punkte je Thema und Prüfung, ausgezählt aus den Originalen. Jede Spalte ergibt 100. */
+const PR=['2021 H','2022 F','2022 H','2023 F','2023 H','2024 F','2024 H','2025 F','2025 H'];
+const M=[['wirtschaft','Beschaffung und Wirtschaft',4,5,19,47,5,22,29,14,21],['sicherheit','IT-Sicherheit und Datenschutz',24,0,0,24,22,20,19,21,15],['arbeitsplatz','Arbeitsplatz, Software, Kommunikation',10,26,0,4,39,0,0,16,14],['netzwerk','Netzwerk',0,25,18,0,0,24,15,9,6],['projekt','Projektmanagement',30,7,14,6,15,0,6,10,0],['hardware','Hardware und Energie',17,24,4,4,0,11,8,6,5],['programmierung','Programmieren und UML',8,0,0,8,6,0,17,20,19],['rechnen','IT-Rechnen',0,4,8,0,0,23,0,0,6],['datenbanken','Datenbanken und ERM',0,0,6,0,5,0,6,4,14],[null,'Gestrichen: SQL, RAID, Struktogramm',7,9,31,7,8,0,0,0,0]];
+$('#mx').innerHTML=`<table><thead><tr><th>Thema</th>${PR.map(p=>`<th class="z">${p}</th>`).join('')}<th class="z">Summe</th></tr></thead>${M.map(([l,n,...w])=>`<tr><td>${l?`<a href="${l}.html">${n}</a>`:`<span style="color:var(--grau)">${n}</span>`}</td>${w.map(x=>`<td class="z" style="background:color-mix(in srgb, var(--marker) ${l?Math.min(100,x*3):0}%, transparent)">${x||''}</td>`).join('')}<th class="z">${w.reduce((a,b)=>a+b)}</th></tr>`).join('')}</table>`;
+/* Lernplan */
+const T=new Date(AP1.TERMIN+'T08:00:00'),tag=864e5,mo=new Date(T);mo.setDate(T.getDate()-(T.getDay()+6)%7);
+const D=d=>d.toLocaleDateString('de-DE',{day:'numeric',month:'long'}),L=(i,t)=>`<a href="${i}.html">${t}</a>`;
+const W=[[8,`${L('sicherheit','IT-Sicherheit')}: Seite durcharbeiten, offene Aufgaben auf Papier.`],[7,`${L('wirtschaft','Wirtschaft')}: jede Rechenart dreimal mit neuen Zahlen.`],[6,`${L('netzwerk','Netzwerk')} und ${L('rechnen','IT-Rechnen')}.`],[5,`${L('arbeitsplatz','Arbeitsplatz und KI')} und ${L('datenbanken','Datenbanken')}: zwei ERM auf Papier zeichnen.`],[4,`${L('projekt','Projektmanagement')} und ${L('hardware','Hardware')}: drei Netzpläne fehlerfrei.`],[3,`${L('programmierung','Programmieren und UML')}, danach ${L('simulation','Simulation A')} unter Zeitdruck.`],[2,'Originale 2021 H bis 2023 H mit Uhr. SQL, RAID und Struktogramme auslassen.'],[1,`Originale 2024 F bis 2025 H mit Uhr, dazu ${L('simulation','Simulation B')}. Nur noch Lücken schließen.`],[0,'Prüfungswoche: Spickzettel aller Seiten lesen, nichts Neues mehr. Ausweis, Einladung und Taschenrechner bereitlegen.']];
+const jetzt=new Date(),fertig=speicher.get('plan',{});
+$('#lp').innerHTML=`<div class="tab"><table><thead><tr><th>Erledigt</th><th>Woche ab</th><th>Das steht an</th></tr></thead>${W.map(([w,t])=>{const s=new Date(mo);s.setDate(mo.getDate()-7*w);const e=new Date(s);e.setDate(s.getDate()+7);const da=jetzt>=s&&jetzt<e;return`<tr${da?' style="background:var(--stift-hell)"':''}><td><input type="checkbox" data-w="${w}" aria-label="Woche ab ${D(s)} erledigt" style="width:18px;height:18px;accent-color:var(--rot)"${fertig[w]?' checked':''}></td><td style="white-space:nowrap">${D(s)}${da?'<br><b>diese Woche</b>':''}</td><td>${t}</td></tr>`}).join('')}</table></div>`;
+AP1.$$('#lp input').forEach(i=>i.onchange=()=>{fertig[i.dataset.w]=i.checked;speicher.set('plan',fertig)});
+const r=Math.ceil((T-jetzt)/tag);$('#rest').textContent=`Schriftliche AP1: ${T.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}${r>0?`, noch ${r} ${r===1?'Tag':'Tage'}`:''}. Maßgeblich ist deine Einladung von der IHK.`;
+</script>
+</body>
+
+</html>

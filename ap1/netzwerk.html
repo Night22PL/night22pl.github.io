@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Netzwerk | AP1</title>
+    <link rel="icon" href="../resources/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=DM+Sans:opsz,wght@9..40,400..700&family=DM+Serif+Display&family=Kalam&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="ap1.css">
+    <script src="ap1.js"></script>
+</head>
+
+<body>
+<main class="bogen">
+<div class="kopf">
+<h1>Vom Kabel bis zum Port</h1>
+<p>Ein Rechner kommt nicht ins Netz, und du sollst herausfinden, warum. Fast jede Netzwerkaufgabe der AP1 läuft auf diese Situation hinaus.</p>
+<p class="kam">Kam dran in 6 von 9 AP1-Prüfungen, zusammen 97 von 900 Punkten. Subnetze rechnest du dort im Kleinen: Netzadresse, letzte nutzbare Adresse, Gateway.</p>
+</div>
+
+<section id="osi" data-nav="OSI">
+<h2>OSI-Modell als Fehlersuchplan</h2>
+<p>In der Prüfung sollst du das Modell <mark>anwenden</mark>: eine Schicht benennen, ein Protokoll oder eine Adresse zuordnen und einen typischen Fehler nennen. Such von unten nach oben, dann schließt du Schicht für Schicht aus.</p>
+<div class="tab"><table>
+<thead><tr><th>Nr.</th><th>Schicht</th><th>Protokolle</th><th>Adresse, Gerät</th><th>Typischer Fehler</th></tr></thead>
+<tr><td>7</td><td>Anwendung (Application)</td><td>HTTP, DNS, DHCP, SMTP, IMAP, SSH</td><td></td><td>Dienst falsch konfiguriert, DNS-Server fehlt</td></tr>
+<tr><td>6</td><td>Darstellung (Presentation)</td><td>Zeichensätze, Kompression, oft TLS</td><td></td><td>Falsche Codierung</td></tr>
+<tr><td>5</td><td>Sitzung (Session)</td><td>RPC, NetBIOS</td><td></td><td>Sitzung bricht ab</td></tr>
+<tr><td>4</td><td>Transport</td><td>TCP, UDP</td><td>Port</td><td>Port in der Firewall gesperrt</td></tr>
+<tr><td>3</td><td>Vermittlung (Network)</td><td>IPv4, IPv6, ICMP</td><td>IP-Adresse, Router</td><td>Falsche IP-Adresse, Maske oder Gateway</td></tr>
+<tr><td>2</td><td>Sicherung (Data Link)</td><td>Ethernet, WLAN (802.11)</td><td>MAC-Adresse, Switch</td><td>Netzwerkkarte defekt, falsches VLAN</td></tr>
+<tr><td>1</td><td>Bitübertragung (Physical)</td><td></td><td>Kabel, Stecker, Hub, Repeater</td><td>Kabel nicht gesteckt, kein Funksignal</td></tr>
+</table></div>
+<div class="merk"><p><b>Merksatz von 7 nach 1:</b> Alle Deutschen Schüler Trinken Verschiedene Sorten Bier.</p><p>Die LED an der Netzwerkbuchse gehört zu Schicht 1: Leuchtet sie dauerhaft, steht die Verbindung. Blinkt sie, werden Daten übertragen.</p></div>
+<div data-ex="osi1"></div>
+<div data-ex="osi2"></div>
+</section>
+
+<section id="ipv4" data-nav="IPv4 und Subnetz">
+<h2>IPv4: Netz, Hosts, Broadcast</h2>
+<p>Die Präfixlänge sagt, wie viele der 32 Bit zum <b>Netz</b> gehören. Der Rest sind Hostbits. Alle Hostbits 0 ergibt die Netzadresse, alle Hostbits 1 die Broadcastadresse. Beide darfst du keinem Gerät geben.</p>
+<div class="labor"><h3>Bits schieben</h3>
+<div class="regler"><label>IPv4-Adresse<input type="text" id="ip" value="192.168.100.42" size="16"></label><label>Präfix <output id="po"></output><input type="range" id="pr" min="8" max="30" value="26"></label></div>
+<div id="bits" class="mono" style="overflow-x:auto;white-space:nowrap;font-size:1.02rem;margin-bottom:8px" aria-live="off"></div>
+<div class="werte" id="ipw"></div></div>
+<div class="merk"><p><b>Schneller Weg ohne Binärzahlen:</b> Blockgröße = 256 minus Maskenwert im interessanten Oktett. Bei /26 ist die Maske 255.255.255.192, also 256 − 192 = 64. Die Netze beginnen bei 0, 64, 128 und 192. Die Broadcastadresse liegt eins vor dem nächsten Netz.</p></div>
+<div class="tab"><table><thead><tr><th>Präfix</th><th>Maske (letztes Oktett)</th><th class="z">Adressen</th><th class="z">Nutzbar</th></tr></thead>
+<tr><td>/24</td><td>255.255.255.0</td><td class="z">256</td><td class="z">254</td></tr><tr><td>/25</td><td>.128</td><td class="z">128</td><td class="z">126</td></tr><tr><td>/26</td><td>.192</td><td class="z">64</td><td class="z">62</td></tr><tr><td>/27</td><td>.224</td><td class="z">32</td><td class="z">30</td></tr><tr><td>/28</td><td>.240</td><td class="z">16</td><td class="z">14</td></tr><tr><td>/29</td><td>.248</td><td class="z">8</td><td class="z">6</td></tr><tr><td>/30</td><td>.252</td><td class="z">4</td><td class="z">2</td></tr></table></div>
+<div data-ex="ip1"></div>
+</section>
+
+<section id="dhcp" data-nav="DHCP">
+<h2>DHCP und feste Adressen</h2>
+<div class="zwei"><div><h3>Automatisch per DHCP</h3><p>Der DHCP-Server vergibt IP-Adresse, Subnetzmaske, Standardgateway und DNS-Server auf Zeit (Lease). Ablauf: <b>D</b>iscover, <b>O</b>ffer, <b>R</b>equest, <b>A</b>cknowledge.</p></div>
+<div><h3>Statisch</h3><p>Sinnvoll für Drucker, Server und fernzuwartende Geräte, weil die Adresse gleich bleibt. Nimm eine freie Adresse <mark>im selben Netz, aber außerhalb des DHCP-Bereichs</mark>, sonst drohen doppelte Adressen.</p></div></div>
+<div class="merk falle"><p><b>169.254.x.x</b> heißt: Der Rechner steht auf automatisch, hat aber keinen DHCP-Server erreicht und sich selbst eine Adresse gegeben (APIPA). Das ist die Antwort auf die Frage nach der „komischen“ Adresse.</p></div>
+<div data-ex="dhcp1"></div>
+</section>
+
+<section id="ipv6" data-nav="IPv6">
+<h2>IPv6 lesen und schreiben</h2>
+<p>128 Bit in acht Blöcken zu je vier Hexadezimalziffern. Führende Nullen im Block darfst du weglassen, <b>eine</b> Folge von Nullblöcken wird zu <code>::</code>.</p>
+<div class="tab"><table><thead><tr><th>Adresse</th><th>Bedeutung</th></tr></thead>
+<tr><td><code>fe80::/10</code></td><td>Link-lokal. Gibt sich jedes Gerät selbst, gilt nur im eigenen Segment und wird nicht geroutet.</td></tr>
+<tr><td><code>2000::/3</code></td><td>Global Unicast, weltweit eindeutig und routbar. <code>2001:db8::/32</code> ist für Beispiele reserviert.</td></tr>
+<tr><td><code>fc00::/7</code></td><td>Unique Local, privat wie 192.168.x.x</td></tr>
+<tr><td><code>::1</code></td><td>Loopback, der eigene Rechner</td></tr></table></div>
+<p>Übliche Aufteilung: 48 Bit Standortpräfix, 16 Bit Teilnetz-ID, 64 Bit Interface-Identifier. Mit 16 Bit Teilnetz-ID sind 2<sup>16</sup> = 65.536 Teilnetze möglich.</p>
+<div class="merk"><p><b>Vorteile gegenüber IPv4:</b> riesiger Adressraum, NAT ist nicht mehr nötig, Geräte konfigurieren sich selbst (SLAAC), schlankerer Header.</p></div>
+<div data-ex="v6a"></div>
+<div data-ex="v6b"></div>
+</section>
+
+<section id="befehle" data-nav="Befehle">
+<h2>Die Konsole im Griff</h2>
+<div class="tab"><table><thead><tr><th>Windows</th><th>Linux</th><th>Wofür</th></tr></thead>
+<tr><td><code>ipconfig /all</code></td><td><code>ip addr</code></td><td>IP, Maske, Gateway, MAC-Adresse, DHCP- und DNS-Server anzeigen</td></tr>
+<tr><td><code>ipconfig /renew</code></td><td><code>dhclient</code></td><td>Neue Adresse beim DHCP-Server anfordern</td></tr>
+<tr><td><code>ping 192.168.0.1</code></td><td><code>ping</code></td><td>Erreichbarkeit und Antwortzeit prüfen (ICMP)</td></tr>
+<tr><td><code>tracert</code></td><td><code>traceroute</code></td><td>Weg über alle Router zeigen</td></tr>
+<tr><td><code>arp -a</code></td><td><code>ip neigh</code></td><td>Zuordnung IP-Adresse zu MAC-Adresse im LAN</td></tr>
+<tr><td><code>nslookup</code></td><td><code>dig</code></td><td>Namensauflösung prüfen</td></tr>
+<tr><td><code>netstat</code></td><td><code>ss</code></td><td>Offene Ports und Verbindungen</td></tr></table></div>
+<p><b>ARP</b> in einem Satz: Im LAN wird an MAC-Adressen zugestellt, der Rechner kennt aber nur die Ziel-IP. Also fragt er per Broadcast, wem die IP gehört, und merkt sich die MAC-Adresse aus der Antwort.</p>
+<div data-ex="bef1"></div>
+</section>
+
+<section id="lan" data-nav="LAN und WLAN">
+<h2>Patchfeld, Switch und WLAN</h2>
+<p>Von der Netzwerkdose führt ein fest verlegtes Kabel zum <b>Patchfeld</b> im Schrank. Erst ein Patchkabel vom Patchfeld zum <b>Switch</b> macht die Dose nutzbar. Ist ein Port im Patchfeld nicht gesteckt, ist die zugehörige Dose tot.</p>
+<div class="labor"><h3>Welche Dose funktioniert?</h3><p>Verbunden sind nur die Patchfeld-Ports mit einem Kabel zum Switch. Tipp die Dose an, an der ein Gerät Verbindung bekommt.</p><div id="patch"></div></div>
+<div class="tab"><table><thead><tr><th></th><th>WPA2/WPA3-Personal (PSK)</th><th>WPA2/WPA3-Enterprise (802.1X)</th></tr></thead>
+<tr><th>Anmeldung</th><td>Ein gemeinsamer Schlüssel für alle</td><td>Eigene Zugangsdaten je Person, geprüft vom RADIUS-Server</td></tr>
+<tr><th>Vorteil</th><td>Schnell eingerichtet</td><td>Einzelne Zugänge sperrbar, sicherer</td></tr>
+<tr><th>Nachteil</th><td>Schlüssel spricht sich herum, bei Weggang neu setzen</td><td>Aufwendiger, Server nötig</td></tr>
+<tr><th>Passt für</th><td>Zuhause, kleine Firmen</td><td>Mittlere und große Unternehmen</td></tr></table></div>
+<p>Zum Anmelden brauchst du bei Personal zwei Angaben: <b>SSID</b> und <b>Schlüssel</b>.</p>
+<div data-ex="lan1"></div>
+</section>
+
+<section id="ports" data-nav="Ports">
+<h2>Dienste und Ports</h2>
+<div class="tab"><table><thead><tr><th>Dienst</th><th class="z">Port</th><th>Zweck</th><th>Verschlüsselt?</th></tr></thead>
+<tr><td>FTP</td><td class="z">20/21</td><td>Dateien übertragen</td><td>nein</td></tr><tr><td>SSH, SFTP</td><td class="z">22</td><td>Fernzugriff auf die Konsole, Dateien</td><td>ja</td></tr><tr><td>Telnet</td><td class="z">23</td><td>Fernzugriff auf die Konsole</td><td>nein</td></tr><tr><td>SMTP</td><td class="z">25, 587</td><td>E-Mail versenden</td><td>587 mit STARTTLS</td></tr><tr><td>DNS</td><td class="z">53</td><td>Name zu IP-Adresse</td><td>nein</td></tr><tr><td>DHCP</td><td class="z">67/68</td><td>Netzwerkdaten zuweisen</td><td>nein</td></tr><tr><td>HTTP / HTTPS</td><td class="z">80 / 443</td><td>Webseiten</td><td>nur HTTPS (TLS)</td></tr><tr><td>POP3 / POP3S</td><td class="z">110 / 995</td><td>E-Mail abholen</td><td>nur 995</td></tr><tr><td>IMAP / IMAPS</td><td class="z">143 / 993</td><td>E-Mail auf dem Server verwalten</td><td>nur 993</td></tr><tr><td>RDP</td><td class="z">3389</td><td>Remotedesktop</td><td>ja</td></tr></table></div>
+<div class="merk"><p><b>IMAP oder POP3?</b> Bei IMAP bleiben die Mails auf dem Server, mehrere Geräte sehen denselben Stand. POP3 lädt sie herunter und löscht sie üblicherweise vom Server.</p></div>
+<div data-ex="port1"></div>
+</section>
+
+<section id="ernst" data-nav="Prüfungsaufgaben">
+<h2>So wird gefragt</h2>
+<div data-ex="f1"></div><div data-ex="f2"></div><div data-ex="f3"></div>
+</section>
+
+<section id="spick" class="spickseite" data-nav="Spickzettel">
+<h2>Spickzettel Netzwerk</h2>
+<div class="spick">
+<div><h3>OSI</h3><p>7 Anwendung, 6 Darstellung, 5 Sitzung, 4 Transport (Port), 3 Vermittlung (IP, Router), 2 Sicherung (MAC, Switch), 1 Bitübertragung (Kabel)</p></div>
+<div><h3>IPv4</h3><p>Adressen = 2<sup>Hostbits</sup>, nutzbar minus 2<br>Blockgröße = 256 − Maske<br>Broadcast = nächstes Netz − 1<br>Letzte nutzbare = Broadcast − 1</p></div>
+<div><h3>Besondere Adressen</h3><p>169.254.x.x: kein DHCP erreicht<br>127.0.0.1 und ::1: Loopback<br>fe80::: link-lokal, selbst vergeben<br>Privat: 10.x, 172.16 bis 172.31, 192.168.x</p></div>
+<div><h3>IPv6</h3><p>128 Bit, 8 Blöcke, :: nur einmal. 48 + 16 + 64 Bit</p></div>
+<div><h3>Befehle</h3><p>ipconfig /all, ping, tracert, arp -a, nslookup</p></div>
+<div><h3>Ports</h3><p>22 SSH, 23 Telnet, 25 SMTP, 53 DNS, 80 HTTP, 443 HTTPS, 993 IMAPS</p></div>
+</div>
+<div class="knoepfe"><button class="kn leer" onclick="print()">Spickzettel drucken</button></div>
+</section>
+</main>
+<script>
+const {Z}=AP1, i2s=n=>[24,16,8,0].map(s=>(n>>>s)&255).join('.'), s2i=s=>s.split('.').reduce((a,b)=>(a*256+Number(b)),0)>>>0;
+const mask=p=>(0xffffffff<<(32-p))>>>0;
+const v6lang=k=>{let[a,b]=k.split('::');a=a?a.split(':'):[];if(b!==undefined){b=b?b.split(':'):[];while(a.length+b.length<8)a.push('0');a=a.concat(b)}return a.map(x=>x.padStart(4,'0')).join(':')};
+AP1.start({id:'netzwerk',ex:{
+osi1:{type:'zuordnung',p:8,titel:'Welche Schicht ist es?',kam:'2022 F, 2024 F',o:['1 Bitübertragung','2 Sicherung','3 Vermittlung','4 Transport','7 Anwendung'],z:[
+['Das Patchkabel ist nicht eingesteckt.','1 Bitübertragung'],['MAC-Adresse 3C-52-82-1A-0F-9B','2 Sicherung'],['Der Switch leitet Frames weiter.','2 Sicherung'],['Das Standardgateway ist falsch eingetragen.','3 Vermittlung'],['Port 443 ist gesperrt.','4 Transport','Der Port gehört zu TCP und UDP, auch wenn auf ihm ein Anwendungsprotokoll läuft.'],['Der DHCP-Server antwortet nicht.','7 Anwendung','DHCP ist ein Anwendungsprotokoll, das eine Schicht-3-Adresse verteilt.'],['Link-lokale IPv6-Adresse','3 Vermittlung'],['Die Signalstärke des WLANs ist zu schwach.','1 Bitübertragung']]},
+osi2:{type:'reihenfolge',p:3,titel:'Fehlersuche von unten nach oben',q:'Ein PC erreicht das Internet nicht. Tipp die Prüfschritte in der Reihenfolge an, die dem OSI-Modell von Schicht 1 aufwärts folgt.',s:['Leuchtet die LED an der Netzwerkbuchse?','Zeigt arp -a einen Eintrag für das Gateway?','Antwortet das Gateway auf ping?','Lässt die Firewall Port 443 durch?','Löst nslookup den Namen der Webseite auf?']},
+ip1:{type:'rechnen',p:6,titel:'Subnetz bestimmen',kam:'2025 F, 2025 H',gen(Z){const p=Z.int(25,29),b=2**(32-p),netz=(s2i(Z.aus(['192.168.','172.20.','10.40.'])+Z.int(1,200)+'.0')+b*Z.int(0,2**(p-24)-1))>>>0,h=(netz+Z.int(1,b-3))>>>0;
+return{q:`<p>Ein PC hat die Adresse <b class="mono">${i2s(h)}/${p}</b>. Bestimme die Werte seines Netzes.</p>`,f:[{l:'Subnetzmaske',s:i2s(mask(p))},{l:'Netzadresse',s:i2s(netz)},{l:'Broadcastadresse',s:i2s(netz+b-1)},{l:'Letzte nutzbare Adresse',s:i2s(netz+b-2)},{l:'Vorletzte nutzbare Adresse',s:i2s(netz+b-3)},{l:'Nutzbare Adressen',v:b-2,d:0}],
+w:[`/${p} lässt 32 − ${p} = ${32-p} Hostbits. Das sind 2<sup>${32-p}</sup> = ${b} Adressen.`,`Maske im letzten Oktett: 256 − ${b} = ${256-b}.`,`Netze beginnen im Abstand von ${b}. ${h&255} liegt im Block ab ${netz&255}.`,`Broadcast: ${netz&255} + ${b} − 1 = ${(netz+b-1)&255}.`,`Letzte nutzbare Adresse ist eins darunter, die vorletzte zwei darunter.`,`Nutzbar: ${b} − 2 = ${b-2}.`]}}},
+dhcp1:{type:'zuordnung',p:5,titel:'Ausgabe von ipconfig deuten',q:'<p>Im Netz 10.20.30.0/24 vergibt ein DHCP-Server die Adressen .100 bis .199, der Router ist 10.20.30.1. Was ist los?</p>',o:['Alles in Ordnung','DHCP-Server nicht erreicht','Gefahr eines Adresskonflikts','Falsches Netz','Gateway falsch'],z:[
+['IP 169.254.88.10, Maske 255.255.0.0, kein Gateway','DHCP-Server nicht erreicht'],['Statisch: 10.20.30.150/24, Gateway 10.20.30.1','Gefahr eines Adresskonflikts','Die Adresse liegt im DHCP-Bereich und könnte ein zweites Mal vergeben werden.'],['Statisch: 10.20.31.20/24, Gateway 10.20.30.1','Falsches Netz'],['Statisch: 10.20.30.20/24, Gateway 10.20.30.1','Alles in Ordnung'],['Statisch: 10.20.30.21/24, Gateway 10.20.30.255','Gateway falsch','Die .255 ist hier die Broadcastadresse.']]},
+v6a:{type:'rechnen',p:4,titel:'IPv6-Adresse zerlegen',kam:'2022 H, 2024 F',gen(Z){const hx=(n)=>Z.int(16**(n-1),16**n-1).toString(16),a=['2001','db8',hx(4)],t=hx(2),i=Z.int(1,9),k=`${a.join(':')}:${t}::${i}`,L=v6lang(k),b=L.split(':');
+return{q:`<p>Gegeben ist <b class="mono">${k}/64</b> mit 48 Bit Standortpräfix und 16 Bit Teilnetz-ID. Schreib alles ungekürzt.</p>`,f:[{l:'Ungekürzte Adresse',s:L},{l:'Standortpräfix',s:b.slice(0,3).join(':')},{l:'Teilnetz-ID',s:b[3]},{l:'Interface-Identifier',s:b.slice(4).join(':')}],w:[`Jeden Block links mit Nullen auf vier Ziffern auffüllen: db8 wird 0db8, ${t} wird ${b[3]}.`,`<code>::</code> steht für so viele Nullblöcke, dass es acht Blöcke werden: ${L}`,'Ein Block hat 16 Bit. 48 Bit sind also drei Blöcke, die Teilnetz-ID ist der vierte.','Die letzten vier Blöcke (64 Bit) sind der Interface-Identifier.']}}},
+v6b:{type:'wahl',p:3,f:[{q:'Warum zeigt ein Gerät eine Adresse mit fe80 an, obwohl niemand IPv6 eingerichtet hat?',o:['Der DHCP-Server hat sie zugewiesen.','Das Gerät hat sich selbst eine link-lokale Adresse gegeben.','Der Router hat sie per NAT übersetzt.'],a:1,e:'Link-lokale Adressen erzeugt jedes Interface automatisch.'},{q:'Welche Schreibweise ist gültig?',o:['2001:db8::7::1','2001:db8:0:7::1','2001:db8:g7::1'],a:1,e:'Das doppelte :: darf nur einmal vorkommen, und g ist keine Hexadezimalziffer.'},{q:'Wie viele /64-Teilnetze passen in ein /48-Präfix?',o:['256','65.536','4.096'],a:1,e:'64 − 48 = 16 Bit, also 2 hoch 16.'}]},
+bef1:{type:'zuordnung',p:5,titel:'Welcher Befehl hilft?',o:['ping','ipconfig /all','arp -a','tracert','nslookup'],z:[['Du brauchst die MAC-Adresse deines eigenen PCs.','ipconfig /all'],['Du willst wissen, ob der Router antwortet.','ping'],['Du suchst die MAC-Adresse, die dein PC zu einer IP im LAN gelernt hat.','arp -a'],['Der Server antwortet langsam, du suchst den bremsenden Abschnitt.','tracert'],['Die Seite geht über die IP-Adresse, aber nicht über den Namen.','nslookup']]},
+lan1:{type:'wahl',p:3,f:[{q:'Eine Mitarbeiterin verlässt die Firma. Bei welchem Verfahren reicht es, ein einzelnes Konto zu sperren?',o:['WPA2-Personal','WPA2-Enterprise mit RADIUS','WEP'],a:1,e:'Bei Personal müsste der gemeinsame Schlüssel überall geändert werden.'},{q:'Welches Gerät braucht man für die Anmeldung im WLAN mit 802.1X zusätzlich?',o:['Einen RADIUS-Server','Einen Hub','Einen zweiten Router'],a:0,e:'Der Access Point leitet die Anmeldedaten zur Prüfung an den RADIUS-Server weiter.'},{q:'Was bedeutet PoE?',o:['Port over Ethernet','Power over Ethernet','Protocol of Encryption'],a:1,e:'Geräte wie IP-Kameras, Telefone oder Access Points bekommen Strom über das Netzwerkkabel.'}]},
+port1:{type:'zuordnung',p:6,titel:'Dienst und Port',o:['22','23','25','53','443','993'],z:[['Mails auf dem Server verschlüsselt verwalten (IMAPS)','993'],['Verschlüsselt auf der Konsole eines Servers arbeiten','22'],['Mails zwischen Servern weitergeben','25'],['Webseite verschlüsselt aufrufen','443'],['Namen in IP-Adressen auflösen','53'],['Unverschlüsselter Konsolenzugriff, nicht mehr verwenden','23']]},
+f1:{type:'frei',p:5,titel:'Unbeschriftete Doppeldose',kam:'2024 H',q:'<p>In einem Lagerbüro gibt es eine Doppeldose ohne Beschriftung. Eine Buchse führt ins Gästenetz (Gateway 10.8.0.1), die andere ins Firmennetz. Du hast ein Notebook mit fester Adresse 10.8.0.5/24 und ein Patchkabel. <b>Beschreiben</b> Sie stichpunktartig, wie Sie die Gästebuchse finden. (5 Punkte)</p>',k:[['Notebook mit dem Patchkabel an die erste Buchse anschließen',1],['Konsole öffnen und <code>ping 10.8.0.1</code> eingeben',1],['Antwort erhalten: Diese Buchse ist das Gästenetz, beschriften',1],['Keine Antwort: Kabel in die zweite Buchse stecken und ping wiederholen',1],['Bei Erfolg die zweite Buchse beschriften (oder Kabel und Patchfeld prüfen, wenn beide schweigen)',1]]},
+f2:{type:'frei',p:3,titel:'ARP erklären',kam:'2024 F',q:'<p><b>Erläutern</b> Sie die Aufgabe von ARP bei der Kommunikation in einem LAN. (3 Punkte)</p>',k:[['ARP ermittelt zu einer bekannten IP-Adresse die zugehörige MAC-Adresse',1.5],['Anfrage geht als Broadcast an alle Geräte im LAN',0.5],['Das Gerät mit der IP antwortet, die Zuordnung landet im ARP-Cache',1]],l:'<p>„Erläutern“ heißt: Zusammenhang erklären, am besten mit Beispiel. Ein einzelnes Stichwort reicht nicht für volle Punkte.</p>'},
+f3:{type:'frei',p:4,titel:'Sicherer Zugriff auf einen Cloud-Server',kam:'2025 F',q:'<p>Sie sollen einen Linux-Server in der Cloud administrieren. Zur Auswahl stehen SSH und Telnet. <b>Nennen</b> Sie Protokoll und Standardport Ihrer Wahl und <b>begründen</b> Sie die Entscheidung. (4 Punkte)</p>',k:[['SSH',1],['Port 22',1],['SSH verschlüsselt die gesamte Übertragung, auch Benutzername und Passwort',1],['Telnet überträgt im Klartext und kann mitgelesen werden',1]]}
+}});
+/* Labor Bits */
+const ip=AP1.$('#ip'),pr=AP1.$('#pr');
+function bits(){const p=+pr.value;AP1.$('#po').textContent='/'+p;const ok=/^(\d{1,3}\.){3}\d{1,3}$/.test(ip.value.trim())&&ip.value.split('.').every(x=>+x<256);ip.classList.toggle('falsch',!ok);if(!ok)return;
+const n=s2i(ip.value.trim()),b=n.toString(2).padStart(32,'0'),netz=(n&mask(p))>>>0,bc=(netz|~mask(p))>>>0;
+AP1.$('#bits').innerHTML=[...b].map((c,i)=>`<span style="background:${i<p?'var(--stift-hell)':'var(--marker)'};padding:3px 2px">${c}</span>${i%8===7&&i<31?'<b> . </b>':''}`).join('')+'<br><small style="font-family:DM Sans,sans-serif;color:var(--grau)">Blau: Netzbits. Lachs: Hostbits.</small>';
+AP1.$('#ipw').innerHTML=[['Subnetzmaske',i2s(mask(p))],['Netzadresse',i2s(netz)],['Erste nutzbare',i2s(netz+1)],['Letzte nutzbare',i2s(bc-1)],['Broadcast',i2s(bc)],['Nutzbare Adressen',AP1.fmt(2**(32-p)-2,0)]].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}
+ip.oninput=pr.oninput=bits;bits();
+/* Labor Patchfeld */
+function patch(){const zu=Z.misch([1,2,3,4,5,6]).slice(0,3),frei=[1,2,3,4,5,6].filter(x=>!zu.includes(x)),dosen=Z.misch([zu[0],...frei]);const x=i=>40+(i-1)*70;
+const sw=Z.misch([1,2,3,4,5,6]).slice(0,3);
+AP1.$('#patch').innerHTML=`<svg viewBox="0 0 470 190" style="width:100%;max-width:560px" role="img" aria-label="Patchfeld und Switch, verbunden sind die Ports ${zu.join(', ')}" font-family="DM Sans" font-size="13" fill="var(--tinte)"><text x="8" y="16">Patchfeld</text><rect x="8" y="24" width="454" height="44" fill="none" stroke="var(--tinte)"/><text x="8" y="184">Switch</text><rect x="8" y="122" width="454" height="44" fill="none" stroke="var(--tinte)"/>${[1,2,3,4,5,6].map(i=>`<rect x="${x(i)}" y="34" width="26" height="24" fill="var(--feld)" stroke="var(--grau)"/><text x="${x(i)+13}" y="51" text-anchor="middle">${i}</text><rect x="${x(i)}" y="132" width="26" height="24" fill="var(--feld)" stroke="var(--grau)"/>`).join('')}${zu.map((p,j)=>`<path d="M${x(p)+13} 58 C${x(p)+13} 96 ${x(sw[j])+13} 94 ${x(sw[j])+13} 132" fill="none" stroke="var(--stift)" stroke-width="4"/>`).join('')}</svg><div class="knoepfe"></div>`;
+const k=AP1.$('#patch .knoepfe'),t=AP1.el('span',{'aria-live':'polite'});
+dosen.forEach(d=>k.append(AP1.knopf('Dose '+d,()=>{t.innerHTML=d===zu[0]?`<b class="gut">Richtig.</b> Port ${d} ist mit dem Switch verbunden.`:`<b class="schlecht">Nein.</b> Port ${d} ist am Patchfeld nicht gesteckt.`},true)));k.append(AP1.knopf('Neu stecken',patch,true),t)}
+patch();
+</script>
+</body>
+
+</html>

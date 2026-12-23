@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>IT-Sicherheit und Datenschutz | AP1</title>
+    <link rel="icon" href="../resources/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=DM+Sans:opsz,wght@9..40,400..700&family=DM+Serif+Display&family=Kalam&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="ap1.css">
+    <script src="ap1.js"></script>
+</head>
+
+<body>
+<main class="bogen">
+<div class="kopf">
+<h1>Drei Ziele, viele Maßnahmen</h1>
+<p>Vertraulichkeit, Integrität, Verfügbarkeit: Wenn du bei jeder Maßnahme sagen kannst, welches Ziel sie schützt und wovor, hast du den Großteil dieser Punkte sicher.</p>
+<p class="kam">Kam dran in 7 von 9 AP1-Prüfungen, zusammen 145 von 900 Punkten. Meist geht eine ganze Aufgabe darauf.</p>
+</div>
+
+<section id="ziele" data-nav="Schutzziele">
+<h2>Die Schutzziele</h2>
+<div class="tab"><table><thead><tr><th>Ziel</th><th>Bedeutung</th><th>Verletzt, wenn</th><th>Maßnahmen</th></tr></thead>
+<tr><th>Vertraulichkeit</th><td>Nur Berechtigte können Daten lesen.</td><td>Kundendaten landen im Netz.</td><td>Verschlüsselung, Zugriffsrechte, Passwörter, Blickschutzfolie</td></tr>
+<tr><th>Integrität</th><td>Daten sind vollständig und unverändert, Änderungen fallen auf.</td><td>Jemand ändert unbemerkt eine IBAN.</td><td>Hashwerte, digitale Signatur, Prüfziffern, Schreibrechte</td></tr>
+<tr><th>Verfügbarkeit</th><td>Daten und Systeme sind nutzbar, wenn man sie braucht.</td><td>Der Server steht, niemand kann arbeiten.</td><td>Datensicherung, USV, redundante Systeme, Ersatzgeräte</td></tr>
+<tr><th>Authentizität</th><td>Die Herkunft ist echt und nachprüfbar.</td><td>Eine Mail kommt nicht vom angezeigten Absender.</td><td>Signatur, Zertifikat, Mehrfaktor-Anmeldung</td></tr></table></div>
+<div data-ex="z1"></div>
+<h3>Schutzbedarf feststellen</h3>
+<p>Du bewertest je Anwendung und Schutzziel, wie groß der Schaden im Ernstfall wäre. <b>Normal:</b> begrenzt und überschaubar. <b>Hoch:</b> beträchtlich. <b>Sehr hoch:</b> existenzbedrohend. Schreib in die Begründung immer die <mark>konkrete Folge</mark>, nicht nur „weil es wichtig ist“.</p>
+<div data-ex="z2"></div>
+</section>
+
+<section id="datenschutz" data-nav="Datenschutz">
+<h2>Datenschutz ist nicht Datensicherheit</h2>
+<div class="zwei"><div><h3>Datenschutz</h3><p>Schützt <b>Menschen</b> vor dem Missbrauch ihrer personenbezogenen Daten. Grundlagen: <b>DSGVO</b> und <b>BDSG</b>. Eine der beiden zu nennen reicht fast immer für den Punkt „rechtliche Grundlage“.</p></div><div><h3>Datensicherheit</h3><p>Schützt <b>Daten</b> aller Art vor Verlust, Manipulation und Ausspähen. Die technischen und organisatorischen Maßnahmen dafür nennt das BSI im IT-Grundschutz.</p></div></div>
+<h3>Grundsätze der DSGVO (Art. 5)</h3>
+<ul><li><b>Rechtmäßigkeit und Transparenz:</b> Es braucht eine Rechtsgrundlage, zum Beispiel Einwilligung oder Vertrag.</li><li><b>Zweckbindung:</b> Daten nur für den festgelegten Zweck nutzen.</li><li><b>Datenminimierung:</b> Nur erheben, was nötig ist.</li><li><b>Speicherbegrenzung:</b> Löschen, wenn der Zweck entfällt.</li><li><b>Richtigkeit, Integrität und Vertraulichkeit</b></li></ul>
+<p><b>Rechte der Betroffenen:</b> Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch.</p>
+<div class="merk"><p><b>Besonders geschützt (Art. 9):</b> Gesundheitsdaten, Religion, politische Meinung, Gewerkschaftszugehörigkeit, ethnische Herkunft, Sexualleben, biometrische und genetische Daten. Deshalb spielen so viele Prüfungen in Praxen und Apotheken.</p></div>
+<div data-ex="d1"></div>
+</section>
+
+<section id="zugang" data-nav="Zugang">
+<h2>Zutritt, Zugang, Zugriff</h2>
+<div class="tab"><table><thead><tr><th>Kontrolle</th><th>Frage</th><th>Beispiele</th></tr></thead>
+<tr><th>Zutritt</th><td>Wer kommt in den Raum?</td><td>Kartenleser, PIN-Schloss, Fingerabdruck, Pförtner</td></tr>
+<tr><th>Zugang</th><td>Wer kommt ins System?</td><td>Benutzerkonto, Passwort, 2FA, Bildschirmsperre</td></tr>
+<tr><th>Zugriff</th><td>Wer darf welche Daten lesen oder ändern?</td><td>Rechte, Rollen, Verschlüsselung</td></tr>
+<tr><th>Weitergabe</th><td>Wie kommen Daten sicher von A nach B?</td><td>VPN, TLS, verschlüsselte Datenträger, Protokoll</td></tr></table></div>
+<h3>Womit weist sich jemand aus?</h3>
+<div class="tab"><table><thead><tr><th></th><th>Wissen</th><th>Besitz</th><th>Biometrie</th></tr></thead>
+<tr><th>Beispiel</th><td>Passwort, PIN</td><td>Chipkarte, Smartphone, Token</td><td>Finger, Gesicht, Stimme</td></tr>
+<tr><th>Vorteil</th><td>Kein Zusatzgerät nötig</td><td>Kann weitere Daten speichern, übertragbar</td><td>Schnell, immer dabei</td></tr>
+<tr><th>Risiko</th><td>Wird verraten, erraten, per Phishing abgegriffen</td><td>Wird verloren oder gestohlen</td><td>Erkennung störanfällig, nicht änderbar</td></tr></table></div>
+<p><b>Zwei-Faktor-Authentifizierung</b> kombiniert zwei <mark>verschiedene</mark> dieser Spalten. Passwort plus PIN ist keine 2FA, denn beides ist Wissen.</p>
+<div class="labor"><h3>Wie lange hält ein Passwort?</h3><p>Angenommen, ein Angreifer probiert 10 Milliarden Kombinationen pro Sekunde. Länge schlägt Sonderzeichen.</p>
+<div class="regler"><label>Länge <output id="pwo"></output><input type="range" id="pwl" min="4" max="20" value="8"></label><label>Zeichenvorrat<select id="pwz"><option value="10">nur Ziffern (10)</option><option value="26">Kleinbuchstaben (26)</option><option value="62" selected>Groß, klein, Ziffern (62)</option><option value="94">plus Sonderzeichen (94)</option></select></label></div><div class="werte" id="pww"></div></div>
+<p><b>Kriterien mit Begründung:</b> ausreichende Länge (mehr Kombinationen), großer Zeichenvorrat (schwerer durchzuprobieren), kein Wort aus dem Wörterbuch (Wörterbuchangriff scheitert), je Dienst ein eigenes Passwort (ein Leck öffnet nicht alles).</p>
+<div data-ex="a1"></div>
+</section>
+
+<section id="krypto" data-nav="Verschlüsselung">
+<h2>Verschlüsseln und signieren</h2>
+<div class="tab"><table><thead><tr><th></th><th>Symmetrisch</th><th>Asymmetrisch</th></tr></thead>
+<tr><th>Schlüssel</th><td>Ein gemeinsamer, geheimer Schlüssel</td><td>Schlüsselpaar je Person: öffentlich und privat</td></tr>
+<tr><th>Vorteil</th><td>Schnell, gut für große Datenmengen</td><td>Kein geheimer Schlüssel muss übertragen werden</td></tr>
+<tr><th>Nachteil</th><td>Der Schlüssel muss sicher zum Partner kommen</td><td>Rechenaufwendig, langsamer</td></tr>
+<tr><th>Beispiel</th><td>AES</td><td>RSA, elliptische Kurven</td></tr></table></div>
+<p><b>Hybrid</b> (zum Beispiel TLS) verbindet beides: Der symmetrische Sitzungsschlüssel wird asymmetrisch ausgetauscht, die Daten laufen dann symmetrisch.</p>
+<div class="labor"><h3>Welcher Schlüssel, bitte?</h3><p>Eine Kanzlei schickt einem Mandanten eine Nachricht. Wähle das Ziel und dann für beide Schritte den Schlüssel. Genau diese Skizze musst du in der Prüfung beschreiben können.</p><div id="kr"></div></div>
+<div class="merk"><p><b>Eselsbrücke:</b> Verschlüsseln immer mit etwas <b>vom Empfänger</b> (öffentlich), signieren immer mit etwas <b>von mir</b> (privat). Der private Schlüssel verlässt nie seinen Besitzer.</p></div>
+<div class="labor"><h3>Hashwert ausprobieren</h3><p>Ändere ein einziges Zeichen. Der SHA-256-Wert ist danach völlig anders, aber immer gleich lang. So erkennst du nach einem Download, ob die Datei unverändert ist.</p><input type="text" id="ha" style="width:100%" value="Überweisung 100 EUR an Meier" aria-label="Text für Hashwert"><p class="mono" id="hb" style="overflow-wrap:anywhere;margin:12px 0 0;max-width:none"></p></div>
+<p>Ein <b>digitales Zertifikat</b> bestätigt, dass ein öffentlicher Schlüssel wirklich zu einer Person oder einem Server gehört. Ausgestellt wird es von einer Zertifizierungsstelle (CA). Ein <b>TPM</b> ist ein Chip im PC, der Schlüssel sicher speichert, etwa für BitLocker.</p>
+<div data-ex="k1"></div>
+</section>
+
+<section id="malware" data-nav="Malware und Phishing">
+<h2>Schadsoftware und Phishing</h2>
+<div class="tab"><table><thead><tr><th>Art</th><th>Merkmal, das sie von den anderen unterscheidet</th></tr></thead>
+<tr><td>Virus</td><td>Hängt sich an Programme oder Dateien, verbreitet sich, wenn jemand sie startet</td></tr><tr><td>Wurm</td><td>Verbreitet sich selbstständig über das Netzwerk</td></tr><tr><td>Trojaner</td><td>Tarnt sich als nützliches Programm</td></tr><tr><td>Ransomware</td><td>Verschlüsselt Daten und verlangt Lösegeld</td></tr><tr><td>Spyware</td><td>Späht Daten und Verhalten aus</td></tr><tr><td>Keylogger</td><td>Zeichnet Tastatureingaben auf</td></tr><tr><td>Backdoor</td><td>Öffnet Angreifern einen versteckten Zugang</td></tr><tr><td>Rootkit</td><td>Versteckt sich und andere Malware tief im System</td></tr></table></div>
+<div class="labor"><h3>Woran erkennst du die Fälschung?</h3><p>Tipp alles an, was an dieser Mail verdächtig ist. Es sind fünf Stellen.</p><div id="ph" style="border:1px solid var(--linie);padding:16px 18px;max-width:640px;line-height:1.9"></div><p id="pht" aria-live="polite" style="margin:12px 0 0"></p></div>
+<div class="zwei"><div><h3>Das Unternehmen</h3><ul><li>Spam- und Phishingfilter am Mailserver</li><li>Schulungen und simulierte Angriffe</li><li>2FA, damit ein Passwort allein nichts nützt</li><li>Meldeweg an die IT festlegen</li></ul></div><div><h3>Die Mitarbeitenden</h3><ul><li>Keine Links und Anhänge unbekannter Absender öffnen</li><li>Zugangsdaten nie per Mail schicken</li><li>Adresse selbst eintippen statt klicken</li><li>Verdacht sofort melden</li></ul></div></div>
+<div data-ex="m1"></div>
+</section>
+
+<section id="backup" data-nav="Datensicherung">
+<h2>Datensicherung</h2>
+<div class="tab"><table><thead><tr><th>Art</th><th>Gesichert wird</th><th>Speicherbedarf</th><th>Für die Wiederherstellung brauchst du</th></tr></thead>
+<tr><th>Voll</th><td>Alles, jedes Mal</td><td>hoch</td><td>Nur die letzte Vollsicherung</td></tr>
+<tr><th>Differenziell</th><td>Änderungen seit der letzten <b>Vollsicherung</b></td><td>wächst täglich</td><td>Vollsicherung und letzte differenzielle</td></tr>
+<tr><th>Inkrementell</th><td>Änderungen seit der letzten <b>Sicherung</b>, egal welcher Art</td><td>gering</td><td>Vollsicherung und alle folgenden inkrementellen</td></tr></table></div>
+<div class="labor"><h3>Crash am Donnerstagmorgen</h3><p>Sonntags läuft eine Vollsicherung, danach jeden Abend eine Teilsicherung. Welche Bänder brauchst du?</p><div class="regler"><label>Verfahren<select id="bv"><option value="d">differenziell</option><option value="i">inkrementell</option></select></label><label>Ausfall am Morgen von<select id="bt"><option value="1">Dienstag</option><option value="2">Mittwoch</option><option value="3" selected>Donnerstag</option><option value="4">Freitag</option><option value="5">Samstag</option></select></label></div><div id="bb" style="display:flex;flex-wrap:wrap;gap:8px"></div><p id="bi" style="margin:12px 0 0"></p></div>
+<ul><li><b>3-2-1-Regel:</b> drei Kopien, zwei verschiedene Medien, eine außer Haus.</li><li><b>Generationenprinzip</b> (Großvater, Vater, Sohn): Tages-, Wochen- und Monatssicherungen auf wechselnden Medien.</li><li>Medien verschlüsseln, nach der Sicherung trennen, Wiederherstellung regelmäßig <mark>testen</mark>.</li></ul>
+<div class="merk falle"><p>Eine Sicherung auf eine andere Partition derselben Festplatte ist keine: Fällt die Platte aus oder schlägt Ransomware zu, ist beides weg.</p></div>
+<div data-ex="b1"></div>
+</section>
+
+<section id="haertung" data-nav="Härtung und VPN">
+<h2>Systeme härten, sicher verbinden</h2>
+<p><b>Härten</b> heißt, die Angriffsfläche zu verkleinern: unnötige Dienste und Programme entfernen, ungenutzte Ports schließen, nicht benötigte Konten löschen, Rechte auf das Nötigste beschränken, Updates automatisch einspielen.</p>
+<ul><li><b>Bordmittel:</b> Firewall, Virenschutz, Benutzerverwaltung, Updatefunktion, Laufwerksverschlüsselung.</li><li><b>Gruppenrichtlinien (GPO):</b> Administratoren geben Einstellungen zentral für viele Rechner und Benutzer vor. Anwender können sie nicht ändern.</li><li><b>Protokollierung:</b> Macht Angriffe und Fehler nachvollziehbar. Weil Logs personenbezogen sind, gelten Zweckbindung, begrenzte Speicherdauer und eingeschränkter Zugriff.</li><li><b>Keine Adminrechte im Alltag:</b> Malware läuft mit den Rechten des angemeldeten Kontos.</li><li><b>BSI:</b> gibt Standards wie den IT-Grundschutz heraus, warnt vor Schwachstellen, berät Behörden, Firmen und Bürger.</li></ul>
+<p>Ein <b>VPN</b> baut einen verschlüsselten Tunnel durch ein unsicheres Netz, meist das Internet. Das Notebook im Zug arbeitet dadurch so, als wäre es im Firmennetz.</p>
+<div data-ex="h1"></div>
+</section>
+
+<section id="ernst" data-nav="Prüfungsaufgaben">
+<h2>So wird gefragt</h2>
+<div data-ex="f1"></div><div data-ex="f2"></div><div data-ex="f3"></div><div data-ex="f4"></div><div data-ex="f5"></div>
+</section>
+
+<section id="spick" class="spickseite" data-nav="Spickzettel">
+<h2>Spickzettel IT-Sicherheit</h2>
+<div class="spick">
+<div><h3>Schutzziele</h3><p>Vertraulichkeit: nur Berechtigte lesen<br>Integrität: unverändert<br>Verfügbarkeit: nutzbar<br>Authentizität: echt</p></div>
+<div><h3>Verschlüsseln</h3><p>Mit öffentlichem Schlüssel des Empfängers, entschlüsseln mit dessen privatem</p></div>
+<div><h3>Signieren</h3><p>Hashwert mit eigenem privatem Schlüssel, prüfen mit öffentlichem des Absenders. Beweist Herkunft und Unverändertheit</p></div>
+<div><h3>Recht</h3><p>DSGVO, BDSG. Besondere Daten: Gesundheit, Religion, Biometrie, politische Meinung</p></div>
+<div><h3>Kontrollen</h3><p>Zutritt (Raum), Zugang (System), Zugriff (Daten)</p></div>
+<div><h3>Faktoren</h3><p>Wissen, Besitz, Biometrie. 2FA nimmt zwei verschiedene</p></div>
+<div><h3>Sicherung</h3><p>Differenziell: voll + letzte. Inkrementell: voll + alle. 3-2-1</p></div>
+<div><h3>Härten</h3><p>Dienste aus, Ports zu, Konten weg, Rechte runter, Updates an</p></div>
+</div>
+<div class="knoepfe"><button class="kn leer" onclick="print()">Spickzettel drucken</button></div>
+</section>
+</main>
+<script>
+AP1.start({id:'sicherheit',ex:{
+z1:{type:'zuordnung',p:8,titel:'Welches Ziel steht im Vordergrund?',kam:'2021 H',o:['Vertraulichkeit','Integrität','Verfügbarkeit'],z:[
+['Festplatte im Notebook verschlüsseln','Vertraulichkeit','Ein Dieb kann die Daten nicht lesen.'],['Unterbrechungsfreie Stromversorgung am Server','Verfügbarkeit','Der Server läuft bei Stromausfall weiter.'],['Prüfziffer in der Artikelnummer','Integrität','Tippfehler und Übertragungsfehler fallen auf.'],['Tägliche Sicherung der Kundendaten','Verfügbarkeit','Verlorene Daten lassen sich wiederherstellen.'],['Hashwert eines Downloads vergleichen','Integrität','Eine veränderte Datei hat einen anderen Hashwert.'],['Blickschutzfolie im Zug','Vertraulichkeit','Mitreisende können nicht mitlesen.'],['Zweiter Internetanschluss über einen anderen Anbieter','Verfügbarkeit','Fällt ein Anschluss aus, übernimmt der andere.'],['Schreibschutz für freigegebene Rechnungen','Integrität','Niemand ändert sie nachträglich unbemerkt.']]},
+z2:{type:'frei',p:6,titel:'Schutzbedarf begründen',kam:'2021 H',q:'<p>Ein Fitnessstudio betreibt drei Anwendungen. <b>Begründen</b> Sie jeweils die Einstufung mit der möglichen Folge. (6 Punkte)</p><ul><li>Zugangssystem am Drehkreuz: Verfügbarkeit, hoch</li><li>Trainings- und Gesundheitsdaten der Mitglieder: Vertraulichkeit, hoch</li><li>Newsletter-Werkzeug: Verfügbarkeit, normal</li></ul>',k:[['Zugangssystem: Bei Ausfall kommen zahlende Mitglieder nicht hinein, Umsatz und Kunden gehen verloren',2],['Gesundheitsdaten: Bekanntwerden beeinträchtigt Betroffene erheblich, dazu drohen Bußgelder nach DSGVO',2],['Newsletter: Versand verzögert sich nur, der Betrieb läuft weiter',2]]},
+d1:{type:'wahl',p:4,f:[{q:'Was sind personenbezogene Daten?',o:['Alle Daten auf einem Firmenserver','Informationen, die sich auf eine bestimmbare natürliche Person beziehen','Nur Daten, die jemand freiwillig angibt'],a:1,e:'Auch Kundennummer, IP-Adresse oder Kennzeichen zählen, wenn sie zu einer Person führen.'},{q:'Ein Online-Shop fragt beim Kauf eines USB-Kabels nach dem Familienstand. Gegen welchen Grundsatz verstößt das?',o:['Datenminimierung','Verfügbarkeit','Datenübertragbarkeit'],a:0,e:'Für den Zweck Kauf ist die Angabe nicht nötig.'},{q:'Welche Angabe gehört zu den besonderen Kategorien nach Art. 9 DSGVO?',o:['Kontonummer','Geburtsdatum','Krankschreibung mit Diagnose'],a:2,e:'Gesundheitsdaten sind besonders geschützt. Kontodaten sind sensibel, aber nicht in Art. 9 genannt.'},{q:'Eine Kundin will wissen, welche Daten die Firma über sie hat. Welches Recht nutzt sie?',o:['Recht auf Auskunft','Recht auf Widerspruch','Recht auf Berichtigung'],a:0,e:'Art. 15 DSGVO.'}]},
+a1:{type:'zuordnung',p:6,titel:'Zutritt, Zugang oder Zugriff?',kam:'2023 H, 2024 H',o:['Zutritt','Zugang','Zugriff'],z:[['Chipkarte öffnet die Tür zum Serverraum','Zutritt'],['Anmeldung am PC mit Passwort und App-Code','Zugang'],['Azubis dürfen den Ordner Personal nicht öffnen','Zugriff'],['Abschließbarer Schrank für das Notebook im Homeoffice','Zutritt','Der Schrank schützt das Gerät räumlich.'],['Bildschirm sperrt nach fünf Minuten','Zugang'],['Vertrieb darf Preise lesen, aber nicht ändern','Zugriff']]},
+k1:{type:'wahl',p:4,f:[{q:'Welches Schutzziel erreicht man, wenn man eine Mail mit dem öffentlichen Schlüssel des Empfängers verschlüsselt?',o:['Vertraulichkeit','Verfügbarkeit','Authentizität des Absenders'],a:0,e:'Den öffentlichen Schlüssel hat jeder, daher beweist das nichts über den Absender.'},{q:'Was beweist eine gültige digitale Signatur?',o:['Dass niemand mitgelesen hat','Herkunft und Unverändertheit der Nachricht','Dass der Empfänger die Nachricht gelesen hat'],a:1,e:'Authentizität und Integrität. Vertraulich wird die Nachricht dadurch nicht.'},{q:'Warum nutzt TLS nach dem Verbindungsaufbau symmetrische Verschlüsselung?',o:['Weil sie schneller ist','Weil sie ohne Schlüssel auskommt','Weil sie im Browser nicht installiert werden muss'],a:0,e:'Asymmetrische Verfahren sind für große Datenmengen zu langsam.'},{q:'Wozu dient ein Zertifikat?',o:['Es verschlüsselt die Festplatte.','Es bindet einen öffentlichen Schlüssel an eine geprüfte Identität.','Es speichert das Passwort des Benutzers.'],a:1,e:'Die Zertifizierungsstelle bürgt mit ihrer eigenen Signatur dafür.'}]},
+m1:{type:'zuordnung',p:5,titel:'Welche Malware ist das?',kam:'2024 F',o:['Wurm','Trojaner','Ransomware','Keylogger','Virus'],z:[['Alle Dateien enden plötzlich auf .locked, dazu erscheint eine Zahlungsforderung.','Ransomware'],['Ein kostenloser PDF-Konverter installiert nebenbei ein Schadprogramm.','Trojaner'],['Innerhalb von Minuten sind alle PCs im LAN befallen, ohne dass jemand etwas geöffnet hat.','Wurm'],['Ein Angreifer kennt jedes Passwort, das am PC eingetippt wurde.','Keylogger'],['Schadcode hängt an einer Programmdatei und wird mit ihr weitergegeben und gestartet.','Virus']]},
+b1:{type:'frei',p:4,titel:'Sicherungskonzept verbessern',kam:'2021 H, 2024 F',q:'<p>Eine Schreinerei kopiert ihre Auftragsdaten jeden letzten Freitag im Monat auf eine USB-Platte, die ständig am PC steckt. <b>Beschreiben</b> Sie zwei Risiken und <b>nennen</b> Sie zwei Verbesserungen. (4 Punkte)</p>',k:[['Risiko: Bis zu ein Monat Arbeit geht verloren, weil zu selten gesichert wird',1],['Risiko: Platte steckt dauerhaft, Ransomware, Überspannung oder Brand treffen Original und Kopie',1],['Verbesserung: täglich sichern, zum Beispiel inkrementell plus wöchentlich voll',1],['Verbesserung: mehrere Medien im Wechsel, nach der Sicherung trennen, eine Kopie außer Haus',1],['Verbesserung: Sicherung verschlüsseln und Wiederherstellung testen',1]]},
+h1:{type:'wahl',p:4,f:[{q:'Was ist eine Maßnahme zur Härtung?',o:['Mehr Arbeitsspeicher einbauen','Den ungenutzten Dienst Remotedesktop abschalten','Den Bildschirm heller stellen'],a:1,e:'Was nicht läuft, kann nicht angegriffen werden.'},{q:'Was leistet eine Gruppenrichtlinie?',o:['Sie teilt Mitarbeitende in Projektgruppen ein.','Sie setzt Einstellungen zentral und unveränderbar für viele Rechner.','Sie sichert Dateien einer Gruppe.'],a:1,e:'Beispiele: Passwortlänge vorgeben, USB-Speicher sperren.'},{q:'Was leistet ein VPN nicht?',o:['Daten auf dem Weg verschlüsseln','Zugriff auf das Firmennetz von außen ermöglichen','Malware auf dem Notebook entfernen'],a:2,e:'Ein befallenes Gerät bleibt befallen, auch im Tunnel.'},{q:'Warum soll der PC im Besprechungsraum in ein eigenes Netz?',o:['Damit Gäste keinen Weg zu Daten im Firmennetz haben','Damit das WLAN schneller wird','Damit er kein Passwort braucht'],a:0,e:'Netztrennung begrenzt den Schaden.'}]},
+f1:{type:'frei',p:4,titel:'Asymmetrisch verschlüsseln',kam:'2025 F',q:'<p>Eine Steuerberaterin will einer Mandantin eine vertrauliche Mail schicken. Beide besitzen ein Schlüsselpaar. <b>Beschreiben</b> Sie Verschlüsselung und Entschlüsselung. (4 Punkte)</p>',k:[['Die Mandantin stellt ihren öffentlichen Schlüssel bereit',1],['Die Steuerberaterin verschlüsselt mit dem öffentlichen Schlüssel der Mandantin',1.5],['Die Mandantin entschlüsselt mit ihrem eigenen privaten Schlüssel',1.5]]},
+f2:{type:'frei',p:4,titel:'Signatur erstellen und prüfen',kam:'2025 H',q:'<p>Ein Sanitätshaus schickt einem Abrechnungszentrum signierte Daten. <b>Beschreiben</b> Sie, wie die Signatur entsteht und wie sie geprüft wird. (4 Punkte)</p>',k:[['Hashwert der Nachricht berechnen',1],['Hashwert mit dem privaten Schlüssel des Sanitätshauses verschlüsseln, das ist die Signatur; sie geht mit der Nachricht auf den Weg',1],['Empfänger entschlüsselt die Signatur mit dem öffentlichen Schlüssel des Sanitätshauses',1],['Empfänger berechnet den Hashwert selbst neu und vergleicht: gleich heißt unverändert und echter Absender',1]]},
+f3:{type:'frei',p:4,titel:'Hashwert beim Download',kam:'2025 F',q:'<p>Neben einer Installationsdatei steht auf der Herstellerseite ein SHA-256-Wert. <b>Erläutern</b> Sie, wozu er dient und wie Sie ihn verwenden. (4 Punkte)</p>',k:[['Nach dem Download den Hashwert der Datei selbst berechnen',1],['Mit dem angegebenen Wert vergleichen',1],['Gleich: Datei ist vollständig und unverändert, die Integrität ist gegeben',1],['Ungleich: Übertragungsfehler oder Manipulation, Datei nicht ausführen',1]]},
+f4:{type:'frei',p:6,titel:'Unterwegs arbeiten',kam:'2024 F, 2023 H',q:'<p>Eine Außendienstlerin arbeitet im Zug und in Cafés mit einem Firmennotebook. <b>Nennen</b> Sie drei Schutzmaßnahmen und jeweils die Folge, wenn sie fehlen. (6 Punkte)</p>',k:[['VPN nutzen. Ohne: Daten im offenen WLAN können mitgelesen werden',2],['Festplatte verschlüsseln. Ohne: Bei Diebstahl sind alle Daten lesbar',2],['Bildschirm beim Weggehen sperren. Ohne: Fremde können das Gerät benutzen',2],['Blickschutzfolie. Ohne: Sitznachbarn lesen mit',2],['Keine vertraulichen Telefonate in der Öffentlichkeit. Ohne: Fremde erfahren Interna',2]]},
+f5:{type:'frei',p:3,titel:'Adminrechte für alle?',kam:'2025 F',q:'<p>Die Büroleitung schlägt vor, allen Beschäftigten Adminrechte zu geben, damit sie den Support seltener brauchen. <b>Erläutern</b> Sie einen Grund, der aus Sicht der IT-Sicherheit dagegen spricht. (3 Punkte)</p>',k:[['Malware läuft mit den Rechten des angemeldeten Kontos',1],['Mit Adminrechten kann sie sich dauerhaft installieren, Schutzprogramme abschalten und sich im Netz ausbreiten',1],['Fazit: Prinzip der minimalen Rechte, Adminkonto nur für Administration',1]],l:'<p>Ebenso richtig: Beschäftigte könnten bewusst oder aus Versehen Sicherheitseinstellungen ändern oder unerlaubte Software installieren.</p>'}
+}});
+const {$,el,Z}=AP1;
+/* Passwort */
+function pw(){const l=+$('#pwl').value,z=+$('#pwz').value;$('#pwo').textContent=l+' Zeichen';const n=z**l,s=n/1e10;const e=[[31557600e9,'Milliarden Jahre'],[31557600e6,'Millionen Jahre'],[31557600,'Jahre'],[86400,'Tage'],[3600,'Stunden'],[60,'Minuten'],[1,'Sekunden']].find(x=>s>=x[0]);
+$('#pww').innerHTML=`<div><span>Rechnung</span><b>${z}<sup>${l}</sup></b></div><div><span>Kombinationen</span><b>${n<1e15?AP1.fmt(n,0):n.toExponential(1).replace('.',',').replace('e+',' · 10^')}</b></div><div><span>Alles durchprobiert nach</span><b class="${s>31557600*100?'gut':'schlecht'}">${e?(s/e[0]>1e6?'über 1 Million':AP1.fmt(s/e[0],s/e[0]<10?1:0))+' '+e[1]:'weniger als 1 Sekunde'}</b></div>`}
+$('#pwl').oninput=$('#pwz').oninput=pw;pw();
+/* Schlüssel */
+(function(){let ziel='v',a='',b='';const K={kp:'Kanzlei privat',ko:'Kanzlei öffentlich',mp:'Mandant privat',mo:'Mandant öffentlich'};const R={v:['mo','mp'],s:['kp','ko']};
+function z(){const box=$('#kr');box.replaceChildren();const m=el('div',{class:'knoepfe'});[['v','Niemand soll mitlesen'],['s','Absender soll beweisbar sein']].forEach(([k,t])=>{const x=AP1.knopf(t,()=>{ziel=k;a=b='';z()},true);x.setAttribute('aria-pressed',ziel===k);m.append(x)});box.append(m);
+[['1. Die Kanzlei '+(ziel==='v'?'verschlüsselt':'signiert')+' mit',()=>a,x=>a=x],['2. Der Mandant '+(ziel==='v'?'entschlüsselt':'prüft')+' mit',()=>b,x=>b=x]].forEach(([t,g,s])=>{const r=el('div',{class:'knoepfe'});Object.entries(K).forEach(([k,n])=>{const x=AP1.knopf(n,()=>{s(k);z()},true);x.setAttribute('aria-pressed',g()===k);r.append(x)});box.append(el('p',{style:'margin:18px 0 -4px;font-weight:600'},t),r)});
+if(a&&b){const ok=a===R[ziel][0]&&b===R[ziel][1];let t;if(ok)t=ziel==='v'?'Richtig. Nur der Mandant besitzt den passenden privaten Schlüssel, also kann nur er lesen.':'Richtig. Nur die Kanzlei kann mit ihrem privaten Schlüssel signiert haben. Mit dem öffentlichen kann das jeder prüfen.';
+else if(ziel==='v'&&a==='kp')t='So könnte jeder mit dem öffentlichen Schlüssel der Kanzlei mitlesen.';else if((ziel==='v'&&a==='mp')||(ziel==='s'&&a==='mp'))t='Den privaten Schlüssel des Mandanten hat die Kanzlei nicht.';else if(b==='kp')t='Den privaten Schlüssel der Kanzlei hat der Mandant nicht.';else if(ziel==='s'&&a!=='kp')t='Öffentliche Schlüssel hat jeder. Damit lässt sich keine Herkunft beweisen.';else t='Das Schlüsselpaar passt nicht zusammen. Was mit einem Schlüssel eines Paars gemacht wird, löst nur der andere Schlüssel desselben Paars.';
+box.append(el('p',{style:'margin:18px 0 0','aria-live':'polite',html:`<b class="${ok?'gut':'schlecht'}">${ok?'':'Noch nicht. '}</b>${t}`}))}}z()})();
+/* SHA-256 ohne Abhängigkeiten */
+function sha256(t){const pr=[],H=[],Kk=[];for(let n=2;Kk.length<64;n++){if(pr.every(p=>n%p)){pr.push(n);const f=x=>((x-Math.floor(x))*2**32)|0;if(H.length<8)H.push(f(Math.sqrt(n)));Kk.push(f(Math.cbrt(n)))}}
+const b=[...new TextEncoder().encode(t)],L=b.length*8;b.push(128);while(b.length%64!==56)b.push(0);for(let i=7;i>=0;i--)b.push(Math.floor(L/2**(8*i))&255);const r=(x,n)=>(x>>>n)|(x<<(32-n));
+for(let i=0;i<b.length;i+=64){const w=[];for(let j=0;j<64;j++)w[j]=j<16?(b[i+4*j]<<24)|(b[i+4*j+1]<<16)|(b[i+4*j+2]<<8)|b[i+4*j+3]:(w[j-16]+(r(w[j-15],7)^r(w[j-15],18)^(w[j-15]>>>3))+w[j-7]+(r(w[j-2],17)^r(w[j-2],19)^(w[j-2]>>>10)))|0;let[a,c,d,e,f,g,h,k]=H;
+for(let j=0;j<64;j++){const x=(k+(r(f,6)^r(f,11)^r(f,25))+((f&g)^(~f&h))+Kk[j]+w[j])|0,y=((r(a,2)^r(a,13)^r(a,22))+((a&c)^(a&d)^(c&d)))|0;k=h;h=g;g=f;f=(e+x)|0;e=d;d=c;c=a;a=(x+y)|0}[a,c,d,e,f,g,h,k].forEach((x,j)=>H[j]=(H[j]+x)|0)}return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')}
+const hh=()=>$('#hb').textContent=sha256($('#ha').value);$('#ha').oninput=hh;hh();
+/* Phishing */
+(function(){const f=[['service@musterbank-sicherheit.example','Die Absenderadresse gehört nicht zur echten Domain der Bank.'],['Sehr geehrter Kunde','Unpersönliche Anrede: Deine Bank kennt deinen Namen.'],['innerhalb von 2 Stunden','Zeitdruck soll dich vom Nachdenken abhalten.'],['http://login.musterbank.example.konto-check.example','Der Link führt zu konto-check.example. Entscheidend ist, was direkt vor dem ersten Schrägstrich steht.'],['PIN und zwei TAN eingeben','Danach fragt keine Bank per Mail.']];
+const T=['Von: ',0,'<br>Betreff: Ihr Konto wird gesperrt<br><br>',1,',<br>wegen ungewöhnlicher Aktivität müssen Sie Ihre Daten ',2,' bestätigen:<br>',3,'<br>Bitte dort ',4,'.<br><br>Mit freundlichen Grüßen<br>Ihre Musterbank'];const box=$('#ph');let n=0;box.innerHTML=T.map(x=>typeof x==='number'?`<button type="button" data-i="${x}" style="all:unset;cursor:pointer;overflow-wrap:anywhere">${f[x][0]}</button>`:x).join('');
+box.querySelectorAll('button').forEach(b=>{b.onfocus=()=>b.style.outline='2px solid var(--stift)';b.onblur=()=>b.style.outline='';b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok=1;n++;b.style.background='var(--marker)'}$('#pht').innerHTML=`<b>${n} von 5.</b> ${f[b.dataset.i][1]}`}})})();
+/* Backup */
+function bk(){const v=$('#bv').value,t=+$('#bt').value,n=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag'];const b=[['Sonntag','Voll',true]];n.slice(0,t).forEach((x,i)=>b.push([x,v==='d'?'Differenziell':'Inkrementell',v==='i'||i===t-1]));
+$('#bb').innerHTML=b.map(x=>`<div style="border:1.5px solid ${x[2]?'var(--stift)':'var(--linie)'};background:${x[2]?'var(--stift-hell)':'none'};padding:9px 13px;min-width:112px;opacity:${x[2]?1:.6}"><b>${x[0]}</b><br><small>${x[1]}</small></div>`).join('');const k=b.filter(x=>x[2]).length;$('#bi').innerHTML=`Du brauchst <b>${k} Sicherungen</b>. ${v==='d'?'Die letzte differenzielle enthält alle Änderungen seit Sonntag.':'Fehlt eine einzige davon, sind alle späteren Änderungen nicht mehr sauber herstellbar.'}`}
+$('#bv').onchange=$('#bt').onchange=bk;bk();
+window.sha256=sha256;
+</script>
+</body>
+
+</html>

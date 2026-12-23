@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>IT-Rechnen | AP1</title>
+    <link rel="icon" href="../resources/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=DM+Sans:opsz,wght@9..40,400..700&family=DM+Serif+Display&family=Kalam&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="ap1.css">
+    <script src="ap1.js"></script>
+</head>
+
+<body>
+<main class="bogen">
+<div class="kopf">
+<h1>Bits, Bytes und Minuten</h1>
+<p>Speicherbedarf und Übertragungsdauer kommen seit den Neunzigern in fast jeder Prüfung. Der Rechenweg ist immer derselbe, die Fallen auch.</p>
+<p class="kam">Kam dran in 4 von 9 AP1-Prüfungen, zusammen 41 von 900 Punkten. In den Zwischenprüfungen von 1998 bis 2021 fehlte es fast nie.</p>
+</div>
+
+<section id="einheiten" data-nav="Einheiten">
+<h2>1.000 oder 1.024?</h2>
+<div class="tab"><table><thead><tr><th>Dezimal, Faktor 1.000</th><th>Binär, Faktor 1.024</th></tr></thead><tr><td>kB, MB, GB, TB</td><td>KiB, MiB, GiB, TiB</td></tr><tr><td>Übertragungsraten: kbit/s, Mbit/s, Gbit/s</td><td>Speichergrößen, wenn ein i im Einheitenzeichen steht</td></tr></table></div>
+<div class="merk"><p><b>Zwei Regeln reichen:</b> Steht ein <b>i</b> in der Einheit, rechne mit 1.024, sonst mit 1.000. Kleines <b>b</b> ist Bit, großes <b>B</b> ist Byte, dazwischen liegt der Faktor 8.</p></div>
+<div class="labor"><h3>Umrechner mit Rechenweg</h3><div class="regler"><label>Wert<input type="text" id="uw" value="1" size="9"></label><label>von<select id="uv"></select></label><label>nach<select id="un"></select></label></div><div id="ue" aria-live="polite"></div></div>
+<div data-ex="e1"></div>
+</section>
+
+<section id="speicher" data-nav="Speicherbedarf">
+<h2>Speicherbedarf</h2>
+<p>Schreib die Rechnung als Kette und beschrifte jede Zahl mit ihrer Einheit. Dann siehst du sofort, ob ein Faktor fehlt.</p>
+<div class="formel">Anzahl × Größe je Stück in Bit / 8 / 1.024 / 1.024 = MiB</div>
+<div data-ex="s1"></div>
+<h3>Bilder und Scans</h3>
+<div class="formel">Pixel = (Breite in cm / 2,54 × dpi) × (Höhe in cm / 2,54 × dpi) &nbsp;&nbsp; Bit = Pixel × Farbtiefe</div>
+<p>Aus der Farbtiefe folgt die Zahl der Farben: 2 hoch Farbtiefe. Bei 24 Bit sind das 16.777.216.</p>
+<div data-ex="s2"></div>
+<h3>Video und Überwachung</h3>
+<div data-ex="s3"></div>
+<h3>Komprimierung und Kosten</h3>
+<div data-ex="s4"></div>
+</section>
+
+<section id="dauer" data-nav="Übertragungsdauer">
+<h2>Übertragungsdauer</h2>
+<div class="formel">Dauer in s = Datenmenge in Bit / Übertragungsrate in Bit pro Sekunde</div>
+<ul><li>Datenmenge in Bit umrechnen: GiB → × 1.024 × 1.024 × 1.024 × 8</li><li>Rate in bit/s umrechnen: Mbit/s → × 1.000.000</li><li>Beim Hochladen zählt der <mark>Upload</mark>. Die größere Downloadrate steht oft nur zur Verwirrung dabei.</li><li>Dauer immer <b>aufrunden</b>, wenn volle Sekunden verlangt sind.</li></ul>
+<div data-ex="u1"></div>
+<div data-ex="u2"></div>
+</section>
+
+<section id="zahlen" data-nav="Zahlensysteme">
+<h2>Binär und hexadezimal</h2>
+<p>In der AP1 brauchst du sie für Subnetzmasken, MAC-Adressen und IPv6. Eine Hexadezimalziffer steht für genau vier Bit.</p>
+<div class="labor"><h3>Acht Schalter, ein Byte</h3><div id="by" style="display:flex;flex-wrap:wrap;gap:6px"></div><div class="werte" id="byw"></div></div>
+<div data-ex="z1"></div>
+</section>
+
+<section id="ernst" data-nav="Prüfungsaufgaben">
+<h2>So wird gefragt</h2>
+<div data-ex="f1"></div><div data-ex="f2"></div>
+</section>
+
+<section id="spick" class="spickseite" data-nav="Spickzettel">
+<h2>Spickzettel IT-Rechnen</h2>
+<div class="spick">
+<div><h3>Einheiten</h3><p>i im Zeichen: 1.024. Sonst: 1.000. Byte × 8 = Bit</p></div>
+<div><h3>Bild</h3><p>cm / 2,54 × dpi = Pixel. Pixel × Farbtiefe / 8 = Byte</p></div>
+<div><h3>Dauer</h3><p>Bit / (bit/s) = s. Aufrunden. s / 60 = min</p></div>
+<div><h3>Farben</h3><p>2<sup>Farbtiefe</sup>. 8 Bit: 256, 16 Bit: 65.536, 24 Bit: 16,7 Mio.</p></div>
+<div><h3>Prozent</h3><p>Um 30 % verringern: × 0,7. Um 10 % erhöhen: × 1,1</p></div>
+<div><h3>Weiterrechnen</h3><p>Gerundetes Zwischenergebnis eingetragen? Dann auch damit weiterrechnen. So steht es auf dem Deckblatt.</p></div>
+</div>
+<div class="knoepfe"><button class="kn leer" onclick="print()">Spickzettel drucken</button></div>
+</section>
+</main>
+<script>
+const {$,el,fmt,eur,r2,auf,Z}=AP1;const n0=x=>fmt(x,0);
+AP1.start({id:'rechnen',ex:{
+e1:{type:'wahl',p:4,f:[{q:'Wie viele Bit sind 1 KiB?',o:['8.000','8.192','1.024'],a:1,e:'1.024 Byte × 8.'},{q:'Ein Anschluss leistet 100 Mbit/s. Wie viele Megabyte sind das höchstens pro Sekunde?',o:['100 MB','12,5 MB','800 MB'],a:1,e:'100 / 8 = 12,5.'},{q:'Eine Festplatte wird mit 1 TB verkauft. Windows zeigt rund 931 GB an. Warum?',o:['Ein Teil ist defekt.','Der Hersteller rechnet mit 1.000, Windows mit 1.024.','Das Betriebssystem belegt den Rest.'],a:1,e:'10 hoch 12 Byte geteilt durch 1.024 hoch 3 sind etwa 931 GiB. Windows schreibt trotzdem GB.'},{q:'Was ist größer?',o:['1 GB','1 GiB','beides gleich'],a:1,e:'1 GiB = 1.073.741.824 Byte, 1 GB = 1.000.000.000 Byte.'}]},
+s1:{type:'rechnen',p:4,titel:'Messwerte speichern',kam:'2024 F, 2025 H',gen(Z){const s=Z.int(20,90,5),i=Z.aus([1,2,5,10]),b=Z.aus([16,32,64]),k=Z.int(3,6),n=s*86400/i,by=n*k*b/8,mi=by/1024/1024;return{q:`<p><b>${s} Sensoren</b> liefern alle <b>${i} s</b> einen Datensatz mit <b>${k} Werten</b> zu je <b>${b} Bit</b>. Wie viel Speicher braucht ein Tag?</p>`,f:[{l:'Datensätze pro Tag',v:n,d:0},{l:'Größe eines Datensatzes',v:k*b/8,d:0,e:'Byte'},{l:'Speicherbedarf pro Tag',v:by,d:0,e:'Byte'},{l:'Speicherbedarf pro Tag',v:mi,e:'MiB',tol:.011}],w:[`${s} × 86.400 s / ${i} s = ${n0(n)} Datensätze (ein Tag hat 24 × 60 × 60 = 86.400 s)`,`${k} × ${b} Bit / 8 = ${k*b/8} Byte`,`${n0(n)} × ${k*b/8} Byte = ${n0(by)} Byte`,`/ 1.024 / 1.024 = <b>${fmt(mi)} MiB</b>`]}}},
+s2:{type:'rechnen',p:4,titel:'Einen Scan berechnen',kam:'2022 H',gen(Z){const bi=Z.aus([4,6,8,10,12]),hi=Z.aus([5,7,9,11,14]),d=Z.aus([200,300,400,600]),f=Z.aus([8,16,24]),px=bi*d*hi*d,by=px*f/8;return{q:`<p>Vorlage <b>${fmt(bi*2.54,2)} cm × ${fmt(hi*2.54,2)} cm</b>, Auflösung <b>${d} dpi</b>, Farbtiefe <b>${f} Bit</b>, unkomprimiert. 1 Zoll sind 2,54 cm.</p>`,f:[{l:'Bildpunkte in der Breite',v:bi*d,d:0,e:'px'},{l:'Bildpunkte in der Höhe',v:hi*d,d:0,e:'px'},{l:'Dateigröße',v:by,d:0,e:'Byte'},{l:'Dateigröße',v:by/1048576,e:'MiB',tol:.011}],w:[`${fmt(bi*2.54)} / 2,54 = ${bi} Zoll, × ${d} = ${n0(bi*d)} Pixel`,`${fmt(hi*2.54)} / 2,54 = ${hi} Zoll, × ${d} = ${n0(hi*d)} Pixel`,`${n0(bi*d)} × ${n0(hi*d)} = ${n0(px)} Pixel, × ${f} Bit / 8 = ${n0(by)} Byte`,`/ 1.024 / 1.024 = <b>${fmt(by/1048576)} MiB</b>`]}}},
+s3:{type:'rechnen',p:3,titel:'Kamera im Dauerbetrieb',gen(Z){const [w,h]=Z.aus([[1280,720],[1920,1080],[2560,1440]]),f=24,b=Z.aus([1,2,5]),k=Z.aus([80,90,95]),e=w*h*3,t=e*b*86400,g=t*(1-k/100)/1024**3;return{q:`<p>Eine Kamera speichert <b>${b} ${b===1?'Bild':'Bilder'} pro Sekunde</b> mit ${n0(w)} × ${n0(h)} Pixeln und 24 Bit Farbtiefe. Die Komprimierung spart <b>${k} %</b>.</p>`,f:[{l:'Ein Bild unkomprimiert',v:e,d:0,e:'Byte'},{l:'Bilder pro Tag',v:b*86400,d:0},{l:'Speicher pro Tag, komprimiert',v:g,e:'GiB',tol:.011}],w:[`${n0(w)} × ${n0(h)} × 24 Bit / 8 = ${n0(e)} Byte`,`${b} × 86.400 = ${n0(b*86400)} Bilder`,`${n0(e)} × ${n0(b*86400)} × ${fmt(1-k/100)} (es bleiben ${100-k} %)`,`/ 1.024 / 1.024 / 1.024 = <b>${fmt(g)} GiB</b>`]}}},
+s4:{type:'rechnen',p:4,titel:'Archivspeicher und Preis',kam:'2025 H',gen(Z){const n=Z.int(150,900,10),k=Z.int(180,640,20),c=Z.aus([20,25,30,40]),t=250,j=Z.aus([5,8,10]),ps=Z.aus([10,20,50]),pr=Z.int(9,36),m=n*k*t,g=m*(1-c/100)/1024/1024,pk=auf(g/ps);return{q:`<p>An <b>250 Arbeitstagen</b> fallen je <b>${n} Belege</b> mit <b>${k} KiB</b> an. Komprimierung spart <b>${c} %</b>. Cloudspeicher kostet <b>${eur(pr)}</b> pro Jahr je angefangene <b>${ps} GiB</b>. Aufbewahrt wird immer nur der laufende Jahrgang, der gebuchte Speicher bleibt also gleich groß.</p>`,f:[{l:'Bedarf pro Jahr, unkomprimiert',v:m,d:0,e:'KiB'},{l:'Bedarf pro Jahr, komprimiert',v:g,e:'GiB',tol:.011},{l:`Benötigte Pakete zu ${ps} GiB`,v:pk,d:0},{l:`Kosten für ${j} Jahre`,v:pk*pr*j,e:'EUR'}],w:[`${n} × ${k} × 250 = ${n0(m)} KiB`,`× ${fmt(1-c/100)} / 1.024 / 1.024 = ${fmt(g)} GiB`,`${fmt(g)} / ${ps} = ${fmt(g/ps)}, aufgerundet ${pk}`,`${pk} × ${fmt(pr)} × ${j} = <b>${eur(pk*pr*j)}</b>`]}}},
+u1:{type:'rechnen',p:4,titel:'Sicherung in die Cloud laden',kam:'2022 F, 2024 F',gen(Z){const [e,F]=Z.aus([['MiB',1024**2],['GiB',1024**3]]),m=e==='MiB'?Z.int(120,900,10):Z.int(1,9),up=Z.aus([10,20,40,50]),dn=up*Z.aus([2.5,5]),bit=m*F*8,s=auf(bit/(up*1e6));return{q:`<p>Eine Datei mit <b>${m} ${e}</b> soll in die Cloud. Der Speedtest zeigt <b>${n0(dn)} Mbit/s Download</b> und <b>${up} Mbit/s Upload</b>. Runde auf volle Sekunden auf.</p>`,f:[{l:'Datenmenge',v:bit,d:0,e:'Bit'},{l:'Dauer',v:s,d:0,e:'s'},{l:'Dauer: volle Minuten',v:Math.floor(s/60),d:0,e:'min'},{l:'Dauer: restliche Sekunden',v:s%60,d:0,e:'s'}],w:[`${m} × 1.024 × 1.024${e==='GiB'?' × 1.024':''} × 8 = ${n0(bit)} Bit`,`Hochladen, also zählt der Upload: ${up} Mbit/s = ${n0(up*1e6)} bit/s`,`${n0(bit)} / ${n0(up*1e6)} = ${fmt(bit/(up*1e6))} s, aufgerundet ${n0(s)} s`,`${n0(s)} s = <b>${Math.floor(s/60)} min ${s%60} s</b>`]}}},
+u2:{type:'rechnen',p:3,titel:'Reicht das Zeitfenster?',gen(Z){const g=Z.int(40,480,20),r=Z.aus([1,2.5,10]),q=Z.aus([60,70,80]),s=g*1024**3*8/(r*1e9*q/100);return{q:`<p>Nachts werden <b>${g} GiB</b> über eine Leitung mit <b>${fmt(r,r%1?1:0)} Gbit/s</b> gesichert. Davon sind <b>${q} %</b> nutzbar.</p>`,f:[{l:'Nutzbare Rate',v:r*q*10,d:0,e:'Mbit/s'},{l:'Dauer, aufgerundet',v:auf(s),d:0,e:'s',tol:1},{l:'Dauer in Minuten, aufgerundet',v:auf(s/60),d:0,e:'min'}],w:[`${fmt(r,1)} Gbit/s = ${n0(r*1000)} Mbit/s, × ${q} % = ${n0(r*q*10)} Mbit/s`,`${g} × 1.024³ × 8 = ${n0(g*1024**3*8)} Bit, geteilt durch ${n0(r*q*1e7)} bit/s = ${fmt(s)} s`,`/ 60 = ${fmt(s/60)}, aufgerundet <b>${auf(s/60)} min</b>`]}}},
+z1:{type:'rechnen',p:3,titel:'Zahlensysteme umrechnen',gen(Z){const a=Z.int(17,254),b=Z.int(17,254),c=Z.int(17,254);return{q:'<p>Rechne ohne Taschenrechnerfunktion um.</p>',f:[{l:`${a} dezimal in binär (8 Stellen)`,s:a.toString(2).padStart(8,'0'),alt:[a.toString(2)]},{l:`${b.toString(16).toUpperCase()} hexadezimal in dezimal`,v:b,d:0},{l:`${c.toString(2).padStart(8,'0')} binär in hexadezimal`,s:c.toString(16).toUpperCase()}],w:[`${a} = ${[128,64,32,16,8,4,2,1].filter(x=>a&x).join(' + ')}, also ${a.toString(2).padStart(8,'0')}`,`${b.toString(16).toUpperCase()}: ${b>>4} × 16 + ${b&15} = ${b}`,`Je vier Bit eine Ziffer: ${(c>>4).toString(2).padStart(4,'0')} = ${(c>>4).toString(16).toUpperCase()}, ${(c&15).toString(2).padStart(4,'0')} = ${(c&15).toString(16).toUpperCase()}`]}}},
+f1:{type:'frei',p:4,titel:'ASCII-Datei oder Binärdatei',kam:'2024 F',q:'<p><b>Erläutern</b> Sie den Unterschied zwischen einer Textdatei (ASCII) und einer Binärdatei. (4 Punkte)</p>',k:[['Textdatei: Daten liegen als lesbare Zeichen vor',1],['Sie lässt sich mit jedem Texteditor öffnen und ändern',1],['Binärdatei: Daten liegen in der internen Form eines Programms vor',1],['Sie braucht ein passendes Programm, ist dafür meist kleiner und schneller zu lesen',1]]},
+f2:{type:'frei',p:3,titel:'Unbekanntes Dateiformat',kam:'2024 F',q:'<p>Ein Kunde schickt Daten in einem Format, das niemand im Team kennt. <b>Nennen</b> Sie zwei Wege, um etwas darüber herauszufinden, und einen Weg, die Daten trotzdem zu nutzen. (3 Punkte)</p>',k:[['Dokumentation oder Hersteller fragen, Fachliteratur, Handbuch',1],['Im Internet, in Foren oder mit einem KI-Assistenten recherchieren',1],['Mit einem Konverter in ein bekanntes Format umwandeln, oder den Kunden um einen Export bitten',1]]}
+}});
+/* Umrechner */
+(function(){const E={'Bit':1,'kbit':1e3,'Mbit':1e6,'Gbit':1e9,'Byte':8,'kB':8e3,'MB':8e6,'GB':8e9,'TB':8e12,'KiB':8*1024,'MiB':8*1024**2,'GiB':8*1024**3,'TiB':8*1024**4};const v=$('#uv'),n=$('#un');for(const k in E){v.append(el('option',{},k));n.append(el('option',{},k))}v.value='GiB';n.value='Mbit';
+const weg=k=>{const i=k.includes('i')&&k!=='Bit'&&!k.endsWith('bit'),st={k:1,K:1,M:2,G:3,T:4}[k[0]]||0,s=k==='Bit'||k==='Byte'?0:st;return{f:i?1024:1000,s,by:!/bit/i.test(k)}};
+function r(){const x=AP1.zahl($('#uw').value);if(isNaN(x)){$('#ue').textContent='Gib eine Zahl ein.';return}const a=weg(v.value),b=weg(n.value),t=[fmt(x,Number.isInteger(x)?0:2)+' '+v.value];const F=f=>f===1024?'1.024':'1.000';for(let i=0;i<a.s;i++)t.push('× '+F(a.f));if(a.by&&!b.by)t.push('× 8');if(!a.by&&b.by)t.push('/ 8');for(let i=0;i<b.s;i++)t.push('/ '+F(b.f));const e=x*E[v.value]/E[n.value];$('#ue').innerHTML=`<div class="formel">${t.join(' ')}</div><p style="font-size:1.3rem;margin:0"><b>${e.toLocaleString('de-DE',{maximumFractionDigits:e<1?9:3})} ${n.value}</b></p>`}
+[$('#uw'),v,n].forEach(x=>x.oninput=r);r()})();
+/* Byte */
+(function(){let w=0b11000000;const b=$('#by');function z(){b.replaceChildren(...[7,6,5,4,3,2,1,0].map(i=>{const k=AP1.knopf('',()=>{w^=1<<i;z()},true);k.innerHTML=`<small style="display:block;font-weight:400">${1<<i}</small>${w>>i&1}`;k.setAttribute('aria-pressed',!!(w>>i&1));k.style.minWidth='52px';k.classList.add('mono');return k}));const s=w.toString(2).padStart(8,'0');$('#byw').innerHTML=[['Binär',s],['Dezimal',w],['Hexadezimal',w.toString(16).toUpperCase().padStart(2,'0')],['Summe',[128,64,32,16,8,4,2,1].filter(x=>w&x).join(' + ')||'0']].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}z()})();
+</script>
+</body>
+
+</html>

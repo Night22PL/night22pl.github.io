@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lernseiten</title>
+    <meta name="robots" content="noindex">
+    <title>AP1-Lernseiten</title>
     <link rel="stylesheet" href="index.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&display=swap"
         rel="stylesheet">
@@ -17,32 +17,74 @@
 
 <body>
     <main>
-        <h1>Lernmaterialien</h1>
-        <p>Das hier ist eine Ansammlung Lernzetteln, welche mir <a href="https://claude.ai/" target="_blank">Claude</a>
-            liebevollerweise zusammengestellt hat. Zusätzlich findest du hier auch alte Klausuren. Falls es Feedback
-            gibt oder du etwas hier hochgeladen haben
-            willst, kannst du mir gerne einfach eine <a
-                href="https://teams.microsoft.com/l/chat/0/0?users=angelo_luca.annunziata@edu.bib.de">Teams
-                Nachricht</a>
-            schicken.<br><br>Bitte behandle diese Seite <b>vertraulich</b> und verbreite sie
-            nicht unüberlegt, damit die
-            alten Klausuren möglichst unentdeckt bleiben und weiterhin als Klausuren genutzt werden können.<br><br>Ich
-            übernehme keine Haftung für mögliche Ungenauigkeiten oder
-            Halluzinationen durch KI.</p>
-        <details>
+        <h1>Lernmaterialien für die AP1</h1>
+        <p>Lernseiten für „Einrichten eines IT-gestützten Arbeitsplatzes“, den ersten Teil der Abschlussprüfung in den
+            IT-Berufen. Die Themen sind danach gewichtet, was in den neun AP1-Prüfungen von Herbst 2021 bis Herbst 2025
+            wirklich Punkte gebracht hat.<br><br>Dies ist ein Fork der <a
+                href="https://github.com/Crafxi/bib_lernmaterial" target="_blank">bib-Lernmaterialien von Angelo
+                (Crafxi)</a>. Die Seiten sind mit KI erstellt und können Fehler enthalten. Alle Aufgaben sind selbst
+            geschrieben, Originalaufgaben der IHK stehen hier nicht.</p>
+        <p class="countdown" id="countdown"></p>
+        <p>Neu hier? Starte mit dem <a href="./ap1/plan.html">Prüfungsradar und Lernplan</a>.</p>
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Thema</th>
+                        <th class="num">Punkte von 900</th>
+                        <th class="num">Dein Stand</th>
+                    </tr>
+                </thead>
+                <tbody id="themen">
+                    <tr><td><a href="./ap1/wirtschaft.html">Beschaffung und Wirtschaft</a></td><td class="num">166</td><td class="num"></td></tr>
+                    <tr><td><a href="./ap1/sicherheit.html">IT-Sicherheit und Datenschutz</a></td><td class="num">145</td><td class="num"></td></tr>
+                    <tr><td><a href="./ap1/arbeitsplatz.html">Arbeitsplatz, Software und Kommunikation</a></td><td class="num">109</td><td class="num"></td></tr>
+                    <tr><td><a href="./ap1/netzwerk.html">Netzwerk</a></td><td class="num">97</td><td class="num"></td></tr>
+                    <tr><td><a href="./ap1/projekt.html">Projektmanagement</a></td><td class="num">88</td><td class="num"></td></tr>
+                    <tr><td><a href="./ap1/hardware.html">Hardware und Energie</a></td><td class="num">79</td><td class="num"></td></tr>
+                    <tr><td><a href="./ap1/programmierung.html">Programmieren und UML</a></td><td class="num">78</td><td class="num"></td></tr>
+                    <tr><td><a href="./ap1/rechnen.html">IT-Rechnen</a></td><td class="num">41</td><td class="num"></td></tr>
+                    <tr><td><a href="./ap1/datenbanken.html">Datenbanken und ERM</a></td><td class="num">35</td><td class="num"></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <details open>
             <summary>
-                Fach
+                Prüfungssimulation
             </summary>
             <ul>
-                <li><a href="#">Punkt</a></li>
+                <li><a href="./ap1/simulation.html">Zwei Übungsprüfungen | 90 Minuten, 100 Punkte, mit Lösungen und
+                        Note</a></li>
+            </ul>
+        </details>
+        <details>
+            <summary>
+                Zum Vertiefen: Lernseiten von Crafxi aus Block 3
+            </summary>
+            <ul>
+                <li><a href="./block3/ITH.html">ITH | MAC, IPs, Subnetting, ARP</a></li>
+                <li><a href="./block3/SEN.html">SEN | UML-Diagramme und Anforderungen</a></li>
             </ul>
         </details>
     </main>
 </body>
 
 <footer>
-    <p>PBBF[A/S]25C // Angelo <a href="https://github.com/Crafxi" target="_blank"><img src="./resources/github.png"></a>
+    <p>Ursprünglich von Angelo // PBBF[A/S]25C <a href="https://github.com/Crafxi" target="_blank"><img
+                src="./resources/github.png" alt="GitHub-Profil von Crafxi"></a>
     </p>
 </footer>
+<script src="./ap1/ap1.js"></script>
+<script>
+    (() => {
+        const t = new Date(AP1.TERMIN + 'T08:00:00'), r = Math.ceil((t - new Date()) / 864e5);
+        const d = t.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+        document.getElementById('countdown').textContent = r > 0 ? `Noch ${r} ${r === 1 ? 'Tag' : 'Tage'} bis zur AP1 am ${d}` : `Die AP1 war am ${d}`;
+        document.querySelectorAll('#themen tr').forEach(z => {
+            const s = AP1.speicher.get('summe:' + z.querySelector('a').getAttribute('href').match(/(\w+)\.html/)[1], null);
+            z.lastElementChild.textContent = s ? `${AP1.kurz(s[0])} von ${s[1]}` : 'noch offen';
+        });
+    })();
+</script>
 
 </html>

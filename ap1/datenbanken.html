@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Datenbanken und ERM | AP1</title>
+    <link rel="icon" href="../resources/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=DM+Sans:opsz,wght@9..40,400..700&family=DM+Serif+Display&family=Kalam&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="ap1.css">
+    <script src="ap1.js"></script>
+</head>
+
+<body>
+<main class="bogen">
+<div class="kopf">
+<h1>Beziehungen richtig zeichnen</h1>
+<p>Aus einem Textabschnitt ein Datenmodell in Chen-Notation machen: Das ist die Standardaufgabe. Mit einem festen Vorgehen wird sie zur Routine.</p>
+<p class="kam">Kam dran in 5 von 9 AP1-Prüfungen, zusammen 35 von 900 Punkten, zuletzt mit 14 Punkten im Herbst 2025. SQL-Abfragen gehören seit 2025 nur noch in die AP2.</p>
+</div>
+
+<section id="begriffe" data-nav="Grundbegriffe">
+<h2>Tabellen, Schlüssel, Redundanz</h2>
+<ul><li><b>Primärschlüssel (PK):</b> macht jeden Datensatz eindeutig. Nie doppelt, nie leer. Im ERM unterstrichen.</li><li><b>Fremdschlüssel (FK):</b> verweist auf den Primärschlüssel einer anderen Tabelle und verknüpft beide.</li><li><b>Redundanz:</b> Dieselbe Information ist mehrfach gespeichert.</li></ul>
+<div class="labor"><h3>Was Redundanz anrichtet</h3><p>Kundin Aydin zieht nach Bonn. Tipp auf „Ort ändern“ bei ihrer ersten Bestellung und schau, was passiert.</p><div id="rd"></div></div>
+<div class="tab"><table><thead><tr><th>Anomalie</th><th>Problem</th></tr></thead><tr><th>Änderung</th><td>Ein Wert steht mehrfach da. Wird eine Stelle vergessen, widersprechen sich die Daten (Inkonsistenz).</td></tr><tr><th>Einfügen</th><td>Eine neue Kundin lässt sich nicht speichern, solange sie nichts bestellt hat.</td></tr><tr><th>Löschen</th><td>Mit der einzigen Bestellung verschwindet auch die Adresse.</td></tr></table></div>
+<div data-ex="b1"></div>
+</section>
+
+<section id="kard" data-nav="Kardinalitäten">
+<h2>1:1, 1:n oder n:m?</h2>
+<p>Stell immer <mark>zwei Fragen</mark>, eine in jede Richtung, und frag jeweils nach <b>einem</b> Exemplar: „Zu wie vielen B gehört ein A?“ und „Zu wie vielen A gehört ein B?“</p>
+<div class="labor"><h3>Kardinalitäten-Trainer</h3><div id="kt"></div></div>
+<div class="merk falle"><p><b>Lies den Text wörtlich.</b> „Ein Auftrag wird nur von einer Person bearbeitet“ legt eine Seite auf 1 fest, auch wenn du es aus dem Betrieb anders kennst. Und die Zahl steht an der Seite, die sie zählt: Bei „ein Kunde hat viele Bestellungen“ steht das n bei Bestellung.</p></div>
+</section>
+
+<section id="erm" data-nav="ERM zeichnen">
+<h2>Vom Text zum ERM</h2>
+<ol><li><b>Substantive markieren.</b> Dinge mit eigenen Eigenschaften werden Entitäten (Rechteck).</li><li><b>Eigenschaften zuordnen.</b> Sie werden Attribute (Oval), eine davon der Primärschlüssel (unterstrichen).</li><li><b>Verben suchen.</b> Sie werden Beziehungen (Raute).</li><li><b>Kardinalitäten</b> mit den zwei Fragen bestimmen.</li><li><b>Attribute an der Beziehung?</b> Gehört eine Angabe erst zur Kombination, hängt sie an der Raute.</li></ol>
+<svg viewBox="0 0 760 300" style="width:100%" role="img" aria-label="ERM: Rezept enthält n zu m Zutat, Menge hängt an der Beziehung. Lieferant liefert Zutat, 1 zu n." font-family="DM Sans" font-size="14" fill="var(--tinte)"><g fill="none" stroke="var(--tinte)" stroke-width="1.6"><path d="M70 132V86M70 132L150 62M242 150V80M380 132V80M380 132L470 74M690 132V84M690 168V222"/><g fill="var(--blatt)"><rect x="10" y="130" width="120" height="40"/><rect x="320" y="130" width="120" height="40"/><rect x="630" y="130" width="120" height="40"/><path d="M242 116L302 150L242 184L182 150Z"/><path d="M536 116L590 150L536 184L482 150Z"/><ellipse cx="62" cy="66" rx="52" ry="20"/><ellipse cx="164" cy="40" rx="50" ry="20"/><ellipse cx="254" cy="66" rx="44" ry="20" /><ellipse cx="362" cy="62" rx="52" ry="20"/><ellipse cx="486" cy="58" rx="58" ry="20"/><ellipse cx="690" cy="66" rx="58" ry="20"/><ellipse cx="690" cy="240" rx="50" ry="20"/></g><path d="M130 150H182M302 150H320M440 150H482M590 150H630"/></g><g text-anchor="middle"><g font-weight="600"><text x="70" y="155">Rezept</text><text x="380" y="155">Zutat</text><text x="690" y="155">Lieferant</text></g><text x="242" y="155">enthält</text><text x="536" y="155">liefert</text><text x="62" y="71" text-decoration="underline">RezeptID</text><text x="164" y="45">Name</text><text x="254" y="71">Menge</text><text x="362" y="67" text-decoration="underline">ZutatID</text><text x="486" y="63">Bezeichnung</text><text x="690" y="71" text-decoration="underline">LieferantID</text><text x="690" y="245">Firma</text><g font-weight="600" fill="var(--rot)"><text x="156" y="142">n</text><text x="310" y="142">m</text><text x="460" y="142">n</text><text x="612" y="142">1</text></g></g></svg>
+<p>Die <b>Menge</b> gehört weder zum Rezept noch zur Zutat allein. 200 g gelten nur für „Mehl in diesem Pfannkuchenrezept“. Also hängt sie an der Beziehung.</p>
+<h3>Vom ERM zu Tabellen</h3>
+<ul><li><b>1:n:</b> Der Primärschlüssel der 1-Seite kommt als Fremdschlüssel in die Tabelle der <mark>n-Seite</mark>.</li><li><b>n:m:</b> Es entsteht eine eigene <b>Zwischentabelle</b> mit beiden Schlüsseln und den Attributen der Beziehung.</li></ul>
+<pre>Rezept(<u>RezeptID</u>, Name)
+Lieferant(<u>LieferantID</u>, Firma)
+Zutat(<u>ZutatID</u>, Bezeichnung, LieferantID#)
+RezeptZutat(<u>RezeptID#, ZutatID#</u>, Menge)</pre>
+<div data-ex="e1"></div>
+</section>
+
+<section id="ernst" data-nav="Prüfungsaufgaben">
+<h2>So wird gefragt</h2>
+<div data-ex="f1"></div><div data-ex="f2"></div><div data-ex="f3"></div>
+</section>
+
+<section id="spick" class="spickseite" data-nav="Spickzettel">
+<h2>Spickzettel Datenbanken</h2>
+<div class="spick"><div><h3>Chen-Notation</h3><p>Rechteck: Entität. Oval: Attribut, PK unterstrichen. Raute: Beziehung</p></div><div><h3>Schlüssel</h3><p>PK eindeutig, FK verweist auf PK einer anderen Tabelle</p></div><div><h3>1:n auflösen</h3><p>FK auf die n-Seite</p></div><div><h3>n:m auflösen</h3><p>Zwischentabelle mit zwei FK plus Beziehungsattribute</p></div><div><h3>Redundanz</h3><p>Mehrfach gespeichert. Folge: Änderungs-, Einfüge-, Löschanomalie, mehr Speicher</p></div><div><h3>Zwei Fragen</h3><p>Ein A hat wie viele B? Ein B hat wie viele A?</p></div></div>
+<div class="knoepfe"><button class="kn leer" onclick="print()">Spickzettel drucken</button></div>
+</section>
+</main>
+<script>
+const {$,el,Z}=AP1;
+AP1.start({id:'datenbanken',ex:{
+b1:{type:'wahl',p:4,f:[{q:'Welches Attribut eignet sich als Primärschlüssel für Mitarbeitende?',o:['Nachname','Personalnummer','Geburtsdatum'],a:1,e:'Nur die Personalnummer ist garantiert eindeutig.'},{q:'Was bewirkt ein Fremdschlüssel?',o:['Er verknüpft einen Datensatz mit einem Datensatz einer anderen Tabelle.','Er verschlüsselt die Tabelle.','Er sperrt fremde Benutzer aus.'],a:0,e:'Mit Kryptografie hat der Name nichts zu tun.'},{q:'Welchen Vorteil hat es, Daten auf verknüpfte Tabellen aufzuteilen?',o:['Weniger Redundanz, Änderungen nur an einer Stelle','Man braucht keine Schlüssel mehr','Alles steht in einer Zeile'],a:0,e:'Genau das ist das Ziel der Normalisierung.'},{q:'Was ist eine Inkonsistenz?',o:['Ein fehlender Datentyp','Widersprüchliche Angaben zur selben Sache','Eine leere Tabelle'],a:1,e:'Sie entsteht oft, wenn redundante Daten nur teilweise geändert werden.'}]},
+e1:{type:'zuordnung',p:5,titel:'Wohin gehört das Attribut?',kam:'2024 H, 2025 H',q:'<p>Eine Fahrschule: Fahrlehrerinnen geben Fahrschülern Fahrstunden. Jede Schülerin kann bei mehreren Lehrern fahren, jeder Lehrer hat viele Schüler (n:m).</p>',o:['Entität Fahrschüler','Entität Fahrlehrer','Beziehung Fahrstunde'],z:[['Datum und Uhrzeit der Stunde','Beziehung Fahrstunde','Sie gelten nur für diese Kombination aus Lehrer und Schüler.'],['Geburtsdatum des Schülers','Entität Fahrschüler'],['Nummer der Fahrlehrerlaubnis','Entität Fahrlehrer'],['Notiz: Einparken üben','Beziehung Fahrstunde'],['Telefonnummer der Schülerin','Entität Fahrschüler']]},
+f1:{type:'frei',p:8,titel:'ERM für ein Tierheim',kam:'2022 H, 2023 H, 2024 H, 2025 H',q:'<p>Zeichnen Sie auf Papier ein ERM in Chen-Notation mit Kardinalitäten und Primärschlüsseln. (8 Punkte)</p><ul><li>Ein Tier wohnt in genau einem Gehege. Ein Gehege beherbergt mehrere Tiere.</li><li>Ein Tier kann mehrere Impfungen erhalten, eine Impfung wird vielen Tieren gegeben.</li><li>Das Datum jeder Impfung soll gespeichert werden.</li><li>Vom Tier: Name, Art. Vom Gehege: Größe. Von der Impfung: Bezeichnung.</li></ul>',k:[['Drei Entitäten: Tier, Gehege, Impfung',1.5],['Primärschlüssel in allen drei Entitäten, unterstrichen',1.5],['Attribute Name, Art, Größe, Bezeichnung richtig zugeordnet',1],['Beziehung Gehege zu Tier ist 1:n, n steht bei Tier',1.5],['Beziehung Tier zu Impfung ist n:m',1.5],['Datum hängt an der Beziehung zwischen Tier und Impfung',1]],l:'<p>Als Tabellen: Gehege(<u>GehegeID</u>, Größe), Tier(<u>TierID</u>, Name, Art, GehegeID#), Impfung(<u>ImpfungID</u>, Bezeichnung), TierImpfung(<u>TierID#, ImpfungID#, Datum</u>). Das Datum gehört hier mit in den Schlüssel, damit dieselbe Impfung aufgefrischt werden kann.</p>'},
+f2:{type:'frei',p:4,titel:'Redundanz erklären',kam:'2025 F',q:'<p><b>Erklären</b> Sie den Begriff Redundanz und <b>beschreiben</b> Sie ein Problem, das daraus entsteht. (4 Punkte)</p>',k:[['Dieselben Daten sind mehrfach gespeichert',2],['Problem: Eine Änderung muss an mehreren Stellen erfolgen; wird eine vergessen, widersprechen sich die Daten',2],['Problem: Unnötiger Speicherverbrauch und Pflegeaufwand',1]]},
+f3:{type:'frei',p:4,titel:'Fragen zu einem englischen Text',kam:'2025 H',q:'<blockquote style="margin:0 0 14px;padding-left:16px;border-left:3px solid var(--linie)" lang="en">An index speeds up searching in large tables. Instead of reading every row, the database looks up the value in the index, much like finding a word at the back of a book. The downside is that each insert or update also has to change the index, so too many indexes slow down writing.</blockquote><p>Antworten Sie auf Deutsch. a) <b>Beschreiben</b> Sie den Zweck eines Index. b) <b>Nennen</b> Sie einen Nachteil. (4 Punkte)</p>',k:[['Er beschleunigt die Suche in großen Tabellen',1],['Die Datenbank muss nicht jede Zeile lesen, sondern schlägt den Wert nach, wie im Stichwortverzeichnis eines Buchs',1],['Nachteil: Beim Einfügen und Ändern muss auch der Index angepasst werden, zu viele Indizes machen das Schreiben langsam',2]]}
+}});
+/* Redundanz */
+(function(){const D=[[1001,'Aydin','Köln','Maus'],[1002,'Berger','Ulm','Monitor'],[1003,'Aydin','Köln','Headset'],[1004,'Aydin','Köln','Kabel']];const b=$('#rd');function z(m){b.innerHTML=`<div class="tab" style="margin:8px 0"><table><thead><tr><th>Bestellung</th><th>Kundin</th><th>Ort</th><th>Artikel</th></tr></thead>${D.map((r,i)=>`<tr>${r.map((x,j)=>`<td>${j===2&&m&&r[1]==='Aydin'?`<mark>${x}</mark>`:x}</td>`).join('')}</tr>`).join('')}</table></div>`;const k=el('div',{class:'knoepfe'});if(!m)k.append(AP1.knopf('Ort ändern',()=>{D[0][2]='Bonn';z(1)}));else{b.append(el('p',{style:'margin:0'},'Jetzt wohnt Aydin laut Datenbank in Bonn und in Köln. Zwei weitere Zeilen hätten auch geändert werden müssen. Mit einer eigenen Tabelle Kunde stünde der Ort nur einmal da.'));k.append(AP1.knopf('Zurücksetzen',()=>{D[0][2]='Köln';z(0)},true))}b.append(k)}z(0)})();
+/* Kardinalitäten */
+(function(){const F=Z.misch([['Kunde','Bestellung','Eine Kundin kann oft bestellen. Jede Bestellung gehört zu genau einer Kundin.','1:n'],['Schülerin','Kurs','Eine Schülerin belegt mehrere Kurse. In jedem Kurs sitzen mehrere Schülerinnen.','n:m'],['Mitarbeiter','Firmenausweis','Jeder Mitarbeiter hat genau einen Ausweis, jeder Ausweis gehört genau einem Mitarbeiter.','1:1'],['Film','Schauspieler','In einem Film spielen mehrere mit. Ein Schauspieler dreht mehrere Filme.','n:m'],['Fahrzeug','Halterin','Ein Fahrzeug hat genau eine Halterin. Eine Halterin kann mehrere Fahrzeuge besitzen.','n:1'],['Ticket','Tätigkeit','Zu einem Ticket gehören mehrere Tätigkeiten. Jede Tätigkeit gehört zu genau einem Ticket.','1:n'],['Raum','Server','In einem Raum stehen mehrere Server. Ein Server steht in genau einem Raum.','1:n'],['Notebook','Azubi','Jedes Notebook wird an höchstens eine Person ausgegeben, jeder Azubi bekommt genau eins.','1:1'],['Artikel','Lieferant','Ein Artikel kann von mehreren Lieferanten kommen, ein Lieferant bietet viele Artikel an.','n:m']]);let i=0,ok=0;const b=$('#kt');function z(){if(i===F.length){b.innerHTML=`<p><b>${ok} von ${F.length} richtig.</b></p>`;b.append(AP1.knopf('Nochmal',()=>{i=ok=0;z()}));return}const f=F[i];b.innerHTML=`<p class="kam">Fall ${i+1} von ${F.length}</p><p style="font-size:1.12rem">${f[2]}</p><p><b>${f[0]} : ${f[1]}</b></p>`;const k=el('div',{class:'knoepfe'}),t=el('p',{style:'margin:14px 0 0','aria-live':'polite'});['1:1','1:n','n:1','n:m'].forEach(o=>k.append(AP1.knopf(o,e=>{[...k.children].forEach(x=>{x.disabled=true;if(x.textContent===f[3])x.classList.add('richtig')});const r=o===f[3];if(r)ok++;else e.currentTarget.classList.add('falsch');t.innerHTML=(r?'<b class="gut">Richtig.</b> ':`<b class="schlecht">Es ist ${f[3]}.</b> `);t.append(AP1.knopf('Weiter',()=>{i++;z()}))},true)));b.append(k,t)}z()})();
+</script>
+</body>
+
+</html>

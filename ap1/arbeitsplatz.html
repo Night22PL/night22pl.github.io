@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Arbeitsplatz, Software und Kommunikation | AP1</title>
+    <link rel="icon" href="../resources/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=DM+Sans:opsz,wght@9..40,400..700&family=DM+Serif+Display&family=Kalam&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="ap1.css">
+    <script src="ap1.js"></script>
+</head>
+
+<body>
+<main class="bogen">
+<div class="kopf">
+<h1>Menschen, Software und KI</h1>
+<p>Hier zählt gesunder Menschenverstand in Prüfungsform: ergonomisch einrichten, Cloud-Modelle einordnen, KI bewerten, Kunden verstehen und einen englischen Text auswerten.</p>
+<p class="kam">Kam dran in 6 von 9 AP1-Prüfungen, zusammen 109 von 900 Punkten. KI und virtuelle Desktops stehen seit 2025 neu im Katalog.</p>
+</div>
+
+<section id="ki" data-nav="KI">
+<h2>Künstliche Intelligenz im Betrieb</h2>
+<p>KI-Systeme lernen Muster aus Daten und wenden sie auf neue Fälle an. Gefragt wird fast immer: Wo hilft sie in diesem Ablauf, was spricht dagegen, wie nimmst du Kollegen die Sorge?</p>
+<div class="tab"><table><thead><tr><th></th><th>Vorteile</th><th>Nachteile</th></tr></thead><tr><th>Wirtschaftlich</th><td>Rund um die Uhr erreichbar, viele Anfragen gleichzeitig, entlastet von Routine, wächst mit</td><td>Einführung und Lizenzen kosten, Einbindung ist aufwendig, Datenschutz, Haftung bei Fehlern</td></tr><tr><th>Für Menschen</th><td>Mehr Zeit für anspruchsvolle Arbeit, keine Warteschleife, Übersetzung und Zusammenfassung</td><td>Sorge um den Arbeitsplatz, unpersönlich, Missverständnisse, falsche Antworten klingen überzeugend</td></tr></table></div>
+<ul><li><b>Halluzination:</b> Das Modell erfindet plausibel klingende, falsche Aussagen. Darum Ergebnisse immer prüfen.</li><li><b>Bias:</b> Verzerrte Trainingsdaten führen zu verzerrten Ergebnissen.</li><li><b>Datenschutz:</b> Keine personenbezogenen oder vertraulichen Daten in fremde KI-Dienste eingeben, wenn das nicht vertraglich geregelt ist.</li><li><b>Prompt:</b> Rolle, Aufgabe, Kontext und gewünschtes Format nennen.</li><li><b>EU AI Act:</b> teilt KI nach Risiko ein und verlangt, dass Nutzer erkennen, wenn sie mit einer KI sprechen.</li></ul>
+<div data-ex="k1"></div>
+<div data-ex="k2"></div>
+</section>
+
+<section id="cloud" data-nav="Cloud und Desktops">
+<h2>Cloud, On-Premises, virtuelle Desktops</h2>
+<div class="tab"><table><thead><tr><th>Modell</th><th>Du bekommst</th><th>Du kümmerst dich noch um</th><th>Beispiel</th></tr></thead><tr><th>IaaS</th><td>Virtuelle Server, Speicher, Netz</td><td>Betriebssystem, Anwendungen, Daten</td><td>Gemieteter Linux-Server</td></tr><tr><th>PaaS</th><td>Fertige Umgebung für eigene Programme</td><td>Anwendung und Daten</td><td>Datenbank als Dienst</td></tr><tr><th>SaaS</th><td>Fertige Software im Browser</td><td>Benutzer und Daten</td><td>Webmail, Online-Office</td></tr></table></div>
+<div class="zwei"><div><h3>Für die Cloud</h3><ul><li>Kaum Anfangskosten</li><li>Schnell größer oder kleiner</li><li>Anbieter kümmert sich um Updates und Sicherung</li><li>Von überall erreichbar</li></ul></div><div><h3>Für On-Premises</h3><ul><li>Volle Kontrolle über die Daten</li><li>Läuft auch ohne Internet</li><li>Keine Abhängigkeit vom Anbieter</li><li>Anpassbar</li></ul></div></div>
+<p><b>Virtueller Desktop (VDI):</b> Betriebssystem und Programme laufen als virtuelle Maschine auf einem Server. Am Platz wird nur das Bild angezeigt, ein Thin Client genügt. <b>Vorteile:</b> zentrale Pflege, Daten bleiben im Rechenzentrum, gleiche Umgebung überall. <b>Nachteile:</b> Server und Netz müssen leistungsfähig sein, fällt der Server aus, stehen alle still.</p>
+<div data-ex="c1"></div>
+</section>
+
+<section id="lizenz" data-nav="Lizenzen">
+<h2>Software und Lizenzen</h2>
+<div class="tab"><table><thead><tr><th></th><th>Open Source</th><th>Proprietär</th></tr></thead><tr><th>Bedeutung</th><td>Quellcode ist offen, darf geändert und weitergegeben werden</td><td>Quellcode bleibt beim Hersteller, Nutzung nach dessen Bedingungen</td></tr><tr><th>Vorteile</th><td>Oft ohne Lizenzkosten, Code von allen prüfbar, unabhängig vom Hersteller, anpassbar</td><td>Garantierter Support, passt zu Produkten desselben Herstellers, klare Verantwortung</td></tr><tr><th>Nachteile</th><td>Support manchmal nur durch Community</td><td>Lizenzkosten, Abhängigkeit</td></tr></table></div>
+<p><b>Freeware:</b> kostenlos, Code geschlossen. <b>Shareware:</b> erst testen, dann zahlen. <b>EULA:</b> Nutzungsbedingungen für Endanwender. <b>OEM-Lizenz:</b> wird mit einem Gerät verkauft. <b>Volumenlizenz:</b> ein Vertrag für viele Geräte. <b>Named User</b> gilt für eine Person, <b>Concurrent User</b> für eine Zahl gleichzeitiger Nutzer.</p>
+<p><b>Standardsoftware</b> passt für viele, zum Beispiel Textverarbeitung. <b>Branchensoftware</b> passt für eine Branche, zum Beispiel ein Praxisprogramm. <b>Individualsoftware</b> wird für einen Kunden entwickelt.</p>
+<div data-ex="l1"></div>
+</section>
+
+<section id="ergo" data-nav="Ergonomie und Homeoffice">
+<h2>Ergonomischer Arbeitsplatz</h2>
+<div class="labor"><h3>Richte den Platz ein</h3><p>Vier Dinge stimmen nicht. Tipp sie in der Liste an, um sie zu korrigieren.</p><div class="zwei"><div id="eg"></div><div id="el"></div></div></div>
+<p>Dazu: verstellbarer Stuhl und Tisch, Bildschirm seitlich zum Fenster, blendfreies Licht, getrennte Tastatur, regelmäßig kurze Pausen und Haltungswechsel. Ein Notebook oder Tablet allein reicht für Dauerarbeit nicht: Bildschirm und Tastatur lassen sich nicht unabhängig einstellen. Abhilfe schaffen Dockingstation, externer Monitor, Tastatur und Maus.</p>
+<div class="zwei"><div><h3>Vorteile von Homeoffice</h3><p>Kein Pendeln, Beruf und Familie besser vereinbar, ruhiges Arbeiten, flexible Zeiten.</p></div><div><h3>Nachteile von Homeoffice</h3><p>Weniger Kontakt zum Team, Arbeit und Freizeit vermischen sich, Selbstdisziplin nötig, eigener Platz erforderlich.</p></div></div>
+<p><b>Barrierefreiheit:</b> Screenreader, Braillezeile, Untertitel, starke Kontraste, Bedienung ganz ohne Maus. <b>Softwareergonomie:</b> aufgabenangemessen, selbstbeschreibend, steuerbar, erwartungskonform, robust gegen Fehler, lernfreundlich.</p>
+<div data-ex="e1"></div>
+</section>
+
+<section id="komm" data-nav="Kommunikation">
+<h2>Kunden verstehen, Veränderungen begleiten</h2>
+<h3>Vier Seiten einer Nachricht (Schulz von Thun)</h3>
+<div class="labor"><h3>„Bei Ihnen geht nie jemand ans Telefon!“</h3><p>Tipp eine Seite an.</p><div id="oh"></div></div>
+<div data-ex="o1"></div>
+<h3>Schulungsformen</h3>
+<div class="tab"><table><thead><tr><th>Form</th><th>So läuft es</th><th>Passt gut, wenn</th></tr></thead><tr><td>Schulung am Arbeitsplatz</td><td>Vor Ort, während der Arbeit, mit echten Aufgaben</td><td>wenige Personen individuell lernen</td></tr><tr><td>Webinar</td><td>Online, live, fester Termin, Rückfragen möglich</td><td>Teilnehmende verteilt sitzen</td></tr><tr><td>Videotutorial</td><td>Jederzeit abrufbar, wiederholbar, keine Rückfragen</td><td>jeder im eigenen Tempo lernen soll</td></tr><tr><td>Multiplikatoren</td><td>Einige werden geschult und geben es weiter</td><td>viele Menschen erreicht werden müssen</td></tr></table></div>
+<h3>Wenn Beschäftigte skeptisch sind</h3>
+<p><b>Ursachen:</b> Angst um den Arbeitsplatz, Sorge vor Überforderung, Gewohnheit, Gefühl von Kontrolle. <b>Maßnahmen:</b> früh informieren, einbeziehen, schulen, Nutzen zeigen, Ansprechpartner benennen, schrittweise einführen.</p>
+<h3>Fernwartung oder vor Ort?</h3>
+<p><b>Remote:</b> schnell, keine Fahrtkosten, Fachleute leicht dazuzuholen. Aber: klappt nicht ohne Netz, nicht bei Hardwaredefekten, und der Zugriff muss abgesichert werden.</p>
+<p><b>Präsentieren:</b> wenig Text, eine Botschaft je Folie, große Schrift. Nenne den <mark>Nutzen für den Kunden</mark>, nicht nur die Eigenschaft: Aus „24-Stunden-Hotline“ wird „Ihr Betrieb steht auch nachts nicht still“.</p>
+</section>
+
+<section id="englisch" data-nav="Englisch">
+<h2>Englische Texte auswerten</h2>
+<p>Fast jede Prüfung enthält einen kurzen englischen Fachtext. Du musst nicht übersetzen, sondern Informationen herausziehen. Lies <mark>erst die Frage</mark>, dann den Text, und antworte auf Deutsch.</p>
+<div data-ex="en1"></div>
+<div data-ex="en2"></div>
+<div class="tab" style="max-width:640px"><table><thead><tr><th>Englisch</th><th>Deutsch</th></tr></thead><tr><td>to ensure, to provide</td><td>sicherstellen, bereitstellen</td></tr><tr><td>requirement, prerequisite</td><td>Anforderung, Voraussetzung</td></tr><tr><td>vulnerability, threat</td><td>Schwachstelle, Bedrohung</td></tr><tr><td>to prevent, to avoid</td><td>verhindern, vermeiden</td></tr><tr><td>power supply, voltage</td><td>Netzteil, Spannung</td></tr><tr><td>to align, lever</td><td>ausrichten, Hebel</td></tr><tr><td>recommended, mandatory</td><td>empfohlen, verpflichtend</td></tr></table></div>
+</section>
+
+<section id="ernst" data-nav="Prüfungsaufgaben">
+<h2>So wird gefragt</h2>
+<div data-ex="f1"></div><div data-ex="f2"></div><div data-ex="f3"></div>
+</section>
+
+<section id="spick" class="spickseite" data-nav="Spickzettel">
+<h2>Spickzettel Arbeitsplatz und Software</h2>
+<div class="spick"><div><h3>Cloud</h3><p>IaaS: Server. PaaS: Plattform. SaaS: fertige Software</p></div><div><h3>VDI</h3><p>Desktop läuft auf dem Server, am Platz nur Anzeige</p></div><div><h3>KI</h3><p>Pro: 24/7, Routine weg, skaliert. Contra: Fehler, Datenschutz, Kosten, Akzeptanz</p></div><div><h3>Open Source</h3><p>Code offen, änderbar, oft kostenlos</p></div><div><h3>Vier Ohren</h3><p>Sache, Selbstkundgabe, Beziehung, Appell</p></div><div><h3>Ergonomie</h3><p>Oberkante Bildschirm höchstens Augenhöhe, 50 bis 80 cm Abstand, Winkel etwa 90 Grad, Licht von der Seite</p></div><div><h3>Skepsis abbauen</h3><p>Informieren, beteiligen, schulen, Nutzen zeigen</p></div></div>
+<div class="knoepfe"><button class="kn leer" onclick="print()">Spickzettel drucken</button></div>
+</section>
+</main>
+<script>
+const {$,el,Z}=AP1;const zit=t=>`<blockquote lang="en" style="margin:0 0 14px;padding-left:16px;border-left:3px solid var(--linie);max-width:72ch">${t}</blockquote>`;
+AP1.start({id:'arbeitsplatz',ex:{
+k1:{type:'frei',p:6,titel:'KI in einen Ablauf einbauen',kam:'2025 F',q:'<p>Eine Autowerkstatt arbeitet so: 1. Terminanfrage annehmen, 2. Problem beschreiben lassen, 3. Ersatzteile bestellen, 4. Reparatur, 5. Rechnung erklären. <b>Wählen</b> Sie drei Schritte und <b>beschreiben</b> Sie, wie KI jeweils unterstützen kann. (6 Punkte)</p>',k:[['Terminanfrage: Chatbot oder Sprachassistent schlägt rund um die Uhr freie Termine vor',2],['Problembeschreibung: Assistent stellt gezielte Rückfragen und fasst sie für die Werkstatt zusammen',2],['Ersatzteile: Vorhersage, welche Teile gebraucht werden, automatischer Bestellvorschlag',2],['Reparatur: Fehlercodes und Handbücher durchsuchen, wahrscheinliche Ursachen nennen',2],['Rechnung: Posten in einfacher Sprache oder in der Sprache des Kunden erklären',2]]},
+k2:{type:'wahl',p:4,f:[{q:'Ein Chatbot nennt eine Vorschrift, die es nicht gibt. Wie heißt das?',o:['Halluzination','Phishing','Overclocking'],a:0,e:'Sprachmodelle erzeugen wahrscheinliche Texte, keine geprüften Tatsachen.'},{q:'Eine Kollegin will Bewerbungsunterlagen in einen kostenlosen KI-Dienst kopieren. Was sagst du?',o:['Kein Problem, das ist ja nur Text.','Nicht ohne Vertrag und Rechtsgrundlage, das sind personenbezogene Daten.','Nur, wenn sie Englisch schreibt.'],a:1,e:'Die Daten gehen an einen Dritten. Dafür braucht es Rechtsgrundlage und Auftragsverarbeitungsvertrag.'},{q:'Welches Argument entkräftet am ehesten die Angst vor Jobverlust?',o:['KI macht keine Fehler.','KI übernimmt Routine, die gewonnene Zeit fließt in Beratung und schwierige Fälle.','Man kann KI nicht mehr aufhalten.'],a:1,e:'Es zeigt einen konkreten Nutzen für die Beschäftigten.'},{q:'Ein Bewerbungsfilter bevorzugt Männer, weil bisher fast nur Männer eingestellt wurden. Was ist die Ursache?',o:['Verzerrte Trainingsdaten (Bias)','Zu wenig Arbeitsspeicher','Ein Virus'],a:0,e:'Das Modell übernimmt die Muster der Vergangenheit.'}]},
+c1:{type:'zuordnung',p:6,titel:'Welches Modell ist das?',kam:'2022 F, 2024 F',o:['IaaS','PaaS','SaaS','On-Premises','Virtueller Desktop'],z:[['Die Buchhaltung nutzt ein Programm im Browser und zahlt pro Nutzer und Monat.','SaaS'],['Du mietest einen virtuellen Server und installierst Linux selbst.','IaaS'],['Das Warenwirtschaftssystem läuft auf einem eigenen Server im Keller.','On-Premises'],['Das Entwicklungsteam lädt seinen Code hoch, der Anbieter betreibt Laufzeit und Datenbank.','PaaS'],['Außendienstler öffnen auf jedem Gerät denselben Windows-Arbeitsplatz, der im Rechenzentrum läuft.','Virtueller Desktop'],['Webmail ohne eigene Serverpflege','SaaS']]},
+l1:{type:'zuordnung',p:5,titel:'Lizenz erkennen',kam:'2025 F und viele Zwischenprüfungen',o:['Open Source','Freeware','Shareware','OEM','Concurrent User'],z:[['Quellcode liegt öffentlich vor und darf verändert werden.','Open Source'],['Kostenlos, aber der Code bleibt geheim.','Freeware'],['30 Tage testen, danach kaufen.','Shareware'],['Betriebssystem kam vorinstalliert mit dem Notebook.','OEM'],['50 Personen haben Zugang, höchstens 10 dürfen gleichzeitig arbeiten.','Concurrent User']]},
+e1:{type:'frei',p:4,titel:'Notebook wird zum Arbeitsplatz',kam:'2023 H',q:'<p>Eine Redaktion arbeitet künftig drei Tage pro Woche zu Hause am Notebook. <b>Beschreiben</b> Sie zwei Ergänzungen, die das Arbeiten ergonomischer machen. (4 Punkte)</p>',k:[['Externer Monitor: größere Darstellung, Höhe und Abstand einstellbar, der Nacken bleibt gerade',2],['Externe Tastatur und Maus: natürliche Haltung der Arme, unabhängig vom Bildschirm',2],['Dockingstation oder Notebookständer: alles mit einem Handgriff angeschlossen, Bildschirm auf Augenhöhe',2],['Höhenverstellbarer Stuhl oder Tisch: passt zur Körpergröße, erlaubt Haltungswechsel',2]]},
+o1:{type:'zuordnung',p:4,titel:'Auf welchem Ohr gehört?',kam:'2023 H',q:'<p>Eine Kundin sagt: „Das Update hat drei Stunden gedauert.“</p>',o:['Sachinhalt','Selbstkundgabe','Beziehung','Appell'],z:[['Die Installation brauchte drei Stunden.','Sachinhalt'],['Ich bin genervt, weil ich nicht arbeiten konnte.','Selbstkundgabe'],['Sie nehmen auf meine Arbeitszeit keine Rücksicht.','Beziehung'],['Spielen Sie Updates künftig nachts ein.','Appell']]},
+en1:{type:'frei',p:4,titel:'Text 1: Setting up a docking station',kam:'2022 F',q:zit('Before connecting the docking station, install the latest firmware on your laptop. Use only the power adapter supplied with the dock, as adapters with a lower output may cause displays to flicker. Connect the monitors to the dock first, then plug the USB-C cable into the laptop. If a monitor stays black, check that the port supports video output, since not every USB-C port does.')+'<p>a) <b>Nennen</b> Sie die Voraussetzung vor dem Anschließen. b) <b>Beschreiben</b> Sie, warum man nur das mitgelieferte Netzteil verwenden soll. c) <b>Nennen</b> Sie die Prüfung bei einem schwarzen Monitor. (4 Punkte)</p>',k:[['a) Aktuelle Firmware auf dem Notebook installieren',1],['b) Netzteile mit geringerer Leistung können dazu führen, dass die Bildschirme flackern',2],['c) Prüfen, ob der USB-C-Anschluss Videoausgabe unterstützt',1]]},
+en2:{type:'frei',p:4,titel:'Text 2: Moving to virtual desktops',kam:'2022 F, 2023 H',q:zit('Virtual desktops run on central servers, and users only receive the screen image. This simplifies maintenance, because administrators update one master image instead of hundreds of PCs. Company data never leaves the data centre, which lowers the risk if a device is stolen. However, a stable network connection is mandatory, and the initial investment in servers and storage should not be underestimated.')+'<p><b>Nennen</b> Sie zwei Vorteile und zwei Nachteile aus dem Text. (4 Punkte)</p>',k:[['Vorteil: einfachere Wartung, nur ein Master-Image muss aktualisiert werden',1],['Vorteil: Firmendaten bleiben im Rechenzentrum, geringeres Risiko bei Diebstahl',1],['Nachteil: stabile Netzwerkverbindung ist zwingend nötig',1],['Nachteil: hohe Anfangsinvestition in Server und Speicher',1]]},
+f1:{type:'frei',p:4,titel:'Cloud gegen eigenen Server',kam:'2022 F',q:'<p>Ein Verein will seine Mitgliederverwaltung erneuern und schwankt zwischen einer Cloud-Lösung und einer Installation auf dem eigenen Server. <b>Nennen</b> Sie je zwei Vor- und Nachteile der Cloud-Lösung. (4 Punkte)</p>',k:[['Vorteil: geringe Anfangskosten, keine eigene Hardware',1],['Vorteil: Updates und Sicherung übernimmt der Anbieter',1],['Vorteil: leicht erweiterbar, von überall nutzbar',1],['Nachteil: ohne Internet kein Zugriff',1],['Nachteil: Abhängigkeit vom Anbieter, laufende Kosten',1],['Nachteil: Mitgliederdaten liegen bei Dritten, Datenschutz ist zu klären',1]],l:'<p>Höchstens zwei Vorteile und zwei Nachteile zählen.</p>'},
+f2:{type:'frei',p:4,titel:'Bedenken ernst nehmen',kam:'2025 H',q:'<p>Ein Möbelhaus führt eine App zur Lagerverwaltung ein, das Lagerteam lehnt sie ab. <b>Beschreiben</b> Sie zwei Maßnahmen, um das Team zu gewinnen. (4 Punkte)</p>',k:[['Früh und offen informieren: Warum die App kommt und was sich ändert, damit keine Gerüchte entstehen',2],['Team beteiligen: Wünsche sammeln, einige testen die App vorab und geben Rückmeldung',2],['Schulen und Ansprechpartner benennen: nimmt die Sorge vor Überforderung',2],['Nutzen zeigen: zum Beispiel weniger Laufwege und kein doppeltes Schreiben',2]]},
+f3:{type:'frei',p:4,titel:'Überzeugend formulieren',kam:'2022 F, 2023 H',q:'<p>Ihr Systemhaus bietet neu eine Fernüberwachung von Servern an. <b>Formulieren</b> Sie zwei Argumente in ganzen Sätzen für eine Kundenmail. (4 Punkte)</p>',k:[['Argument mit Kundennutzen, zum Beispiel: „Wir erkennen Störungen, bevor Ihr Betrieb stillsteht.“',1.5],['Zweites Argument mit anderem Nutzen, zum Beispiel: „Sie zahlen einen festen Monatspreis und müssen kein eigenes Personal vorhalten.“',1.5],['Ganze Sätze, höflich, direkt an den Kunden gerichtet',1]],l:'<p>Stichpunkte kosten hier Punkte, weil ganze Sätze ausdrücklich verlangt sind.</p>'}
+}});
+/* Vier Seiten */
+(function(){const O=[['Sachinhalt','Mehrere Anrufe wurden nicht angenommen.','Zahlen und Fakten: Wann haben Sie angerufen?'],['Selbstkundgabe','Ich bin verärgert und brauche Hilfe.','Gefühl anerkennen: Das ist ärgerlich, das verstehe ich.'],['Beziehung','Als Kunde bin ich Ihnen nicht wichtig.','Wertschätzung zeigen: Gut, dass Sie sich melden. Ich kümmere mich persönlich.'],['Appell','Sorgen Sie dafür, dass ich Sie erreiche!','Handeln: Ich gebe Ihnen meine Durchwahl und rufe um 14 Uhr zurück.']];const b=$('#oh'),k=el('div',{class:'knoepfe',style:'margin:0'}),t=el('div',{'aria-live':'polite',style:'margin-top:14px;min-height:62px'});O.forEach(o=>k.append(AP1.knopf(o[0],e=>{[...k.children].forEach(x=>x.setAttribute('aria-pressed',x===e.currentTarget));t.innerHTML=`<p style="margin:0 0 4px"><b>Gehört wird:</b> ${o[1]}</p><p style="margin:0"><b>Gute Reaktion:</b> ${o[2]}</p>`},true)));b.append(k,t)})();
+/* Ergonomie */
+(function(){const F=[['Bildschirm steht zu tief','Die Oberkante liegt höchstens auf Augenhöhe, der Blick geht leicht nach unten.'],['Rücken ist rund, keine Lehne','Die Lehne stützt, Oberschenkel und Unterschenkel bilden etwa einen rechten Winkel.'],['Tisch ist zu niedrig','Ellenbogen etwa im rechten Winkel, Unterarme liegen waagerecht auf.'],['Fenster liegt direkt hinter dem Bildschirm','Bildschirm im rechten Winkel zum Fenster, dann blendet und spiegelt nichts.']],ok=new Set();const l=$('#el');
+function z(){const a=ok.has(0),r=ok.has(1),t=ok.has(2),f=ok.has(3),ty=t?168:192,s=a?90:ty-58,kx=r?118:146,ky=r?93:104;$('#eg').innerHTML=`<svg viewBox="0 0 380 280" style="width:100%;max-width:400px" role="img" aria-label="Person am Schreibtisch, ${ok.size} von 4 Problemen gelöst" fill="none" stroke="var(--tinte)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${f?'':`<rect x="304" y="42" width="62" height="92" fill="var(--marker)" stroke-width="2"/><path d="M335 42V134M304 88H366" stroke-width="2"/>`}<path d="M10 262H370" stroke-width="2"/><path d="M190 ${ty}H352M340 ${ty}V262M204 ${ty}V262"/><path d="M282 ${ty}V${s+38}" /><rect x="276" y="${s}" width="11" height="58" fill="var(--stift)" stroke="none"/><path d="M212 ${ty-5}H250" stroke-width="5"/><path d="M84 200H160M122 200V250M96 262L122 246L148 262"/>${r?'<path d="M86 196L78 116" />':''}<g stroke="var(--stift)" stroke-width="9"><path d="${r?'M112 188L112 118':'M112 188Q104 138 136 128'}"/><path d="M112 188H176L176 254L196 256"/><path d="${r?`M112 128L128 ${ty-8}L218 ${ty-9}`:`M136 134L150 ${ty-14}L218 ${ty-9}`}" stroke-width="7"/></g><circle cx="${kx}" cy="${ky}" r="20" fill="var(--stift-hell)" stroke="var(--stift)" stroke-width="4"/></svg>`;
+l.replaceChildren(...F.map((x,i)=>{const b=el('button',{class:'op'+(ok.has(i)?' richtig':''),type:'button',onclick:()=>{ok.has(i)?ok.delete(i):ok.add(i);z()},html:ok.has(i)?`<b>Behoben.</b> ${x[1]}`:x[0]});return b}))}z()})();
+</script>
+</body>
+
+</html>

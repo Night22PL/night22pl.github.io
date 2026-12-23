@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Hardware und Energie | AP1</title>
+    <link rel="icon" href="../resources/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=DM+Sans:opsz,wght@9..40,400..700&family=DM+Serif+Display&family=Kalam&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="ap1.css">
+    <script src="ap1.js"></script>
+</head>
+
+<body>
+<main class="bogen">
+<div class="kopf">
+<h1>Was steckt drin, und was zieht es?</h1>
+<p>Anschlüsse erkennen, Speicher passend nachrüsten, Netzteil und Stromkosten berechnen: Das sind dankbare Punkte, weil es nur eine richtige Antwort gibt.</p>
+<p class="kam">Kam dran in 8 von 9 AP1-Prüfungen, zusammen 79 von 900 Punkten. Strom und Leistung tauchten auch in 18 der 22 Zwischenprüfungen ab 2010 auf.</p>
+</div>
+
+<section id="ports" data-nav="Anschlüsse">
+<h2>Anschlüsse erkennen</h2>
+<p>In der Prüfung siehst du Fotos oder Zeichnungen und ordnest Namen zu. Achte auf die Form: HDMI hat zwei abgeschrägte Ecken, DisplayPort nur eine.</p>
+<div data-ex="p1"></div>
+<div class="merk"><p><b>USB-C gegenüber USB-A:</b> beidseitig steckbar, je nach Ausführung höhere Datenrate, mehr Leistung zum Laden (Power Delivery bis 240 W) und Bildübertragung. Aber: Der Stecker allein verrät nicht, was der Anschluss kann.</p></div>
+<div class="tab" style="max-width:520px"><table><thead><tr><th>Standard</th><th class="z">Brutto-Datenrate</th></tr></thead><tr><td>USB 2.0</td><td class="z">480 Mbit/s</td></tr><tr><td>USB 3.2 Gen 1 (früher USB 3.0)</td><td class="z">5 Gbit/s</td></tr><tr><td>USB 3.2 Gen 2</td><td class="z">10 Gbit/s</td></tr><tr><td>USB4</td><td class="z">bis 40 Gbit/s und mehr</td></tr></table></div>
+</section>
+
+<section id="innen" data-nav="CPU und RAM">
+<h2>Prozessor und Arbeitsspeicher</h2>
+<ul><li><b>Kerne</b> arbeiten echt gleichzeitig. <b>Logische Prozessoren</b> (Threads) teilen einen Kern auf, damit er zwei Aufgaben im Wechsel besser auslastet.</li><li><b>Taktfrequenz:</b> 3,4 GHz = 3.400.000.000 Hz, also Takte pro Sekunde.</li><li><b>Cache:</b> kleiner, sehr schneller Zwischenspeicher in der CPU. Er spart Zugriffe auf den langsameren RAM. L1 ist am kleinsten und schnellsten, L3 am größten.</li><li><b>Wärmeleitpaste</b> füllt kleine Unebenheiten zwischen CPU und Kühler, denn Luft leitet Wärme schlecht.</li></ul>
+<div class="zwei"><div><h3>RAM nachrüsten</h3><ul><li>DDR4 und DDR5 passen mechanisch und elektrisch nicht zueinander.</li><li>Unterschiedlicher Takt geht, aber alle Riegel laufen mit dem <mark>langsamsten</mark>.</li><li>Notebooks brauchen SO-DIMM, viele neue Geräte haben verlöteten RAM.</li></ul></div><div><h3>Dual Channel</h3><p>Zwei gleich große Riegel in Steckplätze <b>verschiedener Kanäle</b>, zum Beispiel A2 und B2. Welche das sind, steht im Handbuch des Mainboards. Das verdoppelt die theoretische Bandbreite.</p></div></div>
+<div class="labor"><h3>Passt dieser Riegel?</h3><p>Im PC steckt <b>1 × 16 GB DDR4-3200 (DIMM)</b> in Slot A2. Ziel: 32 GB im Dual-Channel-Betrieb. Entscheide für jedes Angebot.</p><div id="ram"></div></div>
+<h3>Speicherpyramide</h3>
+<p>Von schnell und klein nach langsam und groß: Register, L1, L2, L3, RAM, NVMe-SSD, SATA-SSD, HDD, Band.</p>
+<div data-ex="r1"></div>
+</section>
+
+<section id="platten" data-nav="SSD und HDD">
+<h2>Massenspeicher</h2>
+<div class="tab"><table><thead><tr><th></th><th>HDD</th><th>SATA-SSD</th><th>NVMe-SSD (M.2)</th></tr></thead><tr><th>Technik</th><td>Drehende Magnetscheiben</td><td>Flash, SATA-Anschluss</td><td>Flash, direkt an PCIe</td></tr><tr><th>Tempo lesen, etwa</th><td>150 bis 250 MB/s</td><td>550 MB/s</td><td>3.000 bis 14.000 MB/s</td></tr><tr><th>Stärken</th><td>Günstig je TB, große Kapazität</td><td>Lautlos, stoßfest, sparsam</td><td>Am schnellsten, kompakt, ohne Kabel</td></tr><tr><th>Schwächen</th><td>Laut, empfindlich, langsam</td><td>Durch SATA begrenzt</td><td>Teurer, wenige Steckplätze, wird warm</td></tr></table></div>
+<p>M.2 ist nur die <b>Bauform</b>. In einem M.2-Steckplatz kann auch eine langsamere SATA-SSD stecken.</p>
+<h3>Start und Firmware</h3>
+<p><b>UEFI</b> ist der Nachfolger des BIOS. Es prüft beim Start die Hardware (POST) und lädt das Betriebssystem. Dazu kommen grafische Oberfläche, Festplatten über 2 TB (GPT) und Secure Boot.</p>
+</section>
+
+<section id="geraete" data-nav="Geräteklassen">
+<h2>Welches Gerät passt?</h2>
+<div class="tab"><table><thead><tr><th>Gerät</th><th>Vorteil</th><th>Nachteil</th></tr></thead><tr><th>Notebook mit Dock</th><td>Mobil und am Platz vollwertig</td><td>Teurer, kaum aufrüstbar</td></tr><tr><th>All-in-One-PC</th><td>Wenig Platz, wenig Kabel</td><td>Schlecht zu reparieren und zu erweitern</td></tr><tr><th>Thin Client</th><td>Günstig, sparsam, zentral verwaltet, kein Datenverlust bei Diebstahl</td><td>Ohne Server und Netz nutzlos</td></tr><tr><th>Desktop-PC</th><td>Leistung fürs Geld, gut erweiterbar</td><td>Platzbedarf, nicht mobil</td></tr><tr><th>Tablet</th><td>Leicht, sofort bereit</td><td>Kleines Display, für Dauerarbeit nicht ergonomisch</td></tr></table></div>
+<h3>Waren und Geräte kennzeichnen</h3>
+<div class="tab"><table><thead><tr><th></th><th>Vorteil</th><th>Nachteil</th></tr></thead><tr><th>Barcode</th><td>Billig, überall lesbar</td><td>Wenig Inhalt, Sichtkontakt nötig</td></tr><tr><th>QR-Code</th><td>Viel Inhalt, Fehlerkorrektur, mit dem Handy lesbar</td><td>Sichtkontakt nötig</td></tr><tr><th>RFID-Chip</th><td>Ohne Sichtkontakt, viele auf einmal, teils beschreibbar</td><td>Teurer, Metall stört, unbemerktes Auslesen möglich</td></tr></table></div>
+<div data-ex="g1"></div>
+</section>
+
+<section id="strom" data-nav="Strom und Leistung">
+<h2>Strom, Leistung, Kosten</h2>
+<div class="formel">P = U × I &nbsp;&nbsp;&nbsp; I = P / U &nbsp;&nbsp;&nbsp; Energie in kWh = Watt × Stunden / 1.000 &nbsp;&nbsp;&nbsp; Kosten = kWh × Preis</div>
+<div class="labor"><h3>Eine Steckdosenleiste, zu viele Geräte</h3><p>Die Leiste ist mit 16 A abgesichert. Bei 230 V sind das höchstens 16 × 230 = 3.680 W. Schalte Geräte dazu.</p><div id="leiste"></div></div>
+<div data-ex="e1"></div>
+<h3>Wirkungsgrad</h3>
+<p>Ein Netzteil gibt weniger ab, als es aus der Steckdose zieht. Der Rest wird Wärme. Um die <b>bezogene</b> Leistung zu finden, <mark>teilst</mark> du durch den Wirkungsgrad.</p>
+<div class="formel">bezogene Leistung = abgegebene Leistung / Wirkungsgrad</div>
+<div data-ex="e2"></div>
+<div data-ex="e3"></div>
+<div data-ex="e4"></div>
+<p><b>Strom sparen am Arbeitsplatz:</b> schaltbare Steckdosenleiste, Energiesparmodus, sparsame Monitore, Thin Clients oder Notebooks statt Desktops, Netzteile mit 80-PLUS-Zertifikat, Helligkeit senken.</p>
+</section>
+
+<section id="ernst" data-nav="Prüfungsaufgaben">
+<h2>So wird gefragt</h2>
+<div data-ex="f1"></div><div data-ex="f2"></div><div data-ex="f3"></div>
+</section>
+
+<section id="spick" class="spickseite" data-nav="Spickzettel">
+<h2>Spickzettel Hardware</h2>
+<div class="spick">
+<div><h3>Leistung</h3><p>P = U × I. 16 A × 230 V = 3.680 W</p></div><div><h3>Stromkosten</h3><p>W × h / 1.000 × Preis je kWh</p></div><div><h3>Wirkungsgrad</h3><p>Aus der Steckdose = Bedarf / Wirkungsgrad</p></div><div><h3>Amortisation</h3><p>Mehrpreis / Ersparnis pro Monat, aufrunden</p></div><div><h3>RAM</h3><p>Gleiche DDR-Generation. Der langsamste Riegel gibt den Takt vor. Dual Channel: zwei Kanäle</p></div><div><h3>SSD statt HDD</h3><p>Schneller, lautlos, sparsam, stoßfest</p></div><div><h3>USB-C</h3><p>Beidseitig, schneller, mehr Leistung</p></div><div><h3>Thin Client</h3><p>Günstig und sicher, braucht Server</p></div>
+</div>
+<div class="knoepfe"><button class="kn leer" onclick="print()">Spickzettel drucken</button></div>
+</section>
+</main>
+<script>
+const {$,el,fmt,eur,r2,auf,Z}=AP1;
+const S=(w,i)=>`<svg viewBox="0 0 ${w} 58" role="img" aria-label="Abbildung eines Anschlusses" fill="none" stroke="var(--tinte)" stroke-width="2">${i}</svg>`,q=(x,y,b,h)=>`<rect x="${x}" y="${y}" width="${b}" height="${h}" fill="var(--tinte)" stroke="none"/>`;
+const B={usba:S(96,`<rect x="6" y="14" width="84" height="30"/><rect x="14" y="20" width="68" height="9" fill="var(--grau)" stroke="none"/>`+[20,38,56,71].map(x=>q(x,30,6,4)).join('')),usbc:S(84,`<rect x="6" y="17" width="72" height="24" rx="12"/><rect x="18" y="25" width="48" height="8" rx="3" fill="var(--grau)" stroke="none"/>`),hdmi:S(104,`<path d="M6 12H98V32L88 46H16L6 32Z"/><path d="M18 21H86V28H18Z" fill="var(--grau)" stroke="none"/>`),dp:S(104,`<path d="M6 13H98V45H18L6 34Z"/><path d="M18 22H88V29H18Z" fill="var(--grau)" stroke="none"/>`),dvi:S(150,`<rect x="4" y="8" width="142" height="42" rx="7"/>`+[0,1,2].map(r=>[0,1,2,3,4,5,6,7].map(c=>q(14+c*10,16+r*10,5,5)).join('')).join('')+q(104,27,32,4)+[[106,18],[128,18],[106,36],[128,36]].map(p=>q(p[0],p[1],5,5)).join('')),rj:S(72,`<path d="M6 6H66V42H50V52H22V42H6Z"/>`+[0,1,2,3,4,5,6,7].map(c=>q(14+c*6,8,2.5,11)).join('')),kalt:S(88,`<path d="M6 52V18L20 6H68L82 18V52Z"/>`+q(41,14,6,14)+q(22,30,6,14)+q(60,30,6,14)),vga:S(108,`<path d="M10 12H98Q104 12 103 19L98 40Q97 46 90 46H18Q11 46 10 40L5 19Q4 12 10 12Z"/>`+[0,1,2].map(r=>[0,1,2,3,4].map(c=>`<circle cx="${22+c*15+(r===1?5:0)}" cy="${20+r*9}" r="2.6" fill="var(--tinte)" stroke="none"/>`).join('')).join(''))};
+AP1.start({id:'hardware',ex:{
+p1:{type:'zuordnung',p:8,titel:'Wie heißt der Anschluss?',kam:'2022 F, 2024 F, 2025 F',o:['USB-A','USB-C','HDMI','DisplayPort','DVI','VGA','RJ45','Kaltgerätebuchse'],z:[[B.usba,'USB-A'],[B.usbc,'USB-C'],[B.hdmi,'HDMI'],[B.dp,'DisplayPort'],[B.dvi,'DVI'],[B.vga,'VGA'],[B.rj,'RJ45'],[B.kalt,'Kaltgerätebuchse']]},
+r1:{type:'wahl',p:4,f:[{q:'Ein PC zeigt 8 Kerne und 16 logische Prozessoren. Was bedeutet das?',o:['Es stecken zwei CPUs im PC.','Jeder Kern kann zwei Threads bearbeiten.','Die Hälfte der Kerne ist abgeschaltet.'],a:1,e:'Das heißt Simultaneous Multithreading, bei Intel Hyper-Threading.'},{q:'Wie viele Hertz sind 2,8 GHz?',o:['2.800.000','2.800.000.000','280.000.000'],a:1,e:'Giga steht für 10 hoch 9.'},{q:'Zu DDR4-3200 kommt ein Riegel DDR4-2666. Was passiert?',o:['Der PC startet nicht.','Beide laufen mit 2666.','Jeder läuft mit seinem eigenen Takt.'],a:1,e:'Der langsamste Riegel gibt den Takt vor.'},{q:'Welche Reihenfolge stimmt von schnell nach langsam?',o:['RAM, L3-Cache, SSD','L1-Cache, RAM, NVMe-SSD','L3-Cache, L1-Cache, RAM'],a:1,e:'Je näher am Rechenwerk, desto schneller und kleiner.'}]},
+g1:{type:'zuordnung',p:5,titel:'Gerät zum Einsatzort',kam:'2023 F',o:['Notebook mit Dock','Thin Client','Desktop-PC','Tablet','All-in-One-PC'],z:[['40 gleiche Plätze im Callcenter, alles läuft auf einem Terminalserver','Thin Client'],['CAD-Zeichnerin, Grafikkarte soll später getauscht werden','Desktop-PC'],['Empfangstheke, wenig Platz, soll aufgeräumt aussehen','All-in-One-PC'],['Berater, drei Tage beim Kunden, zwei im Büro','Notebook mit Dock'],['Lagerkraft hakt im Gehen Checklisten ab','Tablet']]},
+e1:{type:'rechnen',p:4,titel:'Stromkosten im Jahr',kam:'2024 F und viele Zwischenprüfungen',gen(Z){const n=Z.int(8,60),a=Z.int(110,220,5),b=Z.int(25,90,5),h=Z.aus([8,9,10]),t=Z.aus([200,220,230]),p=Z.int(28,40),ka=n*a*h*t/1000,kb=n*b*h*t/1000;return{q:`<p>${n} PCs mit je <b>${a} W</b> werden durch Geräte mit <b>${b} W</b> ersetzt. Betrieb: ${h} Stunden an ${t} Tagen im Jahr. Eine kWh kostet <b>${p} Cent</b>.</p>`,f:[{l:'Verbrauch der alten PCs',v:ka,d:1,e:'kWh'},{l:'Verbrauch der neuen Geräte',v:kb,d:1,e:'kWh'},{l:'Kosten der alten PCs',v:ka*p/100,e:'EUR',tol:.011},{l:'Ersparnis pro Jahr',v:(ka-kb)*p/100,e:'EUR',tol:.021}],w:[`${n} × ${a} W × ${h} h × ${t} / 1.000 = ${fmt(ka,1)} kWh`,`${n} × ${b} W × ${h} h × ${t} / 1.000 = ${fmt(kb,1)} kWh`,`${fmt(ka,1)} × ${fmt(p/100)} EUR = ${eur(ka*p/100)}`,`(${fmt(ka,1)} − ${fmt(kb,1)}) × ${fmt(p/100)} EUR = <b>${eur((ka-kb)*p/100)}</b>`]}}},
+e2:{type:'rechnen',p:5,titel:'Lohnt sich das bessere Netzteil?',kam:'2021 H',gen(Z){const w=Z.int(60,140,10),a=Z.int(55,70),b=Z.int(85,92),st=Z.aus([160,180,200]),p=Z.int(30,40),m=Z.int(20,60,5),pa=r2(w/a*100),pb=r2(w/b*100),ka=r2(pa*st/1000*p/100),kb=r2(pb*st/1000*p/100),d=r2(ka-kb);return{q:`<p>Ein PC braucht im Schnitt <b>${w} W</b> und läuft <b>${st} Stunden im Monat</b>. Netzteil A hat <b>${a} %</b> Wirkungsgrad, Netzteil B <b>${b} %</b> und kostet <b>${eur(m)}</b> mehr. 1 kWh kostet ${p} Cent. Runde jeden Schritt auf zwei Stellen und rechne damit weiter.</p>`,f:[{l:'Bezogene Leistung mit A',v:pa,e:'W',tol:.011},{l:'Bezogene Leistung mit B',v:pb,e:'W',tol:.011},{l:'Stromkosten pro Monat mit A',v:ka,e:'EUR',tol:.011},{l:'Stromkosten pro Monat mit B',v:kb,e:'EUR',tol:.011},{l:'Amortisiert nach vollen Monaten',v:auf(m/d),d:0,tol:1}],w:[`A: ${w} / ${fmt(a/100)} = ${fmt(pa)} W`,`B: ${w} / ${fmt(b/100)} = ${fmt(pb)} W`,`A: ${fmt(pa)} W × ${st} h / 1.000 × ${fmt(p/100)} EUR = ${eur(ka)}`,`B: ${fmt(pb)} W × ${st} h / 1.000 × ${fmt(p/100)} EUR = ${eur(kb)}`,`Ersparnis ${eur(d)} pro Monat. ${fmt(m)} / ${fmt(d)} = ${fmt(m/d)}, also nach <b>${auf(m/d)} Monaten</b>`]}}},
+e3:{type:'rechnen',p:4,titel:'Netzteil auswählen',kam:'2024 F',gen(Z){const c=Z.int(65,180,5),g=Z.int(115,320,5),r=Z.aus([2,4]),s=Z.aus([1,2]),l=Z.int(2,4),pu=Z.aus([10,20,25]),sum=30+c+10+g+r*5+s*8+l*4,x=sum*(1+pu/100),n=Math.max(300,Math.ceil(x/50-1e-9)*50);return{q:`<p>Netzteile gibt es ab 300 W in 50-W-Schritten. Plane <b>${pu} %</b> Reserve ein.</p><div class="tab" style="max-width:440px"><table><thead><tr><th>Komponente</th><th class="z">Watt je Stück</th><th class="z">Anzahl</th></tr></thead>${[['Mainboard',30,1],['Prozessor',c,1],['CPU-Kühler',10,1],['Grafikkarte',g,1],['RAM-Riegel',5,r],['SSD',8,s],['Gehäuselüfter',4,l]].map(z=>`<tr><td>${z[0]}</td><td class="z">${z[1]}</td><td class="z">${z[2]}</td></tr>`).join('')}</table></div>`,f:[{l:'Summe ohne Reserve',v:sum,d:0,e:'W'},{l:'Mit Reserve',v:x,d:1,e:'W',tol:.51},{l:'Gewähltes Netzteil',v:n,d:0,e:'W'}],w:[`30 + ${c} + 10 + ${g} + ${r} × 5 + ${s} × 8 + ${l} × 4 = ${sum} W. Anzahl beachten!`,`${sum} × ${fmt(1+pu/100)} = ${fmt(x,1)} W`,`Nächstgrößere Stufe: <b>${n} W</b>`]}}},
+e4:{type:'rechnen',p:3,titel:'Gerät am USB-Port betreiben',kam:'2025 H',gen(Z){const u=Z.aus([9,12,15,24]),i=Z.aus([.5,.75,1,1.5]),v=Z.aus([5,9]),P=u*i,I=P/v,m=Z.aus([.9,1.5,3]);return{q:`<p>Zu einem Scanner gehört ein Netzteil mit <b>${u} V / ${fmt(i)} A</b>. Er soll stattdessen an einem Anschluss mit <b>${v} V</b> laufen, der höchstens <b>${fmt(m,1)} A</b> liefert.</p>`,f:[{l:'Leistung des Netzteils',v:P,d:2,e:'W'},{l:'Nötiger Strom am Anschluss',v:I,d:2,e:'A',tol:.011},{l:'Reicht der Anschluss? (ja oder nein)',s:I<=m+1e-9?'ja':'nein'}],w:[`P = U × I = ${u} V × ${fmt(i)} A = ${fmt(P)} W`,`I = P / U = ${fmt(P)} W / ${v} V = ${fmt(I)} A`,`${fmt(I)} A ${I<=m+1e-9?'≤':'>'} ${fmt(m,1)} A: ${I<=m+1e-9?'reicht':'reicht nicht, das Gerät würde ausfallen oder neu starten'}`]}}},
+f1:{type:'frei',p:3,titel:'SSD empfehlen',kam:'2024 H',q:'<p>Eine Teamleiterin fragt, warum die Notebooks SSDs statt HDDs bekommen sollen. <b>Nennen</b> Sie drei Vorteile. (3 Punkte)</p>',k:[['Schneller beim Lesen und Schreiben',1],['Lautlos',1],['Unempfindlich gegen Stöße, weil nichts beweglich ist',1],['Geringerer Stromverbrauch, längere Akkulaufzeit',1],['Leichter und kompakter',1]]},
+f2:{type:'frei',p:3,titel:'Störungen am USB-Port',kam:'2025 H',q:'<p>Ein Etikettendrucker hängt mit einer externen Festplatte und einem Scanner an einem USB-Hub ohne eigenes Netzteil. Er fällt beim Drucken immer wieder aus. <b>Begründen</b> Sie einen möglichen Zusammenhang mit der Stromversorgung und <b>nennen</b> Sie eine Lösung. (3 Punkte)</p>',k:[['Alle Geräte teilen sich den begrenzten Strom eines einzigen Ports',1],['Beim Drucken steigt der Bedarf, die Spannung bricht ein, das Gerät startet neu',1],['Lösung: Hub mit eigenem Netzteil oder Drucker mit eigenem Netzteil betreiben',1]]},
+f3:{type:'frei',p:4,titel:'Thin Clients einführen',kam:'2023 F',q:'<p>Ein Bürgerbüro will auf wechselnde Arbeitsplätze umstellen. <b>Beschreiben</b> Sie einen Vorteil und einen Nachteil von Thin Clients in diesem Fall. (4 Punkte)</p>',k:[['Vorteil: Jeder meldet sich an einem beliebigen Platz an und findet seine Umgebung vor, weil alles auf dem Server läuft',2],['Vorteil: Zentrale Updates und Datenhaltung, weniger Aufwand und Risiko am Platz',2],['Nachteil: Fällt Server oder Netzwerk aus, kann niemand arbeiten',2]]}
+}});
+/* RAM */
+(function(){const A=[['16 GB DDR5-5600, DIMM','62 EUR',0,'DDR5 passt nicht in einen DDR4-Steckplatz.'],['16 GB DDR4-3600, DIMM','48 EUR',1,'Läuft, wird aber auf 3200 gedrosselt. Der Aufpreis bringt nichts.'],['16 GB DDR4-3200, SO-DIMM','35 EUR',0,'SO-DIMM ist die kurze Bauform für Notebooks.'],['16 GB DDR4-3200, DIMM','36 EUR',2,'Passt genau: gleiche Generation, gleicher Takt, gleiche Größe. In Slot B2 stecken.']];const b=$('#ram');A.forEach(a=>{const s=el('select',{'aria-label':a[0]},...['wählen','passt nicht','passt, aber unwirtschaftlich','beste Wahl'].map(o=>el('option',{},o))),i=el('div',{class:'warum'});i.hidden=true;s.onchange=()=>{const r=s.selectedIndex-1===a[2];s.className=r?'richtig':'falsch';i.hidden=false;i.innerHTML=r?a[3]:'Noch nicht. Vergleiche DDR-Generation, Bauform, Takt und Preis.'};b.append(el('div',{class:'zu'},el('div',{html:`<b>${a[0]}</b>, ${a[1]}`}),s,i))})})();
+/* Leiste */
+(function(){const G=[['3 PCs',540],['Laserdrucker',900],['Monitorwand',310],['Heizlüfter',2000],['Kaffeemaschine',1200],['Ladestation',150]],an=new Set([0,2]);const b=$('#leiste');function z(){const s=[...an].reduce((x,i)=>x+G[i][1],0),I=s/230;b.replaceChildren(el('div',{class:'knoepfe'},...G.map((g,i)=>{const k=AP1.knopf(`${g[0]}, ${fmt(g[1],0)} W`,()=>{an.has(i)?an.delete(i):an.add(i);z()},true);k.setAttribute('aria-pressed',an.has(i));return k})),el('div',{style:'height:16px;border:1px solid var(--tinte);margin:18px 0 10px;position:relative',html:`<div style="height:100%;width:${Math.min(100,s/5100*100)}%;background:${s>3680?'var(--rot)':'var(--ok)'};transition:width .25s"></div><i style="position:absolute;left:${3680/51}%;top:-5px;bottom:-5px;border-left:2px solid var(--tinte)"></i>`}),el('p',{style:'margin:0','aria-live':'polite',html:`<b>${fmt(s,0)} W</b>, das sind ${fmt(I,1)} A. ${s>3680?'<b class="schlecht">Zu viel: Die Sicherung löst aus.</b>':'<b class="gut">Unter der Grenze von 3.680 W.</b>'}`}))}z()})();
+</script>
+</body>
+
+</html>

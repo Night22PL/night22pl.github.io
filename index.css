@@ -76,12 +76,12 @@ h3 {
 
 a {
     text-decoration: underline wavy;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
 
     /* WebKit prefixed fallbacks */
-    -webkit-text-decoration-thickness: 1.5px;
-    -webkit-text-underline-offset: 3px;
+    -webkit-text-decoration-thickness: 1px;
+    -webkit-text-underline-offset: 2px;
 
     color: black;
     transition: 0.2s ease-in-out;
@@ -127,9 +127,78 @@ footer p a img:hover {
     filter: none;
 }
 
+.table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    /* smooth momentum scroll on iOS */
+    margin-bottom: 24px;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 600px;
+    /* forces scroll instead of squishing columns */
+    max-width: 1000px;
+    margin-bottom: 0;
+    /* moved to wrapper */
+}
+
+th,
+td {
+    padding: 10px 16px;
+    text-align: left;
+    white-space: nowrap;
+    /* prevents awkward mid-cell wrapping while scrolling */
+}
+
+tr {
+    border-bottom: 1px solid #44444444;
+}
+
+thead th {
+    font-weight: bold;
+}
+
+tbody tr:last-child {
+    border-bottom: none;
+}
+
 @media (max-width: 900px) {
     body {
         margin-left: 10%;
         margin-right: 10%;
     }
+}
+
+/* Ergänzungen für die AP1-Startseite */
+.table-scroll table {
+    min-width: 0;
+}
+
+.table-scroll td:first-child {
+    white-space: normal;
+}
+
+.table-scroll th,
+.table-scroll td {
+    padding: 10px 10px;
+}
+
+.table-scroll td.num,
+.table-scroll th.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.countdown {
+    font-family: "DM Serif Display", serif;
+    font-size: 1.5rem;
+    margin: 28px 0 8px;
+}
+
+details li {
+    margin: 8px 0;
+    line-height: 1.5;
 }

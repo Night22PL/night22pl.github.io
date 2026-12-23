@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Beschaffung und Wirtschaft | AP1</title>
+    <link rel="icon" href="../resources/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=DM+Sans:opsz,wght@9..40,400..700&family=DM+Serif+Display&family=Kalam&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="ap1.css">
+    <script src="ap1.js"></script>
+</head>
+
+<body>
+<main class="bogen">
+<div class="kopf">
+<h1>Was kostet das, und lohnt es sich?</h1>
+<p>Angebote vergleichen, Verträge einordnen, Kosten berechnen. Hier liegen die meisten Punkte der AP1, und die Rechenwege wiederholen sich fast wortgleich.</p>
+<p class="kam">Kam dran in allen 9 AP1-Prüfungen, zusammen 166 von 900 Punkten. Mehr als jedes andere Thema.</p>
+</div>
+
+<section id="nutzwert" data-nav="Nutzwertanalyse">
+<h2>Nutzwertanalyse</h2>
+<p>Du vergleichst Angebote nach mehreren Kriterien, auch solchen ohne Preisschild. Pro Kriterium: <mark>Gewichtung × Punkte</mark>, dann je Angebot die Summe bilden. Das höchste Ergebnis gewinnt.</p>
+<div class="labor"><h3>Notebooks fürs Außendienstteam</h3><p>Verschieb die Gewichte. Der Sieger wechselt, obwohl die Punkte gleich bleiben. Darum musst du deine Gewichtung begründen können.</p><div id="nw"></div></div>
+<div class="merk falle"><p><b>Vorher auf K.-o.-Kriterien achten.</b> Verlangt die Aufgabe zum Beispiel eine On-Premises-Lösung, scheidet ein reiner Cloud-Anbieter aus, auch wenn er die meisten Punkte hat.</p><p>Und auf die Richtung: Beim Preis bekommt der <b>niedrigste</b> Wert die <b>höchste</b> Punktzahl.</p></div>
+<div data-ex="nw1"></div>
+</section>
+
+<section id="bezug" data-nav="Bezugspreis">
+<h2>Bezugskalkulation und Skonto</h2>
+<div class="tab" style="max-width:560px"><table>
+<tr><td>Listeneinkaufspreis</td><td>Preis laut Angebot</td></tr><tr><td>− Lieferantenrabatt</td><td>vom Listenpreis</td></tr><tr><th>= Zieleinkaufspreis</th><td></td></tr><tr><td>− Lieferantenskonto</td><td>vom <b>Ziel</b>einkaufspreis</td></tr><tr><th>= Bareinkaufspreis</th><td></td></tr><tr><td>+ Bezugskosten</td><td>Fracht, Rollgeld, Verpackung</td></tr><tr><th>= Bezugspreis (Einstandspreis)</th><td></td></tr></table></div>
+<div class="zwei"><div><h3>Rabatt</h3><p>Nachlass mit festem Anlass: Menge, Treue, Neukunde, Frühbezug, Personengruppe wie Schüler. Steht schon auf der Rechnung.</p></div><div><h3>Skonto</h3><p>Nachlass für schnelles Bezahlen innerhalb einer Frist. Du ziehst ihn selbst vom Rechnungsbetrag ab.</p></div></div>
+<p><b>Lieferbedingungen:</b> <em>Ab Werk</em> zahlt der Käufer alles. <em>Unfrei</em> oder <em>ab Bahnhof hier</em> zahlt er ab der Versandstation. <em>Frachtfrei</em> bleibt ihm nur das Rollgeld am Zielort. <em>Frei Haus</em> zahlt der Verkäufer alles.</p>
+<div data-ex="bz1"></div>
+<div data-ex="bz2"></div>
+</section>
+
+<section id="leasing" data-nav="Kauf, Leasing, Kredit">
+<h2>Kaufen, leasen oder finanzieren</h2>
+<p>Beim Leasing überlässt der Leasinggeber einen Gegenstand gegen Raten zur Nutzung. <mark>Eigentümer bleibt der Leasinggeber, Besitzer ist der Leasingnehmer.</mark></p>
+<div class="zwei"><div><h3>Für Leasing</h3><ul><li>Schont Liquidität und Kreditrahmen</li><li>Feste, planbare Raten</li><li>Geräte bleiben technisch aktuell</li><li>Wartung oft enthalten</li><li>Raten sind Betriebsausgaben</li></ul></div><div><h3>Gegen Leasing</h3><ul><li>Meist teurer als der Kauf</li><li>Feste Bindung über die Laufzeit</li><li>Kein Eigentum, keine freie Veränderung</li></ul></div></div>
+<p><b>Nach dem Vertragsende:</b> zurückgeben, verlängern, zum Restwert kaufen (Kaufoption) oder gegen ein neues Gerät tauschen.</p>
+<div data-ex="ls1"></div>
+<h3>Ratendarlehen</h3>
+<p>Die Tilgung bleibt jedes Jahr gleich. Zinsen fallen nur auf die <b>Restschuld</b> an, deshalb sinkt die Jahreszahlung.</p>
+<div class="formel">Zinsen = Restschuld × Zinssatz &nbsp;&nbsp; Zahlung = Zinsen + Tilgung</div>
+<div data-ex="dl1"></div>
+</section>
+
+<section id="kosten" data-nav="Stundensatz und Kosten">
+<h2>Stundensatz, Monatskosten, Eigenfertigung</h2>
+<div class="formel">Stundensatz = Jahreskosten / ((Arbeitstage − Urlaub − Krankheit − Feiertage) × Stunden pro Tag)</div>
+<div data-ex="st1"></div>
+<p>Für <b>Kosten pro Monat</b> verteilst du Anschaffungen auf ihre Nutzungsdauer und addierst alles, was laufend anfällt. Achte darauf, ob ein Preis pro Stück, pro Arbeitsplatz oder für alle gilt.</p>
+<div data-ex="mk1"></div>
+<h3>Selbst machen oder vergeben?</h3>
+<div class="zwei"><div><h3>Für Eigenentwicklung</h3><p>Know-how bleibt im Haus, keine Abhängigkeit, Datenschutz leichter, passt genau.</p></div><div><h3>Für Fremdvergabe</h3><p>Spezialwissen, entlastet das Team, oft schneller, klarer Preis.</p></div></div>
+<p>Rechnerisch suchst du die Menge, ab der sich beide Wege gleichen: <b>fixe Kosten der Eigenlösung geteilt durch die Kosten des Fremdbezugs je Stück</b>.</p>
+<div data-ex="mb1"></div>
+</section>
+
+<section id="vertrag" data-nav="Verträge">
+<h2>Kaufvertrag und andere Vertragsarten</h2>
+<p>Ein Kaufvertrag entsteht durch zwei übereinstimmende Willenserklärungen: <b>Antrag</b> und <b>Annahme</b>. Wer zuerst etwas Verbindliches erklärt, stellt den Antrag.</p>
+<div class="tab"><table><thead><tr><th>Ablauf</th><th>Antrag</th><th>Annahme</th></tr></thead>
+<tr><td>Verbindliches Angebot, dann Bestellung</td><td>Angebot</td><td>Bestellung</td></tr><tr><td>Bestellung ohne Angebot, dann Auftragsbestätigung</td><td>Bestellung</td><td>Auftragsbestätigung</td></tr><tr><td>Bestellung ohne Angebot, dann gleich Lieferung</td><td>Bestellung</td><td>Lieferung (schlüssiges Handeln)</td></tr></table></div>
+<p>Werbung, Katalog und Onlineshop sind kein Antrag, sondern nur eine Aufforderung, einen zu machen.</p>
+<p><b>Typische Inhalte:</b> Art und Beschaffenheit der Ware, Menge, Preis, Lieferzeit, Lieferbedingungen, Zahlungsbedingungen, Gerichtsstand.</p>
+<h3>Wenn etwas schiefgeht</h3>
+<div class="tab"><table><thead><tr><th>Störung</th><th>Was ist passiert?</th><th>Reaktion oder Vorbeugung</th></tr></thead>
+<tr><td>Lieferungsverzug</td><td>Ware kommt nicht rechtzeitig</td><td>Mahnung mit Nachfrist, fester Liefertermin, Vertragsstrafe</td></tr><tr><td>Mangelhafte Lieferung</td><td>Falsch, defekt oder zu wenig</td><td>Ware sofort prüfen und Mangel rügen, zuerst Nacherfüllung verlangen, danach Minderung oder Rücktritt</td></tr><tr><td>Zahlungsverzug</td><td>Käufer zahlt nicht pünktlich</td><td>Mahnung, Bonität vorher prüfen, Vorkasse</td></tr><tr><td>Annahmeverzug</td><td>Käufer nimmt die Ware nicht an</td><td>Termin abstimmen, Ware einlagern</td></tr></table></div>
+<h3>Vertragsarten unterscheiden</h3>
+<p>Seit 2025 steht das Thema ausdrücklich im Prüfungskatalog. Der Klassiker: <mark>Beim Werkvertrag wird ein Ergebnis geschuldet, beim Dienstvertrag nur die Arbeit.</mark></p>
+<div data-ex="vt1"></div>
+<div data-ex="vt2"></div>
+</section>
+
+<section id="rechnung" data-nav="Rechnungen">
+<h2>Rechnungen prüfen</h2>
+<p>Vergleiche jede Position mit Bestellung und Lieferschein: richtiger Artikel, richtige Menge, vereinbarter Einzelpreis, korrekt gerechnet, passender Steuersatz (19 % oder ermäßigt 7 %).</p>
+<div class="labor"><h3>Finde die Fehler</h3><p>Bestellt und geliefert wurden: 4 Monitore zu 180,00 EUR, 6 Dockingstationen zu 95,00 EUR, 5 Fachbücher zu 40,00 EUR (alles netto). Tipp die drei fehlerhaften Felder an.</p><div class="tab" id="re"></div><p id="ret" aria-live="polite" style="margin:0"></p></div>
+<p><b>Digitale Rechnung:</b> Eine E-Rechnung ist ein strukturierter Datensatz (XRechnung, ZUGFeRD), kein bloßes PDF. Vorteile: keine Tippfehler, kein Medienbruch, schnell auffindbar, automatisch prüfbar. Nachteile: Einführungskosten, Schulung, Abhängigkeit von der Technik, neue Sicherheitsrisiken. Ein QR-Code auf der Rechnung (GiroCode) enthält Empfänger, IBAN, Betrag und Verwendungszweck.</p>
+</section>
+
+<section id="markt" data-nav="Markt und Umwelt">
+<h2>Marktformen und Nachhaltigkeit</h2>
+<div class="tab"><table><thead><tr><th>Marktform</th><th>Anbieter</th><th>Beispiel</th></tr></thead><tr><td>Monopol</td><td>einer</td><td>Trinkwasser in einer Stadt</td></tr><tr><td>Oligopol</td><td>wenige</td><td>Mobilfunknetze</td></tr><tr><td>Polypol</td><td>viele</td><td>Onlinehandel mit Zubehör</td></tr></table></div>
+<p>Je mehr Anbieter, desto weniger Einfluss hat der einzelne auf den Preis.</p>
+<p><b>Ökologisch denken bei Neuanschaffungen:</b> geringerer Stromverbrauch, weniger Ausschuss und Material, weniger Lärm und Abwärme. Dagegen stehen die Rohstoffe für die Herstellung und die Entsorgung des Altgeräts. Refurbished-Geräte und Reparatur sind oft die beste Lösung.</p>
+<div data-ex="mt1"></div>
+</section>
+
+<section id="ernst" data-nav="Prüfungsaufgaben">
+<h2>So wird gefragt</h2>
+<div data-ex="f1"></div><div data-ex="f2"></div><div data-ex="f3"></div><div data-ex="f4"></div>
+</section>
+
+<section id="spick" class="spickseite" data-nav="Spickzettel">
+<h2>Spickzettel Wirtschaft</h2>
+<div class="spick">
+<div><h3>Bezugspreis</h3><p>Liste − Rabatt = Ziel − Skonto = Bar + Bezugskosten = Bezugspreis</p></div>
+<div><h3>Nutzwert</h3><p>Gewicht × Punkte, Summe je Angebot. Erst K.-o.-Kriterien prüfen</p></div>
+<div><h3>Leasing</h3><p>Geber = Eigentümer, Nehmer = Besitzer. Rate × Monate mit Kaufpreis vergleichen</p></div>
+<div><h3>Ratendarlehen</h3><p>Tilgung = Darlehen / Jahre. Zinsen auf die Restschuld</p></div>
+<div><h3>Stundensatz</h3><p>Jahreskosten / (produktive Tage × Stunden)</p></div>
+<div><h3>Verträge</h3><p>Werk: Erfolg. Dienst: Tätigkeit. Miete: Gebrauch gegen Geld. Leihe: kostenlos</p></div>
+<div><h3>Kaufvertrag</h3><p>Antrag + Annahme. Ohne Angebot ist die Bestellung der Antrag</p></div>
+<div><h3>Brutto und Netto</h3><p>Brutto = Netto × 1,19. Netto = Brutto / 1,19</p></div>
+</div>
+<div class="knoepfe"><button class="kn leer" onclick="print()">Spickzettel drucken</button></div>
+</section>
+</main>
+<script>
+const {$,el,fmt,eur,r2,auf,Z}=AP1;
+AP1.start({id:'wirtschaft',ex:{
+nw1:{type:'rechnen',p:4,titel:'Anbieter bewerten',kam:'2022 H, 2023 F, 2024 F',gen(Z){const g=Z.aus([[40,30,20,10],[35,25,25,15],[30,30,25,15]]),K=['Preis','Lieferzeit','Qualität','Service'];let P;do P=[0,1,2].map(()=>K.map(()=>Z.int(1,4)));while(new Set(P.map(p=>p.reduce((s,x,i)=>s+x*g[i],0))).size<3);const S=P.map(p=>p.reduce((s,x,i)=>s+x*g[i],0)),N=['A','B','C'],best=N[S.indexOf(Math.max(...S))];
+return{q:`<div class="tab"><table><thead><tr><th>Kriterium</th><th class="z">Gewicht</th>${N.map(n=>`<th class="z">Anbieter ${n}</th>`).join('')}</tr></thead>${K.map((k,i)=>`<tr><td>${k}</td><td class="z">${g[i]}</td>${P.map(p=>`<td class="z">${p[i]}</td>`).join('')}</tr>`).join('')}</table></div><p>Berechne die Nutzwerte (Punkte: 4 ist am besten).</p>`,f:[...N.map((n,i)=>({l:'Nutzwert Anbieter '+n,v:S[i],d:0,e:'Pkt.'})),{l:'Beste Wahl (A, B oder C)',s:best}],w:[...N.map((n,j)=>`${n}: ${g.map((x,i)=>`${x} × ${P[j][i]}`).join(' + ')} = <b>${S[j]}</b>`),`Höchster Nutzwert: Anbieter ${best}.`]}}},
+bz1:{type:'rechnen',p:6,titel:'Bezugspreis pro Stück',kam:'2022 H, 2023 F',gen(Z){const l=Z.int(420,1180,20),r=Z.aus([5,10,12,15,20]),s=Z.aus([2,3]),n=Z.aus([20,25,40,50]),f=n*Z.int(2,9),a=r2(l*r/100),z=r2(l-a),k=r2(z*s/100),b=r2(z-k),c=r2(f/n),e=r2(b+c);
+return{q:`<p>${n} Monitore, Listenpreis <b>${eur(l)}</b> je Stück, ${r} % Rabatt, ${s} % Skonto. Lieferung ab Werk, Transport insgesamt <b>${eur(f)}</b>. Runde jeden Schritt auf zwei Stellen.</p>`,f:[{l:'Lieferantenrabatt',v:a,e:'EUR'},{l:'Zieleinkaufspreis',v:z,e:'EUR'},{l:'Lieferantenskonto',v:k,e:'EUR',tol:.011},{l:'Bareinkaufspreis',v:b,e:'EUR',tol:.011},{l:'Bezugskosten je Stück',v:c,e:'EUR'},{l:'Bezugspreis je Stück',v:e,e:'EUR',tol:.011}],w:[`Rabatt: ${fmt(l)} × ${r} % = ${fmt(a)}`,`Zieleinkaufspreis: ${fmt(l)} − ${fmt(a)} = ${fmt(z)}`,`Skonto: ${fmt(z)} × ${s} % = ${fmt(k)}. Grundwert ist der Zieleinkaufspreis, nicht der Listenpreis.`,`Bareinkaufspreis: ${fmt(z)} − ${fmt(k)} = ${fmt(b)}`,`Bezugskosten: ${fmt(f)} / ${n} = ${fmt(c)}`,`Bezugspreis: ${fmt(b)} + ${fmt(c)} = <b>${eur(e)}</b>`]}}},
+bz2:{type:'rechnen',p:3,titel:'Rechnung mit Skonto zahlen',kam:'2025 H',gen(Z){const n=Z.int(640,4900,10),s=Z.aus([2,3]),b=r2(n*1.19),k=r2(b*s/100);return{q:`<p>Nettobetrag <b>${eur(n)}</b>, 19 % Umsatzsteuer. Zahlungsbedingung: innerhalb von 10 Tagen ${s} % Skonto. Es wird nach 7 Tagen gezahlt.</p>`,f:[{l:'Bruttobetrag',v:b,e:'EUR'},{l:'Skontobetrag',v:k,e:'EUR',tol:.011},{l:'Überweisungsbetrag',v:r2(b-k),e:'EUR',tol:.011}],w:[`Brutto: ${fmt(n)} × 1,19 = ${fmt(b)}`,`Skonto auf den Bruttobetrag: ${fmt(b)} × ${s} % = ${fmt(k)}`,`Überweisung: ${fmt(b)} − ${fmt(k)} = <b>${eur(r2(b-k))}</b>`]}}},
+ls1:{type:'rechnen',p:3,titel:'Kauf und Leasing vergleichen',kam:'2023 F',gen(Z){const j=Z.aus([3,4,5]),k=Z.int(24,96)*1000,m=Z.int(105,125)/100,r=Math.round(k*m/(j*12)/10)*10,g=r*j*12;return{q:`<p>Serverausstattung: Kaufpreis <b>${eur(k)}</b> oder Leasing über <b>${j} Jahre</b> mit einer Monatsrate von <b>${eur(r)}</b>.</p>`,f:[{l:'Anzahl der Raten',v:j*12,d:0},{l:'Gesamtkosten Leasing',v:g,e:'EUR'},{l:'Mehrkosten gegenüber dem Kauf',v:g-k,e:'EUR'}],w:[`${j} Jahre × 12 = ${j*12} Raten`,`${j*12} × ${fmt(r)} = ${fmt(g)}`,`${fmt(g)} − ${fmt(k)} = <b>${eur(g-k)}</b>`]}}},
+dl1:{type:'rechnen',p:5,titel:'Tilgungsplan aufstellen',kam:'2024 H',gen(Z){const j=3,t=Z.int(2,9)*1000,d=t*j,p=Z.aus([4,5,6,7]),z=[0,1,2].map(i=>(d-i*t)*p/100);return{q:`<p>Darlehen <b>${eur(d)}</b>, Zinssatz <b>${p} %</b> pro Jahr, Laufzeit 3 Jahre, Tilgung in gleichen Beträgen jeweils zum Jahresende.</p>`,f:[{l:'Tilgung pro Jahr',v:t,e:'EUR'},{l:'Zinsen im 1. Jahr',v:z[0],e:'EUR'},{l:'Zinsen im 2. Jahr',v:z[1],e:'EUR'},{l:'Zinsen im 3. Jahr',v:z[2],e:'EUR'},{l:'Gesamte Zahlungen in 3 Jahren',v:d+z[0]+z[1]+z[2],e:'EUR'}],w:[`Tilgung: ${fmt(d)} / 3 = ${fmt(t)}`,...z.map((x,i)=>`Jahr ${i+1}: Restschuld ${fmt(d-i*t)} × ${p} % = ${fmt(x)} Zinsen, Zahlung ${fmt(x+t)}`),`Summe: ${fmt(d)} Tilgung + ${fmt(z[0]+z[1]+z[2])} Zinsen = <b>${eur(d+z[0]+z[1]+z[2])}</b>`]}}},
+st1:{type:'rechnen',p:3,titel:'Interner Stundensatz',kam:'2022 H',gen(Z){const k=Z.int(78,146)*1000,u=Z.int(26,30),kr=Z.int(4,9),f=Z.int(5,11),h=Z.aus([7.5,7.6,7.8,8]),t=260-u-kr-f,s=r2(t*h);return{q:`<p>Eine Fachkraft kostet <b>${eur(k)}</b> im Jahr. 260 Arbeitstage, davon ${u} Urlaubstage, ${kr} Krankheitstage und ${f} Feiertage. ${fmt(h,1)} Stunden pro Tag.</p>`,f:[{l:'Produktive Tage',v:t,d:0,e:'Tage'},{l:'Produktive Stunden',v:s,d:1,e:'h'},{l:'Stundensatz',v:r2(k/s),e:'EUR',tol:.011}],w:[`260 − ${u} − ${kr} − ${f} = ${t} Tage`,`${t} × ${fmt(h,1)} = ${fmt(s,1)} Stunden`,`${fmt(k)} / ${fmt(s,1)} = <b>${eur(r2(k/s))}</b>`]}}},
+mk1:{type:'rechnen',p:5,titel:'Monatskosten für Arbeitsplätze',kam:'2024 F, 2025 F',gen(Z){const n=Z.int(4,12),m=Z.int(180,420,10),p=Z.int(640,1180,20),r=Z.aus([4,5,10]),jm=Z.aus([4,5]),jp=3,s=Z.int(12,48),w=Z.int(4,20)*120,a=r2(n*m*(1-r/100)/(jm*12)),b=r2(n*p*(1-r/100)/(jp*12));return{q:`<p>${n} Arbeitsplätze, je ein Monitor zu <b>${eur(m)}</b> (${jm} Jahre Nutzung) und ein PC zu <b>${eur(p)}</b> (${jp} Jahre). ${r} % Rabatt auf die Hardware. Softwaremiete <b>${eur(s)}</b> pro Monat und Arbeitsplatz. Wartung <b>${eur(w)}</b> pro Jahr für alle.</p>`,f:[{l:'Monitore pro Monat',v:a,e:'EUR',tol:.011},{l:'PCs pro Monat',v:b,e:'EUR',tol:.011},{l:'Software pro Monat',v:n*s,e:'EUR'},{l:'Wartung pro Monat',v:w/12,e:'EUR'},{l:'Gesamt pro Monat',v:r2(a+b+n*s+w/12),e:'EUR',tol:.021}],w:[`Monitore: ${n} × ${fmt(m)} − ${r} % = ${fmt(n*m*(1-r/100))}, geteilt durch ${jm*12} Monate = ${fmt(a)}`,`PCs: ${n} × ${fmt(p)} − ${r} % = ${fmt(n*p*(1-r/100))}, geteilt durch ${jp*12} Monate = ${fmt(b)}`,`Software: ${n} × ${fmt(s)} = ${fmt(n*s)}`,`Wartung gilt für alle zusammen: ${fmt(w)} / 12 = ${fmt(w/12)}`,`Summe: <b>${eur(r2(a+b+n*s+w/12))}</b>`]}}},
+mb1:{type:'rechnen',p:4,titel:'Ab wann lohnt sich die Eigenentwicklung?',kam:'2022 F',gen(Z){const h=Z.int(12,60)*100,w=Z.int(4,16)*10,j=Z.aus([5,8,10]),s=Z.aus([60,65,70,75,80]),l=Z.aus([24,30,36,45]),g=(h+w*j)*s,x=g/(l*j),a=Math.floor(x+1e-9)+1;return{q:`<p>Fremdsoftware kostet <b>${eur(l)}</b> je Lizenz und Jahr. Eigenentwicklung: <b>${fmt(h,0)} Stunden</b> einmalig, dazu <b>${w} Stunden</b> Wartung pro Jahr, interner Stundensatz <b>${eur(s)}</b>. Betrachtet werden <b>${j} Jahre</b>.</p>`,f:[{l:'Stunden der Eigenentwicklung gesamt',v:h+w*j,d:0,e:'h'},{l:'Kosten der Eigenentwicklung',v:g,e:'EUR'},{l:`Kosten einer Lizenz über ${j} Jahre`,v:l*j,e:'EUR'},{l:'Günstiger ab dieser Lizenzanzahl',v:a,d:0,tol:Number.isInteger(x)?1:0}],w:[`${fmt(h,0)} + ${j} × ${w} = ${fmt(h+w*j,0)} Stunden`,`${fmt(h+w*j,0)} × ${fmt(s)} = ${fmt(g)}`,`${fmt(l)} × ${j} = ${fmt(l*j)}`,`${fmt(g)} / ${fmt(l*j)} = ${fmt(x,2)}. Ab <b>${fmt(a,0)}</b> Lizenzen ist die eigene Lösung günstiger.`]}}},
+vt1:{type:'zuordnung',p:7,titel:'Welcher Vertrag passt?',kam:'2022 H',o:['Kaufvertrag','Mietvertrag','Leihvertrag','Werkvertrag','Dienstvertrag','Leasingvertrag','Arbeitsvertrag'],z:[['Ein Dienstleister erstellt eine fertige, abnahmefähige Webseite.','Werkvertrag','Geschuldet wird das Ergebnis. Es gibt eine Abnahme.'],['Eine Beraterin unterstützt das Projektteam für 20 Stunden pro Woche.','Dienstvertrag','Geschuldet wird die Tätigkeit, kein bestimmter Erfolg.'],['Die Firma nutzt einen Beamer für eine Woche gegen Bezahlung.','Mietvertrag'],['Die Nachbarfirma stellt ein Messgerät kostenlos zur Verfügung.','Leihvertrag','Leihe ist immer unentgeltlich.'],['30 Notebooks gehen gegen Zahlung ins Eigentum der Firma über.','Kaufvertrag'],['Kopierer für 48 Monate gegen Raten, danach Kaufoption.','Leasingvertrag'],['Eine Administratorin wird unbefristet eingestellt.','Arbeitsvertrag','Eine Sonderform des Dienstvertrags mit Weisungsrecht.']]},
+vt2:{type:'wahl',p:3,f:[{q:'Am 3. März bestellt eine Firma ohne vorheriges Angebot 10 Headsets. Es gibt keine Auftragsbestätigung. Am 11. März wird geliefert, am 14. März kommt die Rechnung. Wann kam der Vertrag zustande?',o:['3. März','11. März','14. März'],a:1,e:'Die Bestellung ist der Antrag, die Lieferung nimmt ihn durch schlüssiges Handeln an.'},{q:'Ein gelieferter Monitor flackert. Was kann der Käufer zuerst verlangen?',o:['Rücktritt vom Vertrag','Nacherfüllung, also Reparatur oder Ersatz','Die Hälfte des Kaufpreises'],a:1,e:'Erst wenn die Nacherfüllung scheitert oder verweigert wird, folgen Minderung oder Rücktritt.'},{q:'Wer ist beim Leasing Eigentümer?',o:['Leasingnehmer','Leasinggeber','Beide je zur Hälfte'],a:1,e:'Der Leasingnehmer hat die Sache nur im Besitz.'}]},
+mt1:{type:'zuordnung',p:3,titel:'Marktform erkennen',kam:'2022 H',o:['Monopol','Oligopol','Polypol'],z:[['Drei Hersteller beliefern fast den gesamten Weltmarkt für ein Bauteil.','Oligopol'],['Hunderte Händler verkaufen USB-Kabel.','Polypol'],['Nur ein Betreiber besitzt das Fernwärmenetz der Stadt.','Monopol']]},
+f1:{type:'frei',p:4,titel:'Leasing erklären',kam:'2023 F',q:'<p><b>Beschreiben</b> Sie das Grundprinzip des Leasings und <b>erklären</b> Sie dabei die Eigentums- und Besitzverhältnisse. (4 Punkte)</p>',k:[['Zeitlich begrenzte Überlassung eines Gegenstands zur Nutzung',1],['Gegen regelmäßige Raten, vertraglich vereinbart',1],['Leasinggeber bleibt Eigentümer',1],['Leasingnehmer ist Besitzer',1]]},
+f2:{type:'frei',p:6,titel:'Drei Vorteile beschreiben',kam:'2023 F, 2024 H',q:'<p>Eine Druckerei will eine neue Schneidemaschine leasen. <b>Beschreiben</b> Sie drei Vorteile gegenüber dem Kauf. (6 Punkte)</p>',k:[['Liquidität: Es fließen nur Raten ab statt des ganzen Kaufpreises auf einmal',2],['Planung: Die Kosten sind über die Laufzeit fest und kalkulierbar',2],['Technik: Nach Vertragsende lässt sich leicht auf ein aktuelles Modell wechseln',2],['Wartung: Kann pauschal im Vertrag enthalten sein',2],['Kreditrahmen: Bleibt für andere Investitionen frei',2]],l:'<p>„Beschreiben“ bringt hier 2 Punkte je Vorteil: ein Stichwort plus ein Satz, was es bewirkt.</p>'},
+f3:{type:'frei',p:2,titel:'Teurer Lieferant, gute Gründe',kam:'2023 F',q:'<p>Die Einkaufsleitung wählt nicht den Anbieter mit dem niedrigsten Bezugspreis. <b>Nennen</b> Sie zwei mögliche Gründe. (2 Punkte)</p>',k:[['Zuverlässige oder kürzere Lieferzeit',1],['Bessere Qualität, wenige Reklamationen',1],['Guter Service, Kulanz, Ansprechpartner vor Ort',1],['Nachhaltige Produktion',1]]},
+f4:{type:'frei',p:4,titel:'Ökologische Aspekte',kam:'2024 H',q:'<p>Ein Betrieb überlegt, einen zehn Jahre alten Server zu ersetzen. <b>Beschreiben</b> Sie zwei ökologische Aspekte, die in die Entscheidung einfließen. (4 Punkte)</p>',k:[['Neuer Server braucht für dieselbe Leistung weniger Strom und Kühlung',2],['Herstellung verbraucht Rohstoffe und Energie',2],['Altgerät muss fachgerecht entsorgt oder wiederverwendet werden (Elektroschrott)',2]]}
+}});
+/* Nutzwert-Labor */
+(function(){const K=[['Preis',40,[2,4,1]],['Akkulaufzeit',20,[3,1,4]],['Gewicht',15,[3,1,4]],['Reparierbarkeit',25,[4,2,2]]],N=['Modell Nord','Modell Mitte','Modell Süd'];const box=$('#nw');
+const r=el('div',{class:'regler'}),t=el('div',{class:'tab'});K.forEach(k=>{const o=el('output',{},k[1]);const i=el('input',{type:'range',min:0,max:60,step:5,value:k[1],oninput:()=>{k[1]=+i.value;o.textContent=k[1];z()}});r.append(el('label',{},el('span',{},k[0]+' ',o),i))});box.append(r,t);
+function z(){const S=N.map((_,j)=>K.reduce((s,k)=>s+k[1]*k[2][j],0)),m=Math.max(...S),g=K.reduce((s,k)=>s+k[1],0);t.innerHTML=`<table><thead><tr><th>Kriterium</th><th class="z">Gewicht</th>${N.map(n=>`<th class="z">${n}</th>`).join('')}</tr></thead>${K.map(k=>`<tr><td>${k[0]}</td><td class="z">${k[1]}</td>${k[2].map(p=>`<td class="z">${p} (${p*k[1]})</td>`).join('')}</tr>`).join('')}<tr><th>Summe</th><th class="z">${g}${g===100?'':' (soll 100)'}</th>${S.map(s=>`<th class="z">${s===m&&m?`<mark>${s}</mark>`:s}</th>`).join('')}</tr></table>`}z()})();
+/* Rechnung */
+(function(){const F={a:'Falsche Menge: Bestellt und geliefert wurden 6 Dockingstationen, nicht 8.',b:'Falscher Preis: Vereinbart waren 180,00 EUR, nicht 189,00 EUR.',c:'Falscher Steuersatz: Für Bücher gilt der ermäßigte Satz von 7 %.'};let n=0;
+const Zl=[['Monitor 27 Zoll','4','b|189,00','756,00','19 %'],['Dockingstation','a|8','95,00','760,00','19 %'],['Fachbuch Netzwerktechnik','5','40,00','200,00','c|19 %']];
+const t=el('table',{html:'<thead><tr><th>Artikel</th><th class="z">Menge</th><th class="z">Einzelpreis</th><th class="z">Gesamt</th><th class="z">USt</th></tr></thead>'});Zl.forEach(z=>{const tr=el('tr');z.forEach((x,i)=>{const [f,w]=x.includes('|')?x.split('|'):[null,x];const td=el('td',i?{class:'z'}:{});const b=el('button',{type:'button',style:'all:unset;cursor:pointer;display:block;width:100%',onclick:()=>{if(f){if(!b.dataset.ok){b.dataset.ok=1;n++}td.style.background='var(--marker)';$('#ret').innerHTML=`<b>${n} von 3.</b> ${F[f]}`}else $('#ret').textContent=`„${w}“ stimmt oder folgt nur aus einem anderen Fehler. Such weiter.`}},w);td.append(b);tr.append(td)});t.append(tr)});$('#re').append(t)})();
+</script>
+</body>
+
+</html>
