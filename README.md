@@ -14,7 +14,7 @@
 
 ## Worum geht's?
 
-Dieser Fork führt die [bib Lernmaterialien von Crafxi](https://github.com/Crafxi/bib_lernmaterial) als Vorbereitung auf die AP1 „Einrichten eines IT-gestützten Arbeitsplatzes“ weiter. Welche Themen wie viel Raum bekommen, richtet sich nach den Punkten in den neun AP1-Prüfungen von Herbst 2021 bis Herbst 2025.
+Dieser Fork führt die [bib Lernmaterialien von Crafxi](https://github.com/Crafxi/bib_lernmaterial) als Vorbereitung auf die AP1 „Einrichten eines IT-gestützten Arbeitsplatzes“ weiter. Welche Themen wie viel Raum bekommen, richtet sich nach den Punkten in den zehn AP1-Prüfungen von Herbst 2021 bis Frühjahr 2026.
 
 > [!NOTE]
 > Privates Projekt, kein offizielles Material des bib international college oder der IHK.

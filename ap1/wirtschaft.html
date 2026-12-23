@@ -19,7 +19,7 @@
 <div class="kopf">
 <h1>Was kostet das, und lohnt es sich?</h1>
 <p>Angebote vergleichen, Verträge einordnen, Kosten berechnen. Hier liegen die meisten Punkte der AP1, und die Rechenwege wiederholen sich fast wortgleich.</p>
-<p class="kam">Kam dran in allen 9 AP1-Prüfungen, zusammen 166 von 900 Punkten. Mehr als jedes andere Thema.</p>
+<p class="kam">Kam dran in allen 10 AP1-Prüfungen, zusammen 172 von 1.000 Punkten. Mehr als jedes andere Thema.</p>
 </div>
 
 <section id="nutzwert" data-nav="Nutzwertanalyse">
@@ -74,10 +74,14 @@
 <h3>Wenn etwas schiefgeht</h3>
 <div class="tab"><table><thead><tr><th>Störung</th><th>Was ist passiert?</th><th>Reaktion oder Vorbeugung</th></tr></thead>
 <tr><td>Lieferungsverzug</td><td>Ware kommt nicht rechtzeitig</td><td>Mahnung mit Nachfrist, fester Liefertermin, Vertragsstrafe</td></tr><tr><td>Mangelhafte Lieferung</td><td>Falsch, defekt oder zu wenig</td><td>Ware sofort prüfen und Mangel rügen, zuerst Nacherfüllung verlangen, danach Minderung oder Rücktritt</td></tr><tr><td>Zahlungsverzug</td><td>Käufer zahlt nicht pünktlich</td><td>Mahnung, Bonität vorher prüfen, Vorkasse</td></tr><tr><td>Annahmeverzug</td><td>Käufer nimmt die Ware nicht an</td><td>Termin abstimmen, Ware einlagern</td></tr></table></div>
+<p><b>Die Lieferung kommt zu spät. Was darf der Kunde?</b></p>
+<ul><li>Weiter auf Lieferung bestehen und den <b>Verzögerungsschaden</b> ersetzt verlangen, zum Beispiel Kosten für ein Ersatzgerät.</li><li>Nach einer angemessenen Nachfrist <b>vom Vertrag zurücktreten</b>. Dann muss er nicht zahlen.</li><li>Nach der Nachfrist <b>Schadensersatz statt der Lieferung</b> verlangen, zum Beispiel den Mehrpreis beim anderen Händler.</li></ul>
+<p>Eine Mahnung ist nötig, außer der Liefertermin stand nach dem Kalender fest. Bei einem Fixgeschäft entfällt auch die Nachfrist. Schadensersatz gibt es nur, wenn der Lieferant die Verspätung verschuldet hat.</p>
 <h3>Vertragsarten unterscheiden</h3>
 <p>Seit 2025 steht das Thema ausdrücklich im Prüfungskatalog. Der Klassiker: <mark>Beim Werkvertrag wird ein Ergebnis geschuldet, beim Dienstvertrag nur die Arbeit.</mark></p>
 <div data-ex="vt1"></div>
 <div data-ex="vt2"></div>
+<div data-ex="vz1"></div>
 </section>
 
 <section id="rechnung" data-nav="Rechnungen">
@@ -97,7 +101,7 @@
 
 <section id="ernst" data-nav="Prüfungsaufgaben">
 <h2>So wird gefragt</h2>
-<div data-ex="f1"></div><div data-ex="f2"></div><div data-ex="f3"></div><div data-ex="f4"></div>
+<div data-ex="f1"></div><div data-ex="f2"></div><div data-ex="f3"></div><div data-ex="f4"></div><div data-ex="f5"></div>
 </section>
 
 <section id="spick" class="spickseite" data-nav="Spickzettel">
@@ -110,6 +114,7 @@
 <div><h3>Stundensatz</h3><p>Jahreskosten / (produktive Tage × Stunden)</p></div>
 <div><h3>Verträge</h3><p>Werk: Erfolg. Dienst: Tätigkeit. Miete: Gebrauch gegen Geld. Leihe: kostenlos</p></div>
 <div><h3>Kaufvertrag</h3><p>Antrag + Annahme. Ohne Angebot ist die Bestellung der Antrag</p></div>
+<div><h3>Lieferungsverzug</h3><p>Liefern lassen plus Verzögerungsschaden. Nach Nachfrist: Rücktritt oder Schadensersatz</p></div>
 <div><h3>Brutto und Netto</h3><p>Brutto = Netto × 1,19. Netto = Brutto / 1,19</p></div>
 </div>
 <div class="knoepfe"><button class="kn leer" onclick="print()">Spickzettel drucken</button></div>
@@ -130,7 +135,9 @@ mk1:{type:'rechnen',p:5,titel:'Monatskosten für Arbeitsplätze',kam:'2024 F, 20
 mb1:{type:'rechnen',p:4,titel:'Ab wann lohnt sich die Eigenentwicklung?',kam:'2022 F',gen(Z){const h=Z.int(12,60)*100,w=Z.int(4,16)*10,j=Z.aus([5,8,10]),s=Z.aus([60,65,70,75,80]),l=Z.aus([24,30,36,45]),g=(h+w*j)*s,x=g/(l*j),a=Math.floor(x+1e-9)+1;return{q:`<p>Fremdsoftware kostet <b>${eur(l)}</b> je Lizenz und Jahr. Eigenentwicklung: <b>${fmt(h,0)} Stunden</b> einmalig, dazu <b>${w} Stunden</b> Wartung pro Jahr, interner Stundensatz <b>${eur(s)}</b>. Betrachtet werden <b>${j} Jahre</b>.</p>`,f:[{l:'Stunden der Eigenentwicklung gesamt',v:h+w*j,d:0,e:'h'},{l:'Kosten der Eigenentwicklung',v:g,e:'EUR'},{l:`Kosten einer Lizenz über ${j} Jahre`,v:l*j,e:'EUR'},{l:'Günstiger ab dieser Lizenzanzahl',v:a,d:0,tol:Number.isInteger(x)?1:0}],w:[`${fmt(h,0)} + ${j} × ${w} = ${fmt(h+w*j,0)} Stunden`,`${fmt(h+w*j,0)} × ${fmt(s)} = ${fmt(g)}`,`${fmt(l)} × ${j} = ${fmt(l*j)}`,`${fmt(g)} / ${fmt(l*j)} = ${fmt(x,2)}. Ab <b>${fmt(a,0)}</b> Lizenzen ist die eigene Lösung günstiger.`]}}},
 vt1:{type:'zuordnung',p:7,titel:'Welcher Vertrag passt?',kam:'2022 H',o:['Kaufvertrag','Mietvertrag','Leihvertrag','Werkvertrag','Dienstvertrag','Leasingvertrag','Arbeitsvertrag'],z:[['Ein Dienstleister erstellt eine fertige, abnahmefähige Webseite.','Werkvertrag','Geschuldet wird das Ergebnis. Es gibt eine Abnahme.'],['Eine Beraterin unterstützt das Projektteam für 20 Stunden pro Woche.','Dienstvertrag','Geschuldet wird die Tätigkeit, kein bestimmter Erfolg.'],['Die Firma nutzt einen Beamer für eine Woche gegen Bezahlung.','Mietvertrag'],['Die Nachbarfirma stellt ein Messgerät kostenlos zur Verfügung.','Leihvertrag','Leihe ist immer unentgeltlich.'],['30 Notebooks gehen gegen Zahlung ins Eigentum der Firma über.','Kaufvertrag'],['Kopierer für 48 Monate gegen Raten, danach Kaufoption.','Leasingvertrag'],['Eine Administratorin wird unbefristet eingestellt.','Arbeitsvertrag','Eine Sonderform des Dienstvertrags mit Weisungsrecht.']]},
 vt2:{type:'wahl',p:3,f:[{q:'Am 3. März bestellt eine Firma ohne vorheriges Angebot 10 Headsets. Es gibt keine Auftragsbestätigung. Am 11. März wird geliefert, am 14. März kommt die Rechnung. Wann kam der Vertrag zustande?',o:['3. März','11. März','14. März'],a:1,e:'Die Bestellung ist der Antrag, die Lieferung nimmt ihn durch schlüssiges Handeln an.'},{q:'Ein gelieferter Monitor flackert. Was kann der Käufer zuerst verlangen?',o:['Rücktritt vom Vertrag','Nacherfüllung, also Reparatur oder Ersatz','Die Hälfte des Kaufpreises'],a:1,e:'Erst wenn die Nacherfüllung scheitert oder verweigert wird, folgen Minderung oder Rücktritt.'},{q:'Wer ist beim Leasing Eigentümer?',o:['Leasingnehmer','Leasinggeber','Beide je zur Hälfte'],a:1,e:'Der Leasingnehmer hat die Sache nur im Besitz.'}]},
+vz1:{type:'frei',p:4,titel:'Die Laptops kommen nicht',kam:'2024 F, 2026 F',q:'<p>Ein Schulungsanbieter hat 20 Laptops zum fest vereinbarten 2. Mai bestellt. Am 9. Mai sind sie noch nicht da. a) <b>Beschreiben</b> Sie ein Recht, das er gegenüber dem Händler hat. b) <b>Beschreiben</b> Sie eine Folge, die dem Händler durch den Imageschaden droht. (4 Punkte)</p>',k:[['a) Er besteht auf der Lieferung und verlangt den Schaden durch die Verspätung ersetzt, etwa die Miete für Ersatzgeräte',2],['a) Er setzt eine Nachfrist und tritt danach vom Vertrag zurück, muss also nicht zahlen',2],['a) Er setzt eine Nachfrist und verlangt danach Schadensersatz statt der Lieferung, etwa den Mehrpreis anderswo',2],['b) Kunden wechseln zur Konkurrenz, der Umsatz sinkt',2],['b) Schlechte Bewertungen erschweren es, neue Kunden oder Beschäftigte zu gewinnen',2]],l:'<p>Je Teil zählt nur eine Antwort. „Schadensersatz“ allein ist genannt, nicht beschrieben.</p>'},
 mt1:{type:'zuordnung',p:3,titel:'Marktform erkennen',kam:'2022 H',o:['Monopol','Oligopol','Polypol'],z:[['Drei Hersteller beliefern fast den gesamten Weltmarkt für ein Bauteil.','Oligopol'],['Hunderte Händler verkaufen USB-Kabel.','Polypol'],['Nur ein Betreiber besitzt das Fernwärmenetz der Stadt.','Monopol']]},
+f5:{type:'frei',p:2,titel:'Schneller abfertigen',kam:'2026 F',q:'<p>Ein Getränkegroßhandel lässt Lieferanten künftig online ein Zeitfenster buchen. <b>Nennen</b> Sie zwei wirtschaftliche Vorteile. (2 Punkte)</p>',k:[['Kürzere Wartezeiten, weniger Standkosten',1],['Laderampen und Personal sind gleichmäßiger ausgelastet',1],['Ware ist schneller verfügbar, Kunden werden früher beliefert',1],['Weniger Überstunden durch planbare Abläufe',1]],l:'<p>„Wirtschaftlich“ heißt: Zeit, Geld, Auslastung oder Umsatz muss vorkommen.</p>'},
 f1:{type:'frei',p:4,titel:'Leasing erklären',kam:'2023 F',q:'<p><b>Beschreiben</b> Sie das Grundprinzip des Leasings und <b>erklären</b> Sie dabei die Eigentums- und Besitzverhältnisse. (4 Punkte)</p>',k:[['Zeitlich begrenzte Überlassung eines Gegenstands zur Nutzung',1],['Gegen regelmäßige Raten, vertraglich vereinbart',1],['Leasinggeber bleibt Eigentümer',1],['Leasingnehmer ist Besitzer',1]]},
 f2:{type:'frei',p:6,titel:'Drei Vorteile beschreiben',kam:'2023 F, 2024 H',q:'<p>Eine Druckerei will eine neue Schneidemaschine leasen. <b>Beschreiben</b> Sie drei Vorteile gegenüber dem Kauf. (6 Punkte)</p>',k:[['Liquidität: Es fließen nur Raten ab statt des ganzen Kaufpreises auf einmal',2],['Planung: Die Kosten sind über die Laufzeit fest und kalkulierbar',2],['Technik: Nach Vertragsende lässt sich leicht auf ein aktuelles Modell wechseln',2],['Wartung: Kann pauschal im Vertrag enthalten sein',2],['Kreditrahmen: Bleibt für andere Investitionen frei',2]],l:'<p>„Beschreiben“ bringt hier 2 Punkte je Vorteil: ein Stichwort plus ein Satz, was es bewirkt.</p>'},
 f3:{type:'frei',p:2,titel:'Teurer Lieferant, gute Gründe',kam:'2023 F',q:'<p>Die Einkaufsleitung wählt nicht den Anbieter mit dem niedrigsten Bezugspreis. <b>Nennen</b> Sie zwei mögliche Gründe. (2 Punkte)</p>',k:[['Zuverlässige oder kürzere Lieferzeit',1],['Bessere Qualität, wenige Reklamationen',1],['Guter Service, Kulanz, Ansprechpartner vor Ort',1],['Nachhaltige Produktion',1]]},

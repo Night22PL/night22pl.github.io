@@ -19,7 +19,7 @@
 <div class="kopf">
 <h1>Vom Lastenheft zum kritischen Pfad</h1>
 <p>Der Netzplan ist die ergiebigste Einzelaufgabe der ganzen Prüfung. Wer ihn dreimal geübt hat, holt die Punkte in zehn Minuten.</p>
-<p class="kam">Kam dran in 7 von 9 AP1-Prüfungen, zusammen 88 von 900 Punkten. Netzplan oder Gantt-Diagramm stand außerdem in den meisten Zwischenprüfungen.</p>
+<p class="kam">Kam dran in 8 von 10 AP1-Prüfungen, zusammen 94 von 1.000 Punkten. Netzplan oder Gantt-Diagramm stand außerdem in den meisten Zwischenprüfungen.</p>
 </div>
 
 <section id="grund" data-nav="Projekt und Ziele">
@@ -44,6 +44,8 @@
 <div class="zwei"><div><h3>1. Vorwärts</h3><p>FAZ des Starts ist 0. <b>FEZ = FAZ + Dauer.</b> Der FAZ eines Vorgangs ist der <mark>größte</mark> FEZ seiner Vorgänger.</p></div><div><h3>2. Rückwärts</h3><p>SEZ am Ende = FEZ am Ende. <b>SAZ = SEZ − Dauer.</b> Der SEZ eines Vorgangs ist der <mark>kleinste</mark> SAZ seiner Nachfolger.</p></div><div><h3>3. Puffer</h3><p><b>GP = SAZ − FAZ.</b> So lange darf er sich verspäten, ohne das Projektende zu gefährden.<br><b>FP = kleinster FAZ der Nachfolger − FEZ.</b> So lange stört es keinen Nachfolger.</p></div><div><h3>4. Kritischer Pfad</h3><p>Alle Vorgänge mit GP = 0. Verspätet sich hier etwas, verspätet sich das ganze Projekt.</p></div></div>
 <div class="labor"><h3>Netzplan-Trainer</h3><p>Fülle die Knoten aus. Mit Tab springst du weiter. Grün ist richtig, Rot falsch.</p><div id="np" style="overflow-x:auto"></div><div class="knoepfe" id="npk"></div><p id="npt" aria-live="polite" style="margin:14px 0 0"></p></div>
 <div data-ex="n1"></div>
+<div class="labor"><h3>Drei Fehler im Netzplan</h3><p>Jemand hat diesen Plan fertig ausgefüllt, aber genau drei Zahlen stimmen nicht. Tipp sie an. Die Dauer in der Mitte links ist immer richtig. So ähnlich kam es im Frühjahr 2026 für 6 Punkte dran.</p><div id="fz" style="overflow-x:auto"></div><div class="knoepfe" id="fzk"></div><p id="fzt" aria-live="polite" style="margin:14px 0 0"></p></div>
+<div class="merk"><p><b>So findest du sie schnell:</b> Prüf je Knoten FAZ + Dauer = FEZ und SAZ + Dauer = SEZ. Geht eine Gleichung nicht auf, vergleich mit den Nachbarknoten, welche der beiden Zahlen falsch ist. Danach GP und FP nachrechnen.</p></div>
 </section>
 
 <section id="gantt" data-nav="Gantt">
@@ -97,6 +99,16 @@ const inp=()=>$$('#np input');
 $('#npk').append(AP1.knopf('Prüfen',()=>{let ok=0,n=0;inp().forEach(i=>{if(i.value.trim()==='')return i.classList.remove('richtig','falsch');n++;const r=Number(i.value)===P.N[i.dataset.k][i.dataset.n];if(r)ok++;i.classList.toggle('richtig',r);i.classList.toggle('falsch',!r)});const a=P.L.length*6;$('#npt').innerHTML=n<a?`${ok} von ${n} ausgefüllten Feldern richtig, ${a-n} noch leer.`:ok===a?`<b class="gut">Alles richtig.</b> Projektdauer ${P.E} Tage, kritisch: ${P.L.filter(k=>!k.GP).map(k=>k.id).join(', ')}.`:`${ok} von ${a} Feldern richtig. Prüf zuerst die Vorwärtsrechnung, Fehler ziehen sich durch.`}),
 AP1.knopf('Lösung eintragen',()=>{inp().forEach(i=>{i.value=P.N[i.dataset.k][i.dataset.n];i.classList.remove('falsch','richtig')});$('#npt').innerHTML=`Projektdauer <b>${P.E} Tage</b>. Kritisch sind ${P.L.filter(k=>!k.GP).map(k=>k.id).join(', ')}.`},true),AP1.knopf('Neuer Netzplan',neu,true));
 neu();window.__P=()=>P;
+/* Fehlersuche */
+let Q;
+function fneu(){Q=rechne(Z.aus(VOR));Q.f=Z.misch(Q.L).slice(0,3).map(k=>{const n=Z.aus(KEY),w=k[n];let x;do x=w+Z.aus([-3,-2,-1,1,2,3]);while(x<0);return{id:k.id,n,w,x}});Q.m=new Set();fzeig();$('#fzt').textContent='Im Knoten: oben FAZ und FEZ, in der Mitte Dauer, GP und FP, unten SAZ und SEZ.'}
+function fzeig(){const W=136,H=104,dx=176,dy=128,bx=k=>10+k.x*dx,by=k=>10+k.y*dy,w=10+5*dx-30,h=10+3*dy-10;
+const c=(k,n)=>{const e=Q.f.find(f=>f.id===k.id&&f.n===n);return`<button type="button" data-c="${k.id} ${n}" aria-pressed="false" aria-label="${n} von ${k.id}: ${e?e.x:k[n]}" title="${n}" style="width:100%;padding:3px 0;border:1px solid var(--linie);background:var(--feld);color:inherit;font:inherit;cursor:pointer">${e?e.x:k[n]}</button>`};
+$('#fz').innerHTML=`<div style="position:relative;width:${w}px;height:${h}px"><svg width="${w}" height="${h}" style="position:absolute;inset:0" aria-hidden="true">`+Q.k.map(([a,b])=>{const p=Q.N[a],q=Q.N[b];return`<path d="M${bx(p)+W} ${by(p)+H/2}L${bx(q)-2} ${by(q)+H/2}" stroke="var(--grau)" stroke-width="1.6" marker-end="url(#pf)"/>`}).join('')+'</svg>'+Q.L.map(k=>`<div style="position:absolute;left:${bx(k)}px;top:${by(k)}px;width:${W}px;background:var(--blatt);border:1.5px solid var(--tinte);font-size:.86rem;line-height:1.3"><div style="display:grid;grid-template-columns:1fr 1fr">${c(k,'FAZ')}${c(k,'FEZ')}</div><div style="padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b>${k.id}</b> ${k.t}</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr"><b style="text-align:center;align-self:center" title="Dauer">${k.d}</b>${c(k,'GP')}${c(k,'FP')}</div><div style="display:grid;grid-template-columns:1fr 1fr">${c(k,'SAZ')}${c(k,'SEZ')}</div></div>`).join('')+'</div>';
+$$('#fz button').forEach(b=>b.onclick=()=>{const i=b.dataset.c;if(Q.m.has(i))Q.m.delete(i);else if(Q.m.size<3)Q.m.add(i);else{$('#fzt').textContent='Drei sind schon markiert. Tipp eine davon noch einmal an, um sie zu lösen.';return}const an=Q.m.has(i);b.setAttribute('aria-pressed',an);b.style.background=an?'var(--marker)':'var(--feld)';$('#fzt').textContent=`${Q.m.size} von 3 markiert.`})}
+function floes(){Q.f.forEach(f=>{const b=$(`#fz [data-c="${f.id} ${f.n}"]`);b.innerHTML=`<s>${f.x}</s> <b>${f.w}</b>`;b.style.background='var(--marker)'});$$('#fz button').forEach(b=>b.disabled=true);return Q.f.map(f=>`${f.n} von ${f.id}: ${f.x} statt <b>${f.w}</b>`).join(', ')+'.'}
+$('#fzk').append(AP1.knopf('Prüfen',()=>{const ok=Q.f.filter(f=>Q.m.has(f.id+' '+f.n)).length;$('#fzt').innerHTML=ok===3?'<b class="gut">Alle drei gefunden.</b> '+floes():`${ok} von 3 Fehlern gefunden.${Q.m.size<3?' Markier drei Zahlen.':' Rechne die markierten Knoten noch einmal nach.'}`}),AP1.knopf('Fehler zeigen',()=>{$('#fzt').innerHTML=floes()},true),AP1.knopf('Neuer Plan',fneu,true));
+fneu();window.__Q=()=>Q;
 </script>
 </body>
 

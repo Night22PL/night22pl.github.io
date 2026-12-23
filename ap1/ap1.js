@@ -7,6 +7,7 @@ const AP1 = (() => {
         ['wirtschaft', 'Beschaffung und Wirtschaft'],
         ['netzwerk', 'Netzwerk'],
         ['arbeitsplatz', 'Arbeitsplatz, Software und Kommunikation'],
+        ['ki', 'KI im Detail'],
         ['projekt', 'Projektmanagement'],
         ['hardware', 'Hardware und Energie'],
         ['programmierung', 'Programmieren und UML'],
