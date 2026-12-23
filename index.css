@@ -1,5 +1,7 @@
-/* Startseite. Farben, Schrift, Tabellen und Knöpfe kommen aus ap1/ap1.css */
-main { max-width: 860px; margin: 0 auto; padding: 56px clamp(16px, 4vw, 32px) 24px }
+/* Startseite. Farben, Schrift, Kopfleiste, Tabellen und Knöpfe kommen aus ap1/ap1.css */
+.leiste .modus { display: block }
+.leiste span.heim:hover { color: inherit }
+main { max-width: 860px; margin: 0 auto; padding: 44px clamp(16px, 4vw, 32px) 24px }
 main > h2 { margin: 60px 0 8px }
 .start h1 { margin-bottom: 10px }
 .countdown { font-size: 1.2rem; color: var(--grau); margin-bottom: 26px }

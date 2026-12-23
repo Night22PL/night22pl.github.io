@@ -17,6 +17,11 @@
 </head>
 
 <body>
+    <header class="leiste">
+        <span class="heim">AP1</span>
+        <span class="seite">Übersicht</span>
+        <button class="modus" type="button" id="modus">Hell/Dunkel</button>
+    </header>
     <main>
         <header class="start">
             <h1>Lernmaterialien für die AP1</h1>
@@ -97,6 +102,7 @@
 <script>
     (() => {
         AP1.modus(false);
+        document.getElementById('modus').addEventListener('click', () => AP1.modus(true));
         const t = new Date(AP1.TERMIN + 'T08:00:00'), r = Math.ceil((t - new Date()) / 864e5);
         const d = t.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
         document.getElementById('countdown').textContent = r > 0 ? `Noch ${r} ${r === 1 ? 'Tag' : 'Tage'} bis zur Prüfung am ${d}` : `Die AP1 war am ${d}`;
